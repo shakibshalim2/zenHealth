@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Zen Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6B8E23;
+            --primary-light: #8FBC8F;
+            --secondary-color: #F0E68C;
+            --accent-color: #FFD700;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            
+            /* Theme Variables */
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #6B8E23, #4CAF50);
+            --nav-text: #ffffff;
+            --border-light: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --card-bg: #2d2d2d;
+            --header-bg: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            --nav-text: #ffffff;
+            --border-light: #444;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--header-bg);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zen-symbol {
+            width: 24px;
+            height: 24px;
+            position: relative;
+        }
+
+        .zen-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .zen-inner {
+            width: 8px;
+            height: 8px;
+            background: var(--white);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .zen {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .health {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Nav Actions */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* Navigation Buttons */
+        .nav-actions .btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-actions .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .nav-actions .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .contact-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .contact-details h3 {
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .contact-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-bottom: 4rem;
+        }
+
+        .map-section h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .map-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 4rem;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+
+        .faq-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .faq-item p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray);
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .nav-actions .btn {
+                min-width: 120px;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .zen {
+                font-size: 1.5rem;
+            }
+
+            .health {
+                font-size: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <div class="zen-symbol">
+                            <div class="zen-circle"></div>
+                            <div class="zen-inner"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="zen">Zen</span>
+                        <span class="health">Health</span>
+                    </div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn" onclick="toggleLanguage()">🌐 বাংলা</button>
+                    <button class="btn" onclick="toggleTheme()" id="theme-toggle">🌙 Dark</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Contact Us</h1>
+                <p>Get in touch with our team. We're here to help you with any questions about our healthcare services.</p>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact-section">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Address</h3>
+                            <p>123 Healthcare Street<br>Dhaka 1000, Bangladesh</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+880 1928 045049<br>+880 1711 234567</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>zentorraofficial.info@gmail.com<br>support@zenhealth.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h3>Business Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2>Send us a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="appointment">Book Appointment</option>
+                                <option value="medicine">Medicine Information</option>
+                                <option value="diagnostic">Diagnostic Services</option>
+                                <option value="package">Health Packages</option>
+                                <option value="emergency">Emergency Support</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Please describe your inquiry in detail..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section class="map-section">
+                <h2>Find Us</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div>
+                            <h3>📍 Our Location</h3>
+                            <p>123 Healthcare Street, Dhaka 1000, Bangladesh</p>
+                            <p>Click to open in Google Maps</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3>How do I book an appointment?</h3>
+                        <p>You can book an appointment through our website by visiting the Doctors page, or call us directly at +880 1928 045049.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>What are your operating hours?</h3>
+                        <p>We're open Monday to Friday from 9:00 AM to 6:00 PM, and Saturday from 9:00 AM to 4:00 PM. We're closed on Sundays.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Do you provide emergency services?</h3>
+                        <p>Yes, we have 24/7 emergency support. Call our emergency line at +880 1711 234567 for urgent medical assistance.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I order medicines online?</h3>
+                        <p>Yes, you can browse and order medicines through our Medicines page. We provide home delivery services.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>What diagnostic services do you offer?</h3>
+                        <p>We offer a wide range of diagnostic services including blood tests, X-rays, MRI scans, CT scans, and more.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Do you accept insurance?</h3>
+                        <p>Yes, we accept most major insurance plans. Please contact us to verify your insurance coverage.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="medicines.html">Medicines</a></li>
+                        <li><a href="diagnostics.html">Diagnostics</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="doctors.html">Book Appointment</a></li>
+                        <li><a href="medicines.html">Medicine Delivery</a></li>
+                        <li><a href="diagnostics.html">Lab Tests</a></li>
+                        <li><a href="packages.html">Health Packages</a></li>
+                        <li><a href="contact.html">Emergency Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Social Media</h4>
+                    <p>📍 Dhaka, Bangladesh</p>
+                    <p>📞 <strong>+8801928045049</strong></p>
+                    <p>✉️ zentorraofficial.info@gmail.com</p>
+                    <p>🌐 www.zenhealth.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zen Health. All rights reserved. | <em>A product by <strong>Zentorra Official</strong></em></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DARK/LIGHT MODE TOGGLE SYSTEM
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            if (currentTheme === 'dark') {
+                // Switch to light mode
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '🌙 Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Switch to dark mode
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '☀️ Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme on page load
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '☀️ Light';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '🌙 Dark';
+            }
+        }
+
+        // Load theme when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+        }
+            checkAdminAccess();
+        });
+
+        // COMPREHENSIVE BANGLA TRANSLATION SYSTEM
+        const translations = {
+            // Navigation
+            'Home': 'হোম',
+            'Doctors': 'ডাক্তার',
+            'Medicines': 'ঔষধ',
+            'Dashboard': 'ড্যাশবোর্ড',
+            'Diagnostics': 'ডায়াগনস্টিক',
+            'Packages': 'প্যাকেজ',
+            'Contact': 'যোগাযোগ',
+            'Login': 'লগইন',
+            'Register': 'রেজিস্টার',
+            
+            // Page Content
+            'Contact Us': 'যোগাযোগ করুন',
+            'Get in touch with our team. We\'re here to help you with any questions about our healthcare services.': 'আমাদের দলের সাথে যোগাযোগ করুন। আমাদের স্বাস্থ্যসেবা সম্পর্কে আপনার যে কোন প্রশ্নের জন্য আমরা এখানে আছি।',
+            'Get in Touch': 'যোগাযোগ করুন',
+            'Address': 'ঠিকানা',
+            'Phone': 'ফোন',
+            'Email': 'ইমেইল',
+            'Business Hours': 'ব্যবসায়িক সময়',
+            'Send us a Message': 'আমাদের একটি বার্তা পাঠান',
+            'Full Name': 'পূর্ণ নাম',
+            'Email Address': 'ইমেইল ঠিকানা',
+            'Phone Number': 'ফোন নম্বর',
+            'Subject': 'বিষয়',
+            'Select a subject': 'একটি বিষয় নির্বাচন করুন',
+            'General Inquiry': 'সাধারণ জিজ্ঞাসা',
+            'Book Appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন',
+            'Medicine Information': 'ঔষধের তথ্য',
+            'Diagnostic Services': 'ডায়াগনস্টিক সেবা',
+            'Health Packages': 'স্বাস্থ্য প্যাকেজ',
+            'Emergency Support': 'জরুরি সহায়তা',
+            'Feedback': 'ফিডব্যাক',
+            'Complaint': 'অভিযোগ',
+            'Other': 'অন্যান্য',
+            'Message': 'বার্তা',
+            'Please describe your inquiry in detail...': 'দয়া করে আপনার জিজ্ঞাসা বিস্তারিতভাবে বর্ণনা করুন...',
+            'Send Message': 'বার্তা পাঠান',
+            'Find Us': 'আমাদের খুঁজুন',
+            'Our Location': 'আমাদের অবস্থান',
+            'Click to open in Google Maps': 'Google Maps এ খুলতে ক্লিক করুন',
+            'Frequently Asked Questions': 'প্রায়শই জিজ্ঞাসিত প্রশ্ন',
+            'How do I book an appointment?': 'আমি কিভাবে অ্যাপয়েন্টমেন্ট বুক করব?',
+            'You can book an appointment through our website by visiting the Doctors page, or call us directly at +880 1928 045049.': 'আপনি আমাদের ওয়েবসাইটে ডাক্তার পেজে গিয়ে অ্যাপয়েন্টমেন্ট বুক করতে পারেন, অথবা সরাসরি +880 1928 045049 নম্বরে কল করতে পারেন।',
+            'What are your operating hours?': 'আপনাদের কাজের সময় কি?',
+            'We\'re open Monday to Friday from 9:00 AM to 6:00 PM, and Saturday from 9:00 AM to 4:00 PM. We\'re closed on Sundays.': 'আমরা সোমবার থেকে শুক্রবার সকাল ৯টা থেকে বিকাল ৬টা পর্যন্ত খোলা, এবং শনিবার সকাল ৯টা থেকে বিকাল ৪টা পর্যন্ত। রবিবার বন্ধ।',
+            'Do you provide emergency services?': 'আপনারা কি জরুরি সেবা প্রদান করেন?',
+            'Yes, we have 24/7 emergency support. Call our emergency line at +880 1711 234567 for urgent medical assistance.': 'হ্যাঁ, আমাদের ২৪/৭ জরুরি সহায়তা আছে। জরুরি চিকিৎসা সহায়তার জন্য +880 1711 234567 নম্বরে কল করুন।',
+            'Can I order medicines online?': 'আমি কি অনলাইনে ঔষধ অর্ডার করতে পারি?',
+            'Yes, you can browse and order medicines through our Medicines page. We provide home delivery services.': 'হ্যাঁ, আপনি আমাদের ঔষধ পেজের মাধ্যমে ঔষধ ব্রাউজ এবং অর্ডার করতে পারেন। আমরা হোম ডেলিভারি সেবা প্রদান করি।',
+            'What diagnostic services do you offer?': 'আপনারা কি ধরনের ডায়াগনস্টিক সেবা প্রদান করেন?',
+            'We offer a wide range of diagnostic services including blood tests, X-rays, MRI scans, CT scans, and more.': 'আমরা রক্ত পরীক্ষা, এক্স-রে, এমআরআই স্ক্যান, সিটি স্ক্যান এবং আরও অনেক ধরনের ডায়াগনস্টিক সেবা প্রদান করি।',
+            'Do you accept insurance?': 'আপনারা কি বীমা গ্রহণ করেন?',
+            'Yes, we accept most major insurance plans. Please contact us to verify your insurance coverage.': 'হ্যাঁ, আমরা বেশিরভাগ প্রধান বীমা পরিকল্পনা গ্রহণ করি। আপনার বীমা কভারেজ যাচাই করতে দয়া করে আমাদের সাথে যোগাযোগ করুন।',
+            
+            // Footer
+            'Quick Links': 'দ্রুত লিংক',
+            'Services': 'সেবা',
+            'Book Appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন',
+            'Medicine Delivery': 'ঔষধ ডেলিভারি',
+            'Lab Tests': 'ল্যাব পরীক্ষা',
+            'Health Packages': 'স্বাস্থ্য প্যাকেজ',
+            'Emergency Support': 'জরুরি সহায়তা',
+            'All rights reserved': 'সব অধিকার সংরক্ষিত',
+            'A product by Zentorra Official': 'জেন্টোরা অফিসিয়াল দ্বারা তৈরি একটি পণ্য',
+            'Zentorra Official': 'জেন্টোরা অফিসিয়াল',
+            'product': 'পণ্য',
+            'by': 'দ্বারা'
+        };
+
+        let isTranslated = false;
+
+        function toggleLanguage() {
+            if (isTranslated) {
+                // Switch back to English
+                location.reload();
+            } else {
+                // Translate to Bangla
+                translateToBangla();
+            }
+        }
+
+        function translateToBangla() {
+            // First pass: Direct translations
+            Object.keys(translations).forEach(english => {
+                const bangla = translations[english];
+                const regex = new RegExp(`\\b${english}\\b`, 'gi');
+                document.body.innerHTML = document.body.innerHTML.replace(regex, bangla);
+            });
+
+            // Second pass: Handle remaining English words with regex
+            const englishWords = document.body.innerHTML.match(/\b[A-Z][a-z]+\b/g) || [];
+            englishWords.forEach(word => {
+                if (translations[word]) {
+                    const regex = new RegExp(`\\b${word}\\b`, 'g');
+                    document.body.innerHTML = document.body.innerHTML.replace(regex, translations[word]);
+                }
+            });
+
+            // Third pass: Use TreeWalker for more thorough translation
+            const walker = document.createTreeWalker(
+                document.body,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+
+            let node;
+            while (node = walker.nextNode()) {
+                if (node.textContent.trim()) {
+                    let text = node.textContent;
+                    Object.keys(translations).forEach(english => {
+                        const bangla = translations[english];
+                        const regex = new RegExp(`\\b${english}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    node.textContent = text;
+                }
+            }
+
+            // Update button text
+            const languageButton = document.querySelector('button[onclick="toggleLanguage()"]');
+            if (languageButton) {
+                languageButton.textContent = '🌐 English';
+            }
+
+            isTranslated = true;
+        }
+
+        // Contact Form Handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            alert(`Thank you for your message, ${data.name}!\n\nSubject: ${data.subject}\nMessage: ${data.message}\n\nWe'll get back to you within 24 hours at ${data.email}.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Map click handler
+        document.querySelector('.map-placeholder').addEventListener('click', function() {
+            const address = "123 Healthcare Street, Dhaka 1000, Bangladesh";
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+            window.open(googleMapsUrl, '_blank');
+        });
+    
+        // Admin Functions
+        async function checkAdminAccess() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/check', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.isAdmin) {
+                    const adminBtn = document.getElementById('admin-btn');
+                    if (adminBtn) {
+                        adminBtn.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking admin access:', error);
+            }
+        }
+
+        function goToAdmin() {
+            window.location.href = 'http://localhost:3000/admin.html';
+        }
+    </script>
+</body>
+</html>

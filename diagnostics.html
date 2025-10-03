@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Services - Zen Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-section input,
+        .filter-section select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .diagnostics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .diagnostic-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .diagnostic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .diagnostic-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .diagnostic-card h3 {
+            color: #6B8E23;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .diagnostic-card p {
+            color: #6c757d;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .diagnostic-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #6B8E23;
+        }
+
+        .duration {
+            background: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(107,142,35,0.4);
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+
+        .info-section h2 {
+            color: #6B8E23;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .info-card .icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #6B8E23;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #343a40;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .diagnostics-grid { grid-template-columns: 1fr; }
+            nav ul { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <div class="logo-icon">🏥</div>
+                <div class="logo-text">
+                    <h1>Zen Health</h1>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diagnostics.html" style="background: rgba(255,255,255,0.2);">Diagnostics</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>🧪 Diagnostic Services</h1>
+        <p>Book lab tests and diagnostic services from our partnered centers</p>
+    </div>
+
+    <div class="container">
+        <div class="filter-section">
+            <input type="text" id="searchInput" placeholder="🔍 Search diagnostic tests..." onkeyup="filterDiagnostics()">
+            <select id="categoryFilter" onchange="filterDiagnostics()">
+                <option value="">All Categories</option>
+                <option value="blood">Blood Tests</option>
+                <option value="imaging">Imaging</option>
+                <option value="screening">Health Screening</option>
+                <option value="specialized">Specialized Tests</option>
+            </select>
+            <select id="priceFilter" onchange="filterDiagnostics()">
+                <option value="">All Prices</option>
+                <option value="0-200">৳0 - ৳200</option>
+                <option value="200-500">৳200 - ৳500</option>
+                <option value="500+">৳500+</option>
+            </select>
+        </div>
+
+        <div class="diagnostics-grid" id="diagnosticsGrid"></div>
+
+        <div class="info-section">
+            <h2>Why Choose Our Diagnostic Services?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">🏆</div>
+                    <h3>Certified Labs</h3>
+                    <p>All our partner labs are certified and equipped with state-of-the-art technology.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">⚡</div>
+                    <h3>Quick Results</h3>
+                    <p>Get your test results delivered quickly through our digital platform.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🏠</div>
+                    <h3>Home Sample Collection</h3>
+                    <p>Enjoy the convenience of sample collection at your doorstep.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">💰</div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Competitive prices with special packages and discounts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Zen Health</h3>
+                <p>Your trusted partner for comprehensive healthcare solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 zentorraofficial.info@gmail.com</p>
+                <p>📱 +880 1234-567890</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const allDiagnostics = [
+            { id: 1, name: 'Complete Blood Count (CBC)', price: 150, duration: '24 hours', description: 'Comprehensive blood test measuring red blood cells, white blood cells, platelets, and hemoglobin levels.', icon: '🩸', category: 'blood' },
+            { id: 2, name: 'Lipid Profile', price: 200, duration: '24 hours', description: 'Measures cholesterol levels including HDL, LDL, triglycerides, and total cholesterol.', icon: '❤️', category: 'blood' },
+            { id: 3, name: 'ECG (Electrocardiogram)', price: 300, duration: '2 hours', description: 'Records the electrical activity of the heart to detect cardiac abnormalities.', icon: '💓', category: 'specialized' },
+            { id: 4, name: 'Blood Sugar Fasting', price: 120, duration: '12 hours', description: 'Measures glucose level in blood after fasting to screen for diabetes.', icon: '🍬', category: 'blood' },
+            { id: 5, name: 'Thyroid Function Test (TFT)', price: 350, duration: '48 hours', description: 'Assesses thyroid gland function by measuring TSH, T3, and T4 hormone levels.', icon: '🦋', category: 'specialized' },
+            { id: 6, name: 'Liver Function Test (LFT)', price: 280, duration: '24 hours', description: 'Evaluates liver health through various enzyme and protein measurements.', icon: '🫀', category: 'blood' },
+            { id: 7, name: 'Kidney Function Test (KFT)', price: 260, duration: '24 hours', description: 'Assesses kidney health by measuring creatinine, urea, and other markers.', icon: '🫘', category: 'blood' },
+            { id: 8, name: 'Urine Routine & Microscopy', price: 100, duration: '6 hours', description: 'Analyzes urine sample for various health indicators and infections.', icon: '🧪', category: 'screening' },
+            { id: 9, name: 'X-Ray Chest', price: 400, duration: '1 hour', description: 'Radiographic imaging of chest to detect lung and heart conditions.', icon: '📷', category: 'imaging' },
+            { id: 10, name: 'Ultrasound Abdomen', price: 800, duration: '2 hours', description: 'Imaging test to examine abdominal organs.', icon: '📡', category: 'imaging' },
+            { id: 11, name: 'HbA1c Test', price: 220, duration: '24 hours', description: 'Measures average blood sugar levels over the past 2-3 months.', icon: '📊', category: 'blood' },
+            { id: 12, name: 'Vitamin D Test', price: 450, duration: '48 hours', description: 'Measures vitamin D levels in blood for bone health assessment.', icon: '☀️', category: 'specialized' },
+            { id: 13, name: 'Vitamin B12 Test', price: 380, duration: '48 hours', description: 'Checks vitamin B12 levels for nerve function and blood health.', icon: '💊', category: 'specialized' },
+            { id: 14, name: 'Iron Studies', price: 320, duration: '24 hours', description: 'Complete iron profile to diagnose anemia and iron disorders.', icon: '⚙️', category: 'blood' },
+            { id: 15, name: 'COVID-19 RT-PCR', price: 500, duration: '24 hours', description: 'Molecular test to detect active COVID-19 infection.', icon: '🦠', category: 'specialized' },
+            { id: 16, name: 'Dengue NS1 Antigen', price: 350, duration: '12 hours', description: 'Early detection test for dengue fever.', icon: '🦟', category: 'specialized' },
+            { id: 17, name: 'Stool Routine & Culture', price: 180, duration: '48 hours', description: 'Examines stool for parasites, bacteria, and digestive problems.', icon: '🔬', category: 'screening' },
+            { id: 18, name: 'PSA (Prostate Test)', price: 420, duration: '24 hours', description: 'Screening test for prostate health in men.', icon: '👨', category: 'specialized' },
+            { id: 19, name: 'Pap Smear Test', price: 600, duration: '72 hours', description: 'Cervical cancer screening test for women.', icon: '👩', category: 'specialized' },
+            { id: 20, name: 'Full Body Health Checkup', price: 2500, duration: '48 hours', description: 'Comprehensive health package with multiple tests.', icon: '🏥', category: 'screening' }
+        ];
+
+        let filteredDiagnostics = [...allDiagnostics];
+
+        function displayDiagnostics(diagnostics) {
+            const grid = document.getElementById('diagnosticsGrid');
+            grid.innerHTML = diagnostics.map(d => `
+                <div class="diagnostic-card">
+                    <div class="diagnostic-icon">${d.icon}</div>
+                    <h3>${d.name}</h3>
+                    <p>${d.description}</p>
+                    <div class="diagnostic-info">
+                        <div class="price">৳${d.price}</div>
+                        <div class="duration">⏱️ ${d.duration}</div>
+                    </div>
+                    <button class="book-btn" onclick="bookDiagnostic('${d.name}', ${d.price})">📅 Book Now</button>
+                </div>
+            `).join('');
+        }
+
+        function filterDiagnostics() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+
+            filteredDiagnostics = allDiagnostics.filter(d => {
+                const matchSearch = d.name.toLowerCase().includes(search) || d.description.toLowerCase().includes(search);
+                const matchCategory = !category || d.category === category;
+                let matchPrice = true;
+                if (price === '0-200') matchPrice = d.price <= 200;
+                else if (price === '200-500') matchPrice = d.price > 200 && d.price <= 500;
+                else if (price === '500+') matchPrice = d.price > 500;
+                return matchSearch && matchCategory && matchPrice;
+            });
+
+            displayDiagnostics(filteredDiagnostics);
+        }
+
+        function bookDiagnostic(name, price) {
+            if (confirm(`Book ${name} for ৳${price}?`)) {
+                alert('✅ Booking confirmed! Redirecting to payment...');
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        // INSTANT LOADING - Display immediately on page load
+        displayDiagnostics(allDiagnostics);
+    </script>
+</body>
+</html>
+
+

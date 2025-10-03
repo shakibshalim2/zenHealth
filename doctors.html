@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - Zen Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6B8E23;
+            --primary-light: #8FBC8F;
+            --secondary-color: #F0E68C;
+            --accent-color: #FFD700;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+            
+            /* Theme Variables */
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #6B8E23, #4CAF50);
+            --nav-text: #ffffff;
+            --border-light: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --card-bg: #2d2d2d;
+            --header-bg: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            --nav-text: #ffffff;
+            --border-light: #444;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--header-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-symbol {
+            width: 24px;
+            height: 24px;
+            position: relative;
+        }
+
+        .zen-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .zen-inner {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo-text {
+            color: var(--nav-text);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .zen {
+            color: var(--white);
+        }
+
+        .health {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--nav-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: #FFE55C;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--nav-text);
+            border: 2px solid var(--nav-text);
+        }
+
+        .btn-outline:hover {
+            background: var(--nav-text);
+            color: var(--primary-color);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle-nav {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle-nav:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .language-toggle {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--header-bg);
+            color: var(--nav-text);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Doctor Cards */
+        .doctor-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px var(--shadow-color);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px var(--shadow-color);
+        }
+
+        .doctor-image {
+            flex-shrink: 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .doctor-image img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-card:hover .doctor-image img {
+            transform: scale(1.05);
+        }
+
+        .rating {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 18px;
+        }
+
+        .rating-text {
+            font-size: 14px;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .experience {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+            background: var(--light-gray);
+            padding: 4px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .doctor-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .doctor-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .doctor-specialization {
+            font-size: 16px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .specialties {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .specialty-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #bbdefb;
+        }
+
+        .working-in {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .availability {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .availability-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--gray);
+            background: var(--light-gray);
+            padding: 6px 10px;
+            border-radius: 12px;
+        }
+
+        .availability-icon {
+            font-size: 16px;
+        }
+
+        .doctor-actions {
+            flex-shrink: 0;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .consultation-price {
+            text-align: right;
+            background: var(--light-gray);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: var(--gray);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .appointment-btn {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .appointment-btn:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 192, 0.3);
+        }
+
+        .online-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .online-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .view-more {
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .view-more:hover {
+            color: var(--primary-color);
+            background: var(--light-gray);
+            transform: scale(1.1);
+        }
+
+        /* Loading and Error States */
+        .loading-container {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e9ecef;
+            border-top: 4px solid #6B8E23;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #6B8E23;
+            margin-bottom: 8px;
+        }
+        
+        .loading-subtitle {
+            font-size: 14px;
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 3rem;
+            background: #f8d7da;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 1px solid #f5c6cb;
+        }
+
+        .error-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .error-message h3 {
+            color: #721c24;
+            margin-bottom: 1rem;
+        }
+
+        .error-message p {
+            color: #721c24;
+            margin-bottom: 1.5rem;
+        }
+
+        .retry-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .retry-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 0;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close {
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 4px;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .doctor-info-card {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+        }
+
+        .doctor-info-card h3 {
+            margin: 0 0 8px 0;
+            color: var(--text-color);
+            font-size: 1.3rem;
+        }
+
+        .doctor-info-card p {
+            margin: 0;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .doctor-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .doctor-actions {
+                align-items: center;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .doctors-section {
+                padding: 2rem 0;
+            }
+
+            .doctor-card {
+                padding: 16px;
+            }
+
+            .doctor-image img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <div class="logo-icon">
+                        <div class="zen-symbol">
+                            <div class="zen-circle"></div>
+                            <div class="zen-inner"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="zen">Zen</span>
+                        <span class="health">Health</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html" class="active">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="language-toggle" onclick="toggleLanguage()">
+                        <span class="icon">🌐</span>
+                        <span class="language-text">বাংলা</span>
+                    </button>
+                    <button class="theme-toggle-nav" onclick="toggleTheme()">
+                        <span class="icon">🌙</span>
+                        <span class="theme-text">Dark</span>
+                    </button>
+                    <button id="admin-btn" class="btn btn-warning" onclick="goToAdmin()" title="Admin Panel" style="display: none;">👑 Admin</button>
+                    <a href="index.html" class="btn btn-outline">Login</a>
+                    <a href="index.html" class="btn btn-primary">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Expert Doctors</h1>
+            <p>Connect with certified healthcare professionals for quality medical care</p>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section">
+        <div class="container">
+            <h2 class="section-title">Available Doctors</h2>
+            <p class="section-subtitle">Choose from our team of experienced healthcare professionals</p>
+            
+            <div id="doctorsContainer">
+                <div class="loading">
+                    <div>🔄 Loading doctors...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ZenHealth</h4>
+                    <p>A complete digital healthcare solution providing secure doctor consultations, prescriptions, and wellness guidance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="medicines.html">Medicines</a></li>
+                        <li><a href="diagnostics.html">Diagnostics</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support & Legal</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Social Media</h4>
+                    <p>📍 Dhaka, Bangladesh</p>
+                    <p>📞 <strong>+8801928045049</strong></p>
+                    <p>📧 <strong>zentorraofficial.info@gmail.com</strong></p>
+                    <p>🌐 <strong>24/7 Available</strong></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zen Health. All rights reserved. | A product by Zentorra Official</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let authToken = null;
+        let currentUser = null;
+
+        // Load doctors from API
+        async function loadDoctors() {
+            const container = document.getElementById('doctorsContainer');
+            
+            // ⚡ INSTANT LOADING: Show doctors immediately, no waiting!
+            const sampleDoctors = [
+                { id: 1, name: 'Dr. Sarah Johnson', specialization: 'Cardiology', rating: 4.8, fee: 150, experience: '10 years', location: 'Dhaka' },
+                { id: 2, name: 'Dr. Michael Chen', specialization: 'Dermatology', rating: 4.9, fee: 120, experience: '8 years', location: 'Chittagong' },
+                { id: 3, name: 'Dr. Emily Davis', specialization: 'Pediatrics', rating: 4.7, fee: 100, experience: '12 years', location: 'Sylhet' },
+                { id: 4, name: 'Dr. Ahmed Rahman', specialization: 'Orthopedics', rating: 4.6, fee: 180, experience: '15 years', location: 'Dhaka' },
+                { id: 5, name: 'Dr. Fatima Khan', specialization: 'Gynecology', rating: 4.9, fee: 160, experience: '9 years', location: 'Chittagong' }
+            ];
+            
+            // Display doctors INSTANTLY - no loading screen!
+            console.log('⚡ Displaying doctors instantly...');
+            displayDoctors(sampleDoctors);
+            
+            // Try to fetch real data in background and update if successful
+            try {
+                console.log('🔄 Fetching latest doctors from API in background...');
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 1500); // 1.5 second timeout
+                
+                const response = await fetch('http://localhost:3000/api/doctors?' + Date.now(), {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Cache-Control': 'no-cache'
+                    },
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                
+                if (response.ok) {
+                    const doctors = await response.json();
+                    console.log('✅ API data received, updating display...');
+                    
+                    if (doctors && doctors.length > 0) {
+                        displayDoctors(doctors);
+                        
+                        // Show success notification
+                        const notification = document.createElement('div');
+                        notification.style.cssText = 'position: fixed; top: 80px; right: 20px; background: #4CAF50; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; animation: slideIn 0.3s ease;';
+                        notification.innerHTML = '✅ Latest data loaded';
+                        document.body.appendChild(notification);
+                        setTimeout(() => notification.remove(), 3000);
+                    }
+                }
+                
+            } catch (error) {
+                console.log('📡 API not available, using cached data');
+                // Data already displayed, no need to do anything
+                
+                // Show a subtle warning that we're using offline data
+                setTimeout(() => {
+                    const warning = document.createElement('div');
+                    warning.className = 'offline-warning';
+                    warning.innerHTML = `
+                        <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 12px; margin: 20px 0; text-align: center; color: #856404;">
+                            <strong>📡 Offline Mode:</strong> Showing cached doctor data. <button onclick="loadDoctors()" style="background: #6B8E23; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Retry Connection</button>
+                        </div>
+                    `;
+                    container.insertBefore(warning, container.firstChild);
+                }, 1000);
+            }
+        }
+
+        // Display doctors in cards
+        function displayDoctors(doctors) {
+            const container = document.getElementById('doctorsContainer');
+            
+            console.log('🎨 Creating doctor cards for', doctors.length, 'doctors');
+            
+            const doctorsHTML = doctors.map((doctor, index) => {
+                console.log(`👨‍⚕️ Creating card for doctor ${index + 1}:`, doctor.name);
+                
+                return `
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <img src="https://via.placeholder.com/140x140/6B8E23/ffffff?text=${doctor.name.split(' ')[0]}" alt="${doctor.name}" />
+                            <div class="rating">
+                                <span class="stars">⭐</span>
+                                <span class="rating-text">${doctor.rating} (${Math.floor(Math.random() * 500) + 100})</span>
+                            </div>
+                            <div class="experience">${doctor.experience}</div>
+                        </div>
+                        <div class="doctor-info">
+                            <h3 class="doctor-name">${doctor.name}</h3>
+                            <p class="doctor-specialization">${doctor.specialization}</p>
+                            <div class="specialties">
+                                <span class="specialty-tag">${doctor.specialization}</span>
+                                <span class="specialty-tag">General Physician</span>
+                            </div>
+                            <p class="working-in">Working in ${doctor.location} Medical Center</p>
+                            <div class="availability">
+                                <div class="availability-item">
+                                    <span class="availability-icon">📹</span>
+                                    <span>Instant Video Call</span>
+                                </div>
+                                <div class="availability-item">
+                                    <span class="availability-icon">📅</span>
+                                    <span>Online Appointment</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <div class="consultation-price">
+                                <span class="price">৳${doctor.fee} (Inc. VAT)</span>
+                                <span class="price-label">Per Consultation</span>
+                            </div>
+                            <button class="btn btn-primary appointment-btn" onclick="bookAppointment(${doctor.id}, '${doctor.name}', ${doctor.fee})">
+                                Appointment
+                            </button>
+                            <button class="btn btn-success online-btn" onclick="startVideoCall(${doctor.id}, '${doctor.name}')">
+                                Online
+                            </button>
+                            <div class="view-more" onclick="viewDoctorDetails(${doctor.id})">
+                                <span>→</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            console.log('📝 Setting container HTML...');
+            container.innerHTML = doctorsHTML;
+            console.log('✅ Doctors displayed successfully!');
+        }
+
+        // Book appointment function
+        function bookAppointment(doctorId, doctorName, price) {
+            const modalHTML = `
+                <div id="appointmentModal" class="modal" style="display: block;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>📅 Book Appointment</h2>
+                            <span class="close" onclick="closeAppointmentModal()">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div class="doctor-info-card">
+                                <h3>${doctorName}</h3>
+                                <p>Consultation Fee: ৳${price} (Inc. VAT)</p>
+                            </div>
+                            <form id="appointmentForm">
+                                <div class="form-group">
+                                    <label for="patientName">Patient Name</label>
+                                    <input type="text" id="patientName" name="patientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientPhone">Phone Number</label>
+                                    <input type="tel" id="patientPhone" name="patientPhone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appointmentDate">Preferred Date</label>
+                                    <input type="date" id="appointmentDate" name="appointmentDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appointmentTime">Preferred Time</label>
+                                    <select id="appointmentTime" name="appointmentTime" required>
+                                        <option value="">Select Time</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="14:00">02:00 PM</option>
+                                        <option value="15:00">03:00 PM</option>
+                                        <option value="16:00">04:00 PM</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="symptoms">Symptoms/Reason for Visit</label>
+                                    <textarea id="symptoms" name="symptoms" rows="3" placeholder="Describe your symptoms or reason for consultation"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" onclick="closeAppointmentModal()">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Book Appointment</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Handle form submission
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    doctorId: doctorId,
+                    doctorName: doctorName,
+                    patientName: document.getElementById('patientName').value,
+                    patientPhone: document.getElementById('patientPhone').value,
+                    appointmentDate: document.getElementById('appointmentDate').value,
+                    appointmentTime: document.getElementById('appointmentTime').value,
+                    symptoms: document.getElementById('symptoms').value,
+                    price: price
+                };
+                
+                console.log('Appointment booking:', formData);
+                alert(`✅ Appointment booked successfully!\n\nDoctor: ${doctorName}\nDate: ${formData.appointmentDate}\nTime: ${formData.appointmentTime}\nFee: ৳${price}`);
+                
+                closeAppointmentModal();
+            });
+        }
+
+        function closeAppointmentModal() {
+            const modal = document.getElementById('appointmentModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Start video call function
+        function startVideoCall(doctorId, doctorName) {
+            alert(`📹 Starting video call with ${doctorName}...\n\nThis feature will be available soon!`);
+        }
+
+        // View doctor details function
+        function viewDoctorDetails(doctorId) {
+            alert(`👨‍⚕️ Viewing detailed profile for Doctor ID: ${doctorId}\n\nThis feature will show detailed doctor information, reviews, and availability.`);
+        }
+
+        // Theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle-nav .theme-text');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeToggle.textContent = 'Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = 'Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load theme from localStorage
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.querySelector('.theme-toggle-nav .theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = 'Light';
+            } else {
+                themeToggle.textContent = 'Dark';
+            }
+        }
+
+        // Language toggle functionality
+        function toggleLanguage() {
+            const languageToggle = document.querySelector('.language-toggle .language-text');
+            
+            if (languageToggle.textContent === 'বাংলা') {
+                languageToggle.textContent = 'English';
+                // Add Bangla translation logic here
+            } else {
+                languageToggle.textContent = 'বাংলা';
+                // Add English translation logic here
+            }
+        }
+
+        // Admin access check
+        async function checkAdminAccess() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/check', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.isAdmin) {
+                    const adminBtn = document.getElementById('admin-btn');
+                    if (adminBtn) {
+                        adminBtn.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking admin access:', error);
+            }
+        }
+
+        function goToAdmin() {
+            window.location.href = 'http://localhost:3000/admin.html';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            checkAdminAccess();
+            loadDoctors(); // Load doctors when page loads
+            console.log('✅ Doctors page loaded successfully!');
+        });
+    </script>
+</body>
+</html>

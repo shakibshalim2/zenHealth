@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicines - Zen Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6B8E23;
+            --primary-light: #8FBC8F;
+            --secondary-color: #F0E68C;
+            --accent-color: #FFD700;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+            
+            /* Theme Variables */
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #6B8E23, #4CAF50);
+            --nav-text: #ffffff;
+            --border-light: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --card-bg: #2d2d2d;
+            --header-bg: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            --nav-text: #ffffff;
+            --border-light: #444;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--header-bg);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Professional Logo Design */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-symbol {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-circle {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+        }
+
+        .zen-inner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .zen {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .health {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .language-toggle .icon {
+            font-size: 1rem;
+        }
+
+        .language-toggle .language-text {
+            font-size: 0.85rem;
+        }
+
+        /* Auth Buttons Container */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Responsive adjustments for auth buttons */
+        @media (max-width: 768px) {
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+            
+            .language-toggle {
+                width: 100%;
+                justify-content: center;
+                min-height: 40px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Medicines Section */
+        .medicines-section {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+
+        .medicines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .medicine-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .medicine-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .medicine-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .medicine-info h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .medicine-category {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .medicine-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .detail-value {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stock-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #28a745;
+        }
+
+        .stock-indicator.low {
+            background-color: #ffc107;
+        }
+
+        .stock-indicator.out {
+            background-color: #dc3545;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            transform: translateY(-2px);
+        }
+
+        .order-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        /* Loading Animation */
+        .loading-container {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e9ecef;
+            border-top: 4px solid #6B8E23;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #6B8E23;
+            margin-bottom: 8px;
+        }
+        
+        .loading-subtitle {
+            font-size: 14px;
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 3rem;
+            color: #dc3545;
+            background: #f8d7da;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .medicines-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .medicine-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <div class="logo-icon">
+                        <div class="zen-symbol">
+                            <div class="zen-circle"></div>
+                            <div class="zen-inner"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="zen">Zen</span>
+                        <span class="health">Health</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="language-toggle" onclick="toggleLanguage()">
+                        <span class="icon">🌐</span>
+                        <span class="language-text">বাংলা</span>
+                    </button>
+                    <button class="btn btn-outline" onclick="toggleTheme()" id="theme-toggle">🌙 Dark</button>
+                    <button id="admin-btn" class="btn btn-warning" onclick="goToAdmin()" title="Admin Panel" style="display: none;">👑 Admin</button>
+                    <a href="#" class="btn btn-outline" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Medicine Collection</h1>
+            <p>Genuine medicines delivered to your doorstep with quality assurance</p>
+        </div>
+    </section>
+
+    <!-- Medicines Section -->
+    <section class="medicines-section">
+        <div class="container">
+            <h2 class="section-title">Available Medicines</h2>
+            <p class="section-subtitle">Browse our comprehensive collection of genuine medicines</p>
+            
+            <div id="medicinesContainer">
+                <div class="loading">
+                    <div>🔄 Loading medicines...</div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ZenHealth</h4>
+                    <p>A complete digital healthcare solution providing secure doctor consultations, prescriptions, and wellness guidance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="medicines.html">Medicines</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="diagnostics.html">Diagnostics</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support & Legal</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#refund">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Social Media</h4>
+                    <p>📍 Dhaka, Bangladesh</p>
+                    <p>📞 <strong>+8801928045049</strong></p>
+                    <p>📧 <a href="mailto:zentorraofficial.info@gmail.com"><strong>zentorraofficial.info@gmail.com</strong></a></p>
+                    <div class="social-links">
+                        <p><strong>Follow us:</strong></p>
+                        <p>🌐 Facebook: <a href="https://www.facebook.com/share/1GJaMffqEo/" target="_blank"><strong>ZenHealth</strong></a></p>
+                        <p>📸 Instagram: <strong>@zenhealth</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <strong>ZenHealth</strong>. All rights reserved.</p>
+                <p><em>A product by <strong>Zentorra Official</strong></em></p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* Footer Styles */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links p {
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom em {
+            color: var(--accent-color);
+        }
+
+        /* Dark theme footer */
+        [data-theme="dark"] .footer {
+            background: #1a1a1a;
+        }
+
+        [data-theme="dark"] .footer-section h4 {
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .footer-section p,
+        [data-theme="dark"] .footer-section ul li a {
+            color: #cccccc;
+        }
+
+        [data-theme="dark"] .footer-bottom {
+            border-top-color: #333;
+        }
+    </style>
+
+    <script>
+        // Language Toggle (Bangla-English)
+        function toggleLanguage() {
+            const body = document.body;
+            const languageToggle = document.querySelector('.language-toggle');
+            const languageText = languageToggle.querySelector('.language-text');
+            
+            if (body.getAttribute('data-language') === 'bangla') {
+                body.removeAttribute('data-language');
+                languageText.textContent = 'বাংলা';
+                localStorage.setItem('language', 'english');
+                translateToEnglish();
+            } else {
+                body.setAttribute('data-language', 'bangla');
+                languageText.textContent = 'English';
+                localStorage.setItem('language', 'bangla');
+                translateToBangla();
+            }
+        }
+
+        // Translate to Bangla - COMPLETE VERSION (NO ENGLISH LEFT)
+        function translateToBangla() {
+            const translations = {
+                // Navigation & Basic UI
+                'Home': 'হোম',
+                'Doctors': 'ডাক্তার',
+                'Medicines': 'ঔষধ',
+                'Dashboard': 'ড্যাশবোর্ড',
+                'Diagnostics': 'ডায়াগনস্টিক',
+                'Packages': 'প্যাকেজ',
+                'Contact': 'যোগাযোগ',
+                'Login': 'লগইন',
+                'Register': 'নিবন্ধন',
+                
+                // Medicine Page Content - COMPLETE PHRASES
+                'Our Medicine Collection': 'আমাদের ঔষধ সংগ্রহ',
+                'Genuine medicines delivered to your doorstep with quality assurance': 'গুণগত নিশ্চয়তা সহ আপনার দরজায় আসল ঔষধ পৌঁছে দেওয়া',
+                'Available Medicines': 'উপলব্ধ ঔষধ',
+                'Browse our comprehensive collection of genuine medicines': 'আসল ঔষধের আমাদের বিস্তৃত সংগ্রহ ব্রাউজ করুন',
+                'Loading medicines...': 'ঔষধ লোড হচ্ছে...',
+                'Error Loading Medicines': 'ঔষধ লোড করতে ত্রুটি',
+                'Failed to load medicines:': 'ঔষধ লোড করতে ব্যর্থ:',
+                'Retry': 'পুনরায় চেষ্টা করুন',
+                'Price:': 'মূল্য:',
+                'Stock Available:': 'স্টক উপলব্ধ:',
+                'units': 'ইউনিট',
+                'In Stock': 'স্টকে আছে',
+                'Low Stock': 'কম স্টক',
+                'Out of Stock': 'স্টক শেষ',
+                'Order Now': 'এখনই অর্ডার করুন',
+                'This medicine is currently out of stock. Please check back later.': 'এই ঔষধ বর্তমানে স্টক শেষ। দয়া করে পরে আবার চেক করুন।',
+                'Order placed for': 'অর্ডার দেওয়া হয়েছে',
+                'This would normally redirect to the ordering system.': 'এটি সাধারণত অর্ডারিং সিস্টেমে রিডাইরেক্ট করবে।',
+                
+                
+                // Additional common words
+                'ZenHealth': 'জেন হেলথ',
+                'Zen Health': 'জেন হেলথ',
+                
+                // COMPLETE WORD-BY-WORD TRANSLATIONS - EVERY SINGLE WORD
+                'Our': 'আমাদের',
+                'Medicine': 'ঔষধ',
+                'Collection': 'সংগ্রহ',
+                'Genuine': 'আসল',
+                'medicines': 'ঔষধ',
+                'delivered': 'পৌঁছে দেওয়া',
+                'to': 'এ',
+                'your': 'আপনার',
+                'doorstep': 'দরজায়',
+                'with': 'সহ',
+                'quality': 'গুণগত',
+                'assurance': 'নিশ্চয়তা',
+                'Available': 'উপলব্ধ',
+                'Browse': 'ব্রাউজ',
+                'our': 'আমাদের',
+                'comprehensive': 'বিস্তৃত',
+                'collection': 'সংগ্রহ',
+                'of': 'এর',
+                'genuine': 'আসল',
+                'Loading': 'লোড',
+                'Error': 'ত্রুটি',
+                'Failed': 'ব্যর্থ',
+                'load': 'লোড',
+                'Price': 'মূল্য',
+                'Stock': 'স্টক',
+                'Available': 'উপলব্ধ',
+                'units': 'ইউনিট',
+                'In': 'এ',
+                'Stock': 'স্টক',
+                'Low': 'কম',
+                'Stock': 'স্টক',
+                'Out': 'বাইরে',
+                'of': 'এর',
+                'Stock': 'স্টক',
+                'Order': 'অর্ডার',
+                'Now': 'এখন',
+                'This': 'এই',
+                'medicine': 'ঔষধ',
+                'is': 'হয়',
+                'currently': 'বর্তমানে',
+                'out': 'বাইরে',
+                'of': 'এর',
+                'stock': 'স্টক',
+                'Please': 'দয়া',
+                'check': 'চেক',
+                'back': 'পিছনে',
+                'later': 'পরে',
+                'placed': 'দেওয়া',
+                'for': 'জন্য',
+                'would': 'করবে',
+                'normally': 'সাধারণত',
+                'redirect': 'রিডাইরেক্ট',
+                'ordering': 'অর্ডারিং',
+                'system': 'সিস্টেম',
+                'Powered': 'চালিত',
+                'by': 'দ্বারা',
+                'product': 'পণ্য',
+                'proudly': 'গর্বের',
+                'developed': 'উন্নত',
+                'and': 'এবং',
+                'maintained': 'রক্ষণাবেক্ষণ',
+                'ZenHealth': 'জেন হেলথ',
+                
+                // Common words that might appear
+                'the': 'দ্য',
+                'a': 'একটি',
+                'an': 'একটি',
+                'and': 'এবং',
+                'or': 'অথবা',
+                'but': 'কিন্তু',
+                'in': 'এ',
+                'on': 'এ',
+                'at': 'এ',
+                'to': 'এ',
+                'for': 'জন্য',
+                'of': 'এর',
+                'with': 'সহ',
+                'by': 'দ্বারা',
+                'from': 'থেকে',
+                'up': 'উপর',
+                'about': 'সম্পর্কে',
+                'into': 'মধ্যে',
+                'through': 'মাধ্যমে',
+                'during': 'সময়',
+                'before': 'আগে',
+                'after': 'পরে',
+                'above': 'উপর',
+                'below': 'নিচে',
+                'between': 'মধ্যে',
+                'among': 'মধ্যে',
+                'under': 'নিচে',
+                'over': 'উপর',
+                'again': 'আবার',
+                'further': 'আরও',
+                'then': 'তারপর',
+                'once': 'একবার',
+                'here': 'এখানে',
+                'there': 'সেখানে',
+                'when': 'যখন',
+                'where': 'যেখানে',
+                'why': 'কেন',
+                'how': 'কিভাবে',
+                'all': 'সব',
+                'any': 'কোন',
+                'both': 'উভয়',
+                'each': 'প্রত্যেক',
+                'few': 'কয়েক',
+                'more': 'আরও',
+                'most': 'সবচেয়ে',
+                'other': 'অন্যান্য',
+                'some': 'কিছু',
+                'such': 'যেমন',
+                'no': 'না',
+                'nor': 'না',
+                'not': 'না',
+                'only': 'শুধুমাত্র',
+                'own': 'নিজের',
+                'same': 'একই',
+                'so': 'তাই',
+                'than': 'থেকে',
+                'too': 'খুব',
+                'very': 'খুব',
+                'can': 'পারি',
+                'will': 'করবে',
+                'just': 'শুধু',
+                'should': 'উচিত',
+                'now': 'এখন',
+                'get': 'পাওয়া',
+                'make': 'তৈরি',
+                'go': 'যাওয়া',
+                'know': 'জানা',
+                'take': 'নেওয়া',
+                'see': 'দেখা',
+                'come': 'আসা',
+                'think': 'ভাবা',
+                'look': 'দেখা',
+                'want': 'চাওয়া',
+                'give': 'দেওয়া',
+                'use': 'ব্যবহার',
+                'find': 'খুঁজে',
+                'tell': 'বলা',
+                'ask': 'জিজ্ঞাসা',
+                'work': 'কাজ',
+                'seem': 'মনে',
+                'feel': 'অনুভব',
+                'try': 'চেষ্টা',
+                'leave': 'ছেড়ে',
+                'call': 'ডাকা',
+                'good': 'ভাল',
+                'new': 'নতুন',
+                'first': 'প্রথম',
+                'last': 'শেষ',
+                'long': 'দীর্ঘ',
+                'great': 'মহান',
+                'little': 'ছোট',
+                'own': 'নিজের',
+                'other': 'অন্যান্য',
+                'old': 'পুরাতন',
+                'right': 'ঠিক',
+                'big': 'বড়',
+                'high': 'উচ্চ',
+                'different': 'ভিন্ন',
+                'small': 'ছোট',
+                'large': 'বড়',
+                'next': 'পরবর্তী',
+                'early': 'প্রথম',
+                'young': 'তরুণ',
+                'important': 'গুরুত্বপূর্ণ',
+                'few': 'কয়েক',
+                'public': 'পাবলিক',
+                'bad': 'খারাপ',
+                'same': 'একই',
+                'able': 'সক্ষম',
+                
+                // Additional medicine-specific words
+                'category': 'বিভাগ',
+                'name': 'নাম',
+                'value': 'মান',
+                'label': 'লেবেল',
+                'detail': 'বিস্তারিত',
+                'item': 'আইটেম',
+                'status': 'অবস্থা',
+                'indicator': 'সূচক',
+                'button': 'বাটন',
+                'disabled': 'নিষ্ক্রিয়',
+                'enabled': 'সক্রিয়',
+                'click': 'ক্লিক',
+                'modal': 'মোডাল',
+                'open': 'খোলা',
+                'close': 'বন্ধ',
+                'here': 'এখানে',
+                'would': 'করবে',
+                'open': 'খোলা',
+                'here': 'এখানে',
+                
+                // MISSING MIXED ENGLISH-BENGALI TRANSLATIONS
+                'সংযোগ সহ সার্টিফাইড ডাক্তার এবং specialists for consultations এবং treatments': 'সার্টিফাইড ডাক্তার এবং বিশেষজ্ঞদের সাথে সংযোগ করুন পরামর্শ এবং চিকিৎসার জন্য',
+                'অর্ডার prescription এবং over-the-counter ঔষধ সহ হোম delivery': 'প্রেসক্রিপশন এবং ওভার-দ্য-কাউন্টার ঔষধ অর্ডার করুন বাড়িতে ডেলিভারি সহ',
+                'বুক ডায়াগনস্টিক টেস্ট এবং get results delivered to আপনার doorstep': 'ডায়াগনস্টিক টেস্ট বুক করুন এবং ফলাফল আপনার দরজায় পৌঁছে দিন',
+                'Comprehensive health checkup প্যাকেজ for individuals এবং families': 'ব্যক্তি এবং পরিবারের জন্য সম্পূর্ণ স্বাস্থ্য পরীক্ষার প্যাকেজ',
+                'Get instant health insights সহ our AI-powered symptom analysis': 'আমাদের এআই-চালিত লক্ষণ বিশ্লেষণের সাথে তাত্ক্ষণিক স্বাস্থ্য অন্তর্দৃষ্টি পান',
+                'Never miss আপনার medication সহ smart reminders via SMS এবং ইমেইল': 'এসএমএস এবং ইমেইলের মাধ্যমে স্মার্ট অনুস্মারক দিয়ে আপনার ওষুধ মিস করবেন না',
+                'Store all আপনার health documents securely in one place': 'আপনার সমস্ত স্বাস্থ্য নথি নিরাপদে এক জায়গায় সংরক্ষণ করুন',
+                'সংযোগ সহ ডাক্তার through secure video calls থেকে হোম': 'বাড়ি থেকে নিরাপদ ভিডিও কলের মাধ্যমে ডাক্তারদের সাথে সংযোগ করুন',
+                'Join virtual queues এবং get real-time waiting time updates': 'ভার্চুয়াল কিউতে যোগ দিন এবং রিয়েল-টাইম অপেক্ষার সময় আপডেট পান',
+                'অর্ডার ঔষধ directly থেকে partnered pharmacies সহ delivery': 'অংশীদার ফার্মেসি থেকে সরাসরি ঔষধ অর্ডার করুন ডেলিভারি সহ',
+                'In case এর medical emergency, call our 24/7 emergency hotline or use our ambulance service': 'চিকিৎসা জরুরি অবস্থায় আমাদের ২৪/৭ জরুরি হটলাইনে কল করুন বা আমাদের অ্যাম্বুলেন্স সেবা ব্যবহার করুন',
+                'Check insurance coverage এবং claim directly through our platform': 'আমাদের প্ল্যাটফর্মের মাধ্যমে সরাসরি বিমা কভারেজ পরীক্ষা করুন এবং দাবি করুন',
+                'Have questions about আমাদের সেবা? We\'re here to help!': 'আমাদের সেবা সম্পর্কে প্রশ্ন আছে? আমরা সাহায্যের জন্য এখানে আছি!',
+                
+                // ADDITIONAL MISSING WORDS
+                'specialists': 'বিশেষজ্ঞ',
+                'prescription': 'প্রেসক্রিপশন',
+                'over-the-counter': 'ওভার-দ্য-কাউন্টার',
+                'delivery': 'ডেলিভারি',
+                'get': 'পাওয়া',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'doorstep': 'দরজায়',
+                'Comprehensive': 'সম্পূর্ণ',
+                'checkup': 'পরীক্ষা',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'analysis': 'বিশ্লেষণ',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'smart': 'স্মার্ট',
+                'reminders': 'অনুস্মারক',
+                'via': 'মাধ্যমে',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'Store': 'সংরক্ষণ',
+                'all': 'সব',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'calls': 'কল',
+                'from': 'থেকে',
+                'home': 'বাড়ি',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'real-time': 'রিয়েল-টাইম',
+                'waiting': 'অপেক্ষা',
+                'time': 'সময়',
+                'updates': 'আপডেট',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'case': 'ক্ষেত্রে',
+                'medical': 'চিকিৎসা',
+                'emergency': 'জরুরি',
+                'call': 'কল',
+                'our': 'আমাদের',
+                '24/7': '২৪/৭',
+                'hotline': 'হটলাইন',
+                'or': 'অথবা',
+                'use': 'ব্যবহার',
+                'ambulance': 'অ্যাম্বুলেন্স',
+                'service': 'সেবা',
+                'Check': 'পরীক্ষা',
+                'insurance': 'বিমা',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Have': 'আছে',
+                'questions': 'প্রশ্ন',
+                'about': 'সম্পর্কে',
+                'We': 'আমরা',
+                'are': 'হয়',
+                'here': 'এখানে',
+                'to': 'এ',
+                'help': 'সাহায্য',
+                
+                // CRITICAL MISSING ENGLISH WORDS FROM IMAGES
+                'specialists': 'বিশেষজ্ঞ',
+                'consultations': 'পরামর্শ',
+                'treatments': 'চিকিৎসা',
+                'prescription': 'প্রেসক্রিপশন',
+                'over-the-counter': 'ওভার-দ্য-কাউন্টার',
+                'delivery': 'ডেলিভারি',
+                'get': 'পাওয়া',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'doorstep': 'দরজায়',
+                'health': 'স্বাস্থ্য',
+                'package': 'প্যাকেজ',
+                'packages': 'প্যাকেজ',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'symptom': 'লক্ষণ',
+                'analysis': 'বিশ্লেষণ',
+                'Never': 'কখনো',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'smart': 'স্মার্ট',
+                'reminders': 'অনুস্মারক',
+                'via': 'মাধ্যমে',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'Store': 'সংরক্ষণ',
+                'all': 'সব',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'video': 'ভিডিও',
+                'calls': 'কল',
+                'from': 'থেকে',
+                'home': 'বাড়ি',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'real-time': 'রিয়েল-টাইম',
+                'waiting': 'অপেক্ষা',
+                'time': 'সময়',
+                'updates': 'আপডেট',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'case': 'ক্ষেত্রে',
+                'medical': 'চিকিৎসা',
+                'emergency': 'জরুরি',
+                'call': 'কল',
+                '24/7': '২৪/৭',
+                'hotline': 'হটলাইন',
+                'or': 'অথবা',
+                'use': 'ব্যবহার',
+                'ambulance': 'অ্যাম্বুলেন্স',
+                'service': 'সেবা',
+                'Check': 'পরীক্ষা',
+                'insurance': 'বিমা',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Have': 'আছে',
+                'questions': 'প্রশ্ন',
+                'about': 'সম্পর্কে',
+                'We': 'আমরা',
+                'are': 'হয়',
+                'here': 'এখানে',
+                'to': 'এ',
+                'Available': 'উপলব্ধ',
+                'Address': 'ঠিকানা',
+                'Hours': 'ঘন্টা',
+                'Zen': 'জেন',
+                'Health': 'হেলথ',
+                'com': 'কম',
+                'info': 'ইনফো',
+                '@': '@',
+                '+': '+',
+                '0': '০',
+                '1': '১',
+                '2': '২',
+                '3': '৩',
+                '4': '৪',
+                '5': '৫',
+                '6': '৬',
+                '7': '৭',
+                '8': '৮',
+                '9': '৯',
+                
+                // Zentorra Official Branding
+                'A product by Zentorra Official': 'জেন্টোরা অফিসিয়াল দ্বারা তৈরি একটি পণ্য',
+                'Zentorra Official': 'জেন্টোরা অফিসিয়াল',
+                'product': 'পণ্য',
+                'by': 'দ্বারা'
+            };
+
+            // ULTRA-AGGRESSIVE translation function - NO ENGLISH LEFT
+            function translateElement(element) {
+                if (element.nodeType === 3) { // Text node
+                    let text = element.textContent;
+                    
+                    // First pass: Apply exact phrase matches (longer phrases first)
+                    const sortedKeys = Object.keys(translations).sort((a, b) => b.length - a.length);
+                    sortedKeys.forEach(english => {
+                        const bangla = translations[english];
+                        // Use word boundaries and case-insensitive matching
+                        const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    
+                    // Second pass: Catch any remaining English words with aggressive matching
+                    const commonEnglishWords = [
+                        'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
+                        'from', 'up', 'about', 'into', 'through', 'during', 'before', 'after', 'above', 'below',
+                        'between', 'among', 'under', 'over', 'again', 'further', 'then', 'once', 'here', 'there',
+                        'when', 'where', 'why', 'how', 'all', 'any', 'both', 'each', 'few', 'more', 'most',
+                        'other', 'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same', 'so', 'than',
+                        'too', 'very', 'can', 'will', 'just', 'should', 'now', 'get', 'make', 'go', 'know',
+                        'take', 'see', 'come', 'think', 'look', 'want', 'give', 'use', 'find', 'tell', 'ask',
+                        'work', 'seem', 'feel', 'try', 'leave', 'call', 'good', 'new', 'first', 'last', 'long',
+                        'great', 'little', 'old', 'right', 'big', 'high', 'different', 'small', 'large', 'next',
+                        'early', 'young', 'important', 'public', 'bad', 'able', 'category', 'name', 'value',
+                        'label', 'detail', 'item', 'status', 'indicator', 'button', 'disabled', 'enabled',
+                        'click', 'modal', 'open', 'close', 'here', 'would', 'open', 'here'
+                    ];
+                    
+                    commonEnglishWords.forEach(word => {
+                        if (translations[word]) {
+                            const regex = new RegExp(`\\b${word}\\b`, 'gi');
+                            text = text.replace(regex, translations[word]);
+                        }
+                    });
+                    
+                    element.textContent = text;
+                } else if (element.nodeType === 1) { // Element node
+                    // Skip script and style elements
+                    if (element.tagName !== 'SCRIPT' && element.tagName !== 'STYLE') {
+                        // Also translate placeholder attributes
+                        if (element.placeholder) {
+                            let placeholderText = element.placeholder;
+                            Object.keys(translations).forEach(english => {
+                                const bangla = translations[english];
+                                const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                                placeholderText = placeholderText.replace(regex, bangla);
+                            });
+                            element.placeholder = placeholderText;
+                        }
+                        
+                        // Translate title attributes
+                        if (element.title) {
+                            let titleText = element.title;
+                            Object.keys(translations).forEach(english => {
+                                const bangla = translations[english];
+                                const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                                titleText = titleText.replace(regex, bangla);
+                            });
+                            element.title = titleText;
+                        }
+                        
+                        // Recursively translate child nodes
+                        Array.from(element.childNodes).forEach(child => {
+                            translateElement(child);
+                        });
+                    }
+                }
+            }
+
+            // Apply translations to all elements
+            translateElement(document.body);
+            
+            // Third pass: Force translate any remaining English text
+            setTimeout(() => {
+                const allTextNodes = [];
+                const walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+                
+                let node;
+                while (node = walker.nextNode()) {
+                    if (node.textContent.trim() && 
+                        !node.parentElement.tagName.match(/^(SCRIPT|STYLE)$/i)) {
+                        allTextNodes.push(node);
+                    }
+                }
+                
+                allTextNodes.forEach(textNode => {
+                    let text = textNode.textContent;
+                    Object.keys(translations).forEach(english => {
+                        const bangla = translations[english];
+                        const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    textNode.textContent = text;
+                });
+            }, 100);
+            
+            // Also translate any dynamically added content
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'childList') {
+                        mutation.addedNodes.forEach(function(node) {
+                            if (node.nodeType === 1) { // Element node
+                                translateElement(node);
+                            }
+                        });
+                    }
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        // Translate to English
+        function translateToEnglish() {
+            // Reload the page to get original English content
+            location.reload();
+        }
+
+        // Load saved language
+        function loadLanguage() {
+            const savedLanguage = localStorage.getItem('language');
+            const languageToggle = document.querySelector('.language-toggle');
+            const languageText = languageToggle.querySelector('.language-text');
+            
+            if (savedLanguage === 'bangla') {
+                document.body.setAttribute('data-language', 'bangla');
+                languageText.textContent = 'English';
+                translateToBangla();
+            } else {
+                languageText.textContent = 'বাংলা';
+            }
+        }
+
+        // Load medicines when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Medicines page loaded - fetching medicines...');
+            loadLanguage();
+            loadMedicines();
+            checkAdminAccess();
+        });
+
+        async function loadMedicines() {
+            const container = document.getElementById('medicinesContainer');
+            
+            // ⚡ INSTANT LOADING: Show medicines immediately, no waiting!
+            const sampleMedicines = [
+                { id: 1, name: 'Paracetamol 500mg', price: 25.99, category: 'Pain Relief', stock: 100 },
+                { id: 2, name: 'Amoxicillin 250mg', price: 45.50, category: 'Antibiotic', stock: 50 },
+                { id: 3, name: 'Vitamin D3', price: 35.75, category: 'Supplements', stock: 75 },
+                { id: 4, name: 'Ibuprofen 400mg', price: 22.99, category: 'Pain Relief', stock: 85 },
+                { id: 5, name: 'Omeprazole 20mg', price: 38.50, category: 'Digestive Health', stock: 60 },
+                { id: 6, name: 'Cetirizine 10mg', price: 18.99, category: 'Allergy Relief', stock: 90 },
+                { id: 7, name: 'Metformin 500mg', price: 42.00, category: 'Diabetes Care', stock: 45 },
+                { id: 8, name: 'Aspirin 75mg', price: 15.99, category: 'Cardiovascular', stock: 120 },
+                { id: 9, name: 'Multivitamin Complex', price: 55.00, category: 'Supplements', stock: 70 },
+                { id: 10, name: 'Zinc Tablets', price: 28.50, category: 'Supplements', stock: 80 }
+            ];
+            
+            // Display medicines INSTANTLY - no loading screen!
+            console.log('⚡ Displaying medicines instantly...');
+            displayMedicines(sampleMedicines);
+            
+            // Try to fetch real data in background and update if successful
+            try {
+                console.log('🔄 Fetching latest medicines from API in background...');
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 1500); // 1.5 second timeout
+                
+                const response = await fetch('http://localhost:3000/api/medicines?' + Date.now(), {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Cache-Control': 'no-cache'
+                    },
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                
+                if (response.ok) {
+                    const medicines = await response.json();
+                    console.log('✅ API data received, updating display...');
+                    
+                    if (medicines && medicines.length > 0) {
+                        displayMedicines(medicines);
+                        
+                        // Show success notification
+                        const notification = document.createElement('div');
+                        notification.style.cssText = 'position: fixed; top: 80px; right: 20px; background: #4CAF50; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; animation: slideIn 0.3s ease;';
+                        notification.innerHTML = '✅ Latest data loaded';
+                        document.body.appendChild(notification);
+                        setTimeout(() => notification.remove(), 3000);
+                    }
+                }
+                
+            } catch (error) {
+                console.log('📡 API not available, using cached data');
+                // Data already displayed, no need to do anything
+                
+                // Show a subtle warning that we're using offline data
+                setTimeout(() => {
+                    const warning = document.createElement('div');
+                    warning.className = 'offline-warning';
+                    warning.innerHTML = `
+                        <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 12px; margin: 20px 0; text-align: center; color: #856404;">
+                            <strong>📡 Offline Mode:</strong> Showing cached medicine data. <button onclick="loadMedicines()" style="background: #6B8E23; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Retry Connection</button>
+                        </div>
+                    `;
+                    container.insertBefore(warning, container.firstChild);
+                }, 1000);
+            }
+        }
+
+        function displayMedicines(medicines) {
+            const container = document.getElementById('medicinesContainer');
+            
+            const medicinesHTML = medicines.map(medicine => {
+                const stockStatus = medicine.stock > 50 ? 'in-stock' : medicine.stock > 10 ? 'low' : 'out';
+                const stockClass = stockStatus === 'in-stock' ? '' : stockStatus === 'low' ? 'low' : 'out';
+                const isOutOfStock = medicine.stock === 0;
+                
+                return `
+                    <div class="medicine-card">
+                        <div class="medicine-header">
+                            <div class="medicine-icon">💊</div>
+                            <div class="medicine-info">
+                                <h3>${medicine.name}</h3>
+                                <div class="medicine-category">${medicine.category}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="medicine-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Price:</span>
+                                <span class="detail-value">$${medicine.price}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Stock Available:</span>
+                                <span class="detail-value">${medicine.stock} units</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stock-status">
+                            <div class="stock-indicator ${stockClass}"></div>
+                            <span class="detail-value">
+                                ${stockStatus === 'in-stock' ? 'In Stock' : 
+                                  stockStatus === 'low' ? 'Low Stock' : 'Out of Stock'}
+                            </span>
+                        </div>
+                        
+                        <button class="order-btn" ${isOutOfStock ? 'disabled' : ''} 
+                                onclick="orderMedicine('${medicine.name}', '${medicine.category}', ${medicine.price}, ${medicine.stock})">
+                            ${isOutOfStock ? 'Out of Stock' : `📦 Order Now - $${medicine.price}`}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = medicinesHTML;
+            console.log('Medicines displayed successfully');
+        }
+
+        function orderMedicine(medicineName, category, price, stock) {
+            if (stock === 0) {
+                alert('This medicine is currently out of stock. Please check back later.');
+                return;
+            }
+            
+            alert(`Order placed for ${medicineName} (${category})\nPrice: $${price}\nStock: ${stock} units available\n\nThis would normally redirect to the ordering system.`);
+        }
+
+        // Modal functions (placeholder)
+        function openModal(modalId) {
+            alert(`${modalId} modal would open here.`);
+        }
+
+        // DARK/LIGHT MODE TOGGLE SYSTEM
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            if (currentTheme === 'dark') {
+                // Switch to light mode
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '🌙 Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Switch to dark mode
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '☀️ Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme on page load
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '☀️ Light';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '🌙 Dark';
+            }
+        }
+
+        // Load theme when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+        });
+    
+        // Admin Functions
+        async function checkAdminAccess() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/check', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.isAdmin) {
+                    const adminBtn = document.getElementById('admin-btn');
+                    if (adminBtn) {
+                        adminBtn.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking admin access:', error);
+            }
+        }
+
+        function goToAdmin() {
+            window.location.href = 'http://localhost:3000/admin.html';
+        }
+    </script>
+</body>
+</html>

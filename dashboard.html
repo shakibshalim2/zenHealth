@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Zen Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6B8E23;
+            --primary-light: #8FBC8F;
+            --secondary-color: #F0E68C;
+            --accent-color: #FFD700;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #7BA05B;
+            --primary-light: #9BCB7B;
+            --secondary-color: #D4C5A0;
+            --accent-color: #FFE55C;
+            --white: #1a1a1a;
+            --light-gray: #2d2d2d;
+            --gray: #a0a0a0;
+            --dark-gray: #e0e0e0;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #F44336;
+            --info: #2196F3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Professional Logo Design */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-symbol {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-circle {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+        }
+
+        .zen-inner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .zen {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .health {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .feature-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .feature-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: var(--dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: var(--danger);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .emergency-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .emergency-btn {
+            background: var(--white);
+            color: var(--danger);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Find Hospital Section */
+        .find-hospital-section {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            border: 2px solid #2c5530;
+            color: #2c5530;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .find-hospital-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c5530;
+        }
+
+        .find-hospital-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+            color: #2c5530;
+        }
+
+        .hospital-btn {
+            background: #2c5530;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hospital-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(44, 85, 48, 0.3);
+            background: #1e3a21;
+        }
+
+
+        /* Professional Footer */
+        .dashboard-footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .dashboard-footer .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-footer .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .dashboard-footer .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .dashboard-footer .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-footer .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .dashboard-footer .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .dashboard-footer .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-footer .footer-section a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .dashboard-footer .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .dashboard-footer .social-links p {
+            margin-bottom: 0.3rem;
+        }
+
+        .dashboard-footer .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-actions {
+                flex-direction: column;
+            }
+
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span class="icon">🌙</span>
+        <span class="theme-text">Dark</span>
+    </button>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button class="lang-btn" onclick="toggleLanguage()">🌐 বাংলা / English</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <div class="logo-icon">
+                        <div class="zen-symbol">
+                            <div class="zen-circle"></div>
+                            <div class="zen-inner"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="zen">Zen</span>
+                        <span class="health">Health</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Advanced Healthcare Dashboard</h1>
+                <p>Access all your healthcare features in one place. Manage your health with AI-powered tools and smart features.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- AI Symptom Checker -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-title">AI Symptom Checker</div>
+                    </div>
+                    <div class="feature-description">
+                        Get instant health insights with our AI-powered symptom analysis. Enter your symptoms and receive possible conditions and recommendations.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="openSymptomChecker()">Check Symptoms</button>
+                        <button class="btn btn-outline" onclick="viewHistory()">View History</button>
+                    </div>
+                </div>
+
+                <!-- Medicine Reminder -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">⏰</div>
+                        <div class="feature-title">Medicine Reminder</div>
+                    </div>
+                    <div class="feature-description">
+                        Never miss your medication again. Set smart reminders for your medicines with SMS, email, and app notifications.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="setReminder()">Set Reminder</button>
+                        <button class="btn btn-outline" onclick="viewMedicines()">View Medicines</button>
+                    </div>
+                </div>
+
+                <!-- Health Wallet -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">💳</div>
+                        <div class="feature-title">Digital Health Wallet</div>
+                    </div>
+                    <div class="feature-description">
+                        Store all your health documents securely. Upload prescriptions, lab reports, and medical records in one place.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="openWallet()">Open Wallet</button>
+                        <button class="btn btn-outline" onclick="uploadDocument()">Upload Document</button>
+                    </div>
+                </div>
+
+                <!-- Video Consultation -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📹</div>
+                        <div class="feature-title">Video Consultation</div>
+                    </div>
+                    <div class="feature-description">
+                        Connect with doctors through secure video calls. Get instant prescriptions and medical advice from the comfort of your home.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="startVideoCall()">Start Call</button>
+                        <button class="btn btn-outline" onclick="viewAppointments()">View Appointments</button>
+                    </div>
+                </div>
+
+                <!-- Health Packages -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🎁</div>
+                        <div class="feature-title">Health Packages</div>
+                    </div>
+                    <div class="feature-description">
+                        Subscribe to comprehensive health packages for individuals and families. Get unlimited consultations and health checkups.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewPackages()">View Packages</button>
+                        <button class="btn btn-outline" onclick="subscribePackage()">Subscribe</button>
+                    </div>
+                </div>
+
+                <!-- Smart Queue -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">⏱️</div>
+                        <div class="feature-title">Smart Queue System</div>
+                    </div>
+                    <div class="feature-description">
+                        Join virtual queues for clinics and hospitals. Get real-time updates on waiting times and your position in line.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="joinQueue()">Join Queue</button>
+                        <button class="btn btn-outline" onclick="checkQueueStatus()">Check Status</button>
+                    </div>
+                </div>
+
+                <!-- Pharmacy Ordering -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🏥</div>
+                        <div class="feature-title">Pharmacy Ordering</div>
+                    </div>
+                    <div class="feature-description">
+                        Order medicines directly from partnered pharmacies. Get home delivery and track your orders in real-time.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="orderMedicine()">Order Medicine</button>
+                        <button class="btn btn-outline" onclick="trackOrder()">Track Order</button>
+                    </div>
+                </div>
+
+                <!-- Lab Tests -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🧪</div>
+                        <div class="feature-title">Lab Tests</div>
+                    </div>
+                    <div class="feature-description">
+                        Book diagnostic tests and lab appointments. Get results delivered to your health wallet automatically.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="bookTest()">Book Test</button>
+                        <button class="btn btn-outline" onclick="viewResults()">View Results</button>
+                    </div>
+                </div>
+
+                <!-- Health Literacy -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-title">Health Literacy Hub</div>
+                    </div>
+                    <div class="feature-description">
+                        Access educational content about diseases, prevention, and healthy living. Available in multiple languages.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewArticles()">Read Articles</button>
+                        <button class="btn btn-outline" onclick="watchVideos()">Watch Videos</button>
+                    </div>
+                </div>
+
+                <!-- Digital Prescription Vault -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🧾</div>
+                        <div class="feature-title">Digital Prescription Vault</div>
+                    </div>
+                    <div class="feature-description">
+                        Securely store and access all your digital prescriptions. Download and share prescriptions with pharmacies.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewPrescriptions()">View Prescriptions</button>
+                        <button class="btn btn-outline" onclick="downloadPrescription()">Download</button>
+                    </div>
+                </div>
+
+                <!-- Smart Appointment Reminder -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">⏰</div>
+                        <div class="feature-title">Smart Appointment Reminder</div>
+                    </div>
+                    <div class="feature-description">
+                        Get personalized reminders for your appointments via SMS, email, and in-app notifications.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="setAppointmentReminder()">Set Reminder</button>
+                        <button class="btn btn-outline" onclick="viewAppointments()">View Appointments</button>
+                    </div>
+                </div>
+
+                <!-- Daily Healthcare Tips -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-title">Daily Healthcare Tips</div>
+                    </div>
+                    <div class="feature-description">
+                        Receive doctor-approved tips on diet, sleep, stress management, and mental well-being daily.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewDailyTips()">View Tips</button>
+                        <button class="btn btn-outline" onclick="subscribeTips()">Subscribe</button>
+                    </div>
+                </div>
+
+                <!-- Exercise & Wellness Guide -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🏃</div>
+                        <div class="feature-title">Exercise & Wellness Guide</div>
+                    </div>
+                    <div class="feature-description">
+                        Access detailed exercise guidelines with video guides by certified trainers and doctors.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewExercisePlans()">View Plans</button>
+                        <button class="btn btn-outline" onclick="startWorkout()">Start Workout</button>
+                    </div>
+                </div>
+
+                <!-- Health Literacy Hub -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-title">Health Literacy Hub</div>
+                    </div>
+                    <div class="feature-description">
+                        Access educational content about diseases, prevention, and healthy living. Available in multiple languages.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewHealthArticles()">Read Articles</button>
+                        <button class="btn btn-outline" onclick="watchHealthVideos()">Watch Videos</button>
+                    </div>
+                </div>
+
+                <!-- Insurance Integration -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-title">Insurance Integration</div>
+                    </div>
+                    <div class="feature-description">
+                        Check insurance coverage and claim directly through our platform. Verify benefits before appointments.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="checkInsuranceCoverage()">Check Coverage</button>
+                        <button class="btn btn-outline" onclick="submitInsuranceClaim()">Submit Claim</button>
+                    </div>
+                </div>
+
+                <!-- Multilingual Support -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-title">Multilingual Support</div>
+                    </div>
+                    <div class="feature-description">
+                        Full Bengali and English support for inclusive healthcare access. Switch languages anytime.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="switchToBengali()">বাংলা</button>
+                        <button class="btn btn-outline" onclick="switchToEnglish()">English</button>
+                    </div>
+                </div>
+
+                <!-- 24/7 Chatbot -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-title">24/7 AI Chatbot</div>
+                    </div>
+                    <div class="feature-description">
+                        AI chatbot for FAQs with human escalation. Get instant answers to health questions anytime.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="openChatbot()">Start Chat</button>
+                        <button class="btn btn-outline" onclick="escalateToHuman()">Human Support</button>
+                    </div>
+                </div>
+
+                <!-- Doctor Performance Dashboard -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">Doctor Performance Dashboard</div>
+                    </div>
+                    <div class="feature-description">
+                        Analytics for doctors including consultations, patient satisfaction, and follow-ups.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewDoctorAnalytics()">View Analytics</button>
+                        <button class="btn btn-outline" onclick="viewPatientSatisfaction()">Satisfaction</button>
+                    </div>
+                </div>
+
+                <!-- AI Note-Taking -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📝</div>
+                        <div class="feature-title">AI Note-Taking for Doctors</div>
+                    </div>
+                    <div class="feature-description">
+                        AI generates consultation notes and draft prescriptions during video calls for doctor approval.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="startAINoteTaking()">Start Notes</button>
+                        <button class="btn btn-outline" onclick="reviewAIPrescription()">Review Prescription</button>
+                    </div>
+                </div>
+
+                <!-- Verified Doctor Badges -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">✅</div>
+                        <div class="feature-title">Verified Doctor Badges</div>
+                    </div>
+                    <div class="feature-description">
+                        Profile trust indicators with verified certificates, experience, and patient reviews.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewVerifiedDoctors()">View Verified</button>
+                        <button class="btn btn-outline" onclick="verifyDoctor()">Verify Doctor</button>
+                    </div>
+                </div>
+
+                <!-- Diagnostic Center Tie-Ups -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🏥</div>
+                        <div class="feature-title">Diagnostic Center Tie-Ups</div>
+                    </div>
+                    <div class="feature-description">
+                        Book lab tests from partnered centers with automatic report upload to health wallet.
+                    </div>
+                    <div class="feature-actions">
+                        <button class="btn btn-primary" onclick="viewDiagnosticCenters()">View Centers</button>
+                        <button class="btn btn-outline" onclick="bookLabTest()">Book Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Section -->
+            <div class="emergency-section">
+                <h3>🚨 Emergency Services</h3>
+                <p>In case of medical emergency, call our 24/7 emergency hotline or use our ambulance service.</p>
+                <button class="emergency-btn" onclick="callAmbulance()">Call Emergency (999)</button>
+            </div>
+
+            <!-- Find Hospital Section -->
+            <div class="find-hospital-section">
+                <h3>🏥 Find Hospital</h3>
+                <p>Find nearest hospitals with Google Maps integration, location services, and real-time data.</p>
+                <button class="hospital-btn" onclick="findNearestHospital()">Find Hospital</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="dashboard-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ZenHealth</h4>
+                    <p>A complete digital healthcare solution providing secure doctor consultations, prescriptions, and wellness guidance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="medicines.html">Medicines</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support & Legal</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#refund">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Social Media</h4>
+                    <p>📍 Dhaka, Bangladesh</p>
+                    <p>📞 <strong>+8801928045049</strong></p>
+                    <p>📧 <a href="mailto:zentorraofficial.info@gmail.com"><strong>zentorraofficial.info@gmail.com</strong></a></p>
+                    <div class="social-links">
+                        <p><strong>Follow us:</strong></p>
+                        <p>📸 Instagram: <strong>@zen.torra</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <strong>ZenHealth</strong>. All rights reserved.</p>
+                <p><em>A product by <strong>Zentorra Official</strong></em></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            const themeIcon = themeToggle.querySelector('.icon');
+            const themeText = themeToggle.querySelector('.theme-text');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.querySelector('.theme-toggle');
+            const themeIcon = themeToggle.querySelector('.icon');
+            const themeText = themeToggle.querySelector('.theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+        }
+
+        // Language Toggle (Bangla-English)
+        function toggleLanguage() {
+            const body = document.body;
+            const langBtn = document.querySelector('.lang-btn');
+            
+            if (body.getAttribute('data-language') === 'bangla') {
+                body.removeAttribute('data-language');
+                langBtn.textContent = '🌐 বাংলা / English';
+                localStorage.setItem('language', 'english');
+                translateToEnglish();
+            } else {
+                body.setAttribute('data-language', 'bangla');
+                langBtn.textContent = '🌐 English / বাংলা';
+                localStorage.setItem('language', 'bangla');
+                translateToBangla();
+            }
+        }
+
+        // Translate to Bangla - ULTRA-COMPREHENSIVE VERSION (NO ENGLISH LEFT)
+        function translateToBangla() {
+            const translations = {
+                // Navigation & Basic UI
+                'Home': 'হোম',
+                'Doctors': 'ডাক্তার',
+                'Medicines': 'ঔষধ',
+                'Dashboard': 'ড্যাশবোর্ড',
+                'Diagnostics': 'ডায়াগনস্টিক',
+                'Packages': 'প্যাকেজ',
+                'Contact': 'যোগাযোগ',
+                'Dark': 'অন্ধকার',
+                'Light': 'আলো',
+                'English': 'ইংরেজি',
+                'বাংলা': 'বাংলা',
+                
+                // Dashboard Header
+                'Advanced Healthcare Dashboard': 'উন্নত স্বাস্থ্যসেবা ড্যাশবোর্ড',
+                'Access all your healthcare features in one place. Manage your health with AI-powered tools and smart features.': 'এক জায়গায় আপনার সমস্ত স্বাস্থ্যসেবা বৈশিষ্ট্য অ্যাক্সেস করুন। এআই-চালিত সরঞ্জাম এবং স্মার্ট বৈশিষ্ট্য দিয়ে আপনার স্বাস্থ্য পরিচালনা করুন।',
+                
+                // Dashboard Features
+                'AI Symptom Checker': 'এআই লক্ষণ পরীক্ষক',
+                'Get instant health insights with our AI-powered symptom analysis. Enter your symptoms and receive possible conditions and recommendations.': 'আমাদের এআই-চালিত লক্ষণ বিশ্লেষণের সাথে তাত্ক্ষণিক স্বাস্থ্য অন্তর্দৃষ্টি পান। আপনার লক্ষণগুলি লিখুন এবং সম্ভাব্য অবস্থা এবং সুপারিশ পান।',
+                'Check Symptoms': 'লক্ষণ পরীক্ষা করুন',
+                'View History': 'ইতিহাস দেখুন',
+                
+                'Medicine Reminder': 'ঔষধের অনুস্মারক',
+                'Never miss your medication again. Set smart reminders for your medicines with SMS, email, and app notifications.': 'আবার আপনার ওষুধ মিস করবেন না। এসএমএস, ইমেইল এবং অ্যাপ বিজ্ঞপ্তি দিয়ে আপনার ওষুধের জন্য স্মার্ট অনুস্মারক সেট করুন।',
+                'Set Reminder': 'অনুস্মারক সেট করুন',
+                'View Medicines': 'ঔষধ দেখুন',
+                
+                'Digital Health Wallet': 'ডিজিটাল স্বাস্থ্য ওয়ালেট',
+                'Store all your health documents securely. Upload prescriptions, lab reports, and medical records in one place.': 'আপনার সমস্ত স্বাস্থ্য নথি নিরাপদে সংরক্ষণ করুন। এক জায়গায় প্রেসক্রিপশন, ল্যাব রিপোর্ট এবং মেডিকেল রেকর্ড আপলোড করুন।',
+                'Open Wallet': 'ওয়ালেট খুলুন',
+                'Upload Document': 'নথি আপলোড করুন',
+                
+                'Video Consultation': 'ভিডিও পরামর্শ',
+                'Connect with doctors through secure video calls. Get instant prescriptions and medical advice from the comfort of your home.': 'নিরাপদ ভিডিও কলের মাধ্যমে ডাক্তারদের সাথে সংযোগ করুন। আপনার বাড়ির আরাম থেকে তাত্ক্ষণিক প্রেসক্রিপশন এবং মেডিকেল পরামর্শ পান।',
+                'Start Call': 'কল শুরু করুন',
+                'View Appointments': 'অ্যাপয়েন্টমেন্ট দেখুন',
+                
+                'Health Packages': 'স্বাস্থ্য প্যাকেজ',
+                'Subscribe to comprehensive health packages for individuals and families. Get unlimited consultations and health checkups.': 'ব্যক্তি এবং পরিবারের জন্য সম্পূর্ণ স্বাস্থ্য প্যাকেজে সাবস্ক্রাইব করুন। সীমাহীন পরামর্শ এবং স্বাস্থ্য পরীক্ষা পান।',
+                'View Packages': 'প্যাকেজ দেখুন',
+                'Subscribe': 'সাবস্ক্রাইব করুন',
+                
+                'Smart Queue System': 'স্মার্ট কিউ সিস্টেম',
+                'Join virtual queues for clinics and hospitals. Get real-time updates on waiting times and your position in line.': 'ক্লিনিক এবং হাসপাতালের জন্য ভার্চুয়াল কিউতে যোগ দিন। অপেক্ষার সময় এবং লাইনে আপনার অবস্থানের রিয়েল-টাইম আপডেট পান।',
+                'Join Queue': 'কিউতে যোগ দিন',
+                'Check Status': 'অবস্থা পরীক্ষা করুন',
+                
+                'Pharmacy Ordering': 'ফার্মেসি অর্ডারিং',
+                'Order medicines directly from partnered pharmacies. Get home delivery and track your orders in real-time.': 'অংশীদার ফার্মেসি থেকে সরাসরি ওষুধ অর্ডার করুন। বাড়িতে ডেলিভারি পান এবং রিয়েল-টাইমে আপনার অর্ডার ট্র্যাক করুন।',
+                'Order Medicine': 'ঔষধ অর্ডার করুন',
+                'Track Order': 'অর্ডার ট্র্যাক করুন',
+                
+                'Lab Tests': 'ল্যাব টেস্ট',
+                'Book diagnostic tests and lab appointments. Get results delivered to your health wallet automatically.': 'ডায়াগনস্টিক টেস্ট এবং ল্যাব অ্যাপয়েন্টমেন্ট বুক করুন। ফলাফল স্বয়ংক্রিয়ভাবে আপনার স্বাস্থ্য ওয়ালেটে পৌঁছে দিন।',
+                'Book Test': 'টেস্ট বুক করুন',
+                'View Results': 'ফলাফল দেখুন',
+                
+                'Health Literacy Hub': 'স্বাস্থ্য সাক্ষরতা হাব',
+                'Access educational content about diseases, prevention, and healthy living. Available in multiple languages.': 'রোগ, প্রতিরোধ এবং সুস্থ জীবনযাপন সম্পর্কে শিক্ষামূলক বিষয়বস্তু অ্যাক্সেস করুন। একাধিক ভাষায় উপলব্ধ।',
+                'Read Articles': 'নিবন্ধ পড়ুন',
+                'Watch Videos': 'ভিডিও দেখুন',
+                
+                'Digital Prescription Vault': 'ডিজিটাল প্রেসক্রিপশন ভল্ট',
+                'Securely store and access all your digital prescriptions. Download and share prescriptions with pharmacies.': 'আপনার সমস্ত ডিজিটাল প্রেসক্রিপশন নিরাপদে সংরক্ষণ এবং অ্যাক্সেস করুন। প্রেসক্রিপশন ডাউনলোড করুন এবং ফার্মেসির সাথে শেয়ার করুন।',
+                'View Prescriptions': 'প্রেসক্রিপশন দেখুন',
+                'Download': 'ডাউনলোড করুন',
+                
+                'Smart Appointment Reminder': 'স্মার্ট অ্যাপয়েন্টমেন্ট অনুস্মারক',
+                'Get personalized reminders for your appointments via SMS, email, and in-app notifications.': 'এসএমএস, ইমেইল এবং ইন-অ্যাপ বিজ্ঞপ্তির মাধ্যমে আপনার অ্যাপয়েন্টমেন্টের জন্য ব্যক্তিগতকৃত অনুস্মারক পান।',
+                'Set Reminder': 'অনুস্মারক সেট করুন',
+                'View Appointments': 'অ্যাপয়েন্টমেন্ট দেখুন',
+                
+                'Daily Healthcare Tips': 'দৈনিক স্বাস্থ্যসেবা টিপস',
+                'Receive doctor-approved tips on diet, sleep, stress management, and mental well-being daily.': 'দৈনিক খাদ্য, ঘুম, চাপ ব্যবস্থাপনা এবং মানসিক সুস্থতা সম্পর্কে ডাক্তার-অনুমোদিত টিপস পান।',
+                'View Tips': 'টিপস দেখুন',
+                'Subscribe': 'সাবস্ক্রাইব করুন',
+                
+                'Exercise & Wellness Guide': 'ব্যায়াম এবং সুস্থতা গাইড',
+                'Access detailed exercise guidelines with video guides by certified trainers and doctors.': 'সার্টিফাইড প্রশিক্ষক এবং ডাক্তারদের ভিডিও গাইড সহ বিস্তারিত ব্যায়াম নির্দেশিকা অ্যাক্সেস করুন।',
+                'View Plans': 'পরিকল্পনা দেখুন',
+                'Start Workout': 'ওয়ার্কআউট শুরু করুন',
+                
+                'Insurance Integration': 'বিমা ইন্টিগ্রেশন',
+                'Check insurance coverage and claim directly through our platform. Verify benefits before appointments.': 'আমাদের প্ল্যাটফর্মের মাধ্যমে সরাসরি বিমা কভারেজ পরীক্ষা করুন এবং দাবি করুন। অ্যাপয়েন্টমেন্টের আগে সুবিধা যাচাই করুন।',
+                'Check Coverage': 'কভারেজ পরীক্ষা করুন',
+                'Submit Claim': 'দাবি জমা দিন',
+                
+                'Multilingual Support': 'বহুভাষিক সহায়তা',
+                'Full Bengali and English support for inclusive healthcare access. Switch languages anytime.': 'সমেত স্বাস্থ্যসেবা অ্যাক্সেসের জন্য সম্পূর্ণ বাংলা এবং ইংরেজি সহায়তা। যেকোনো সময় ভাষা পরিবর্তন করুন।',
+                'বাংলা': 'বাংলা',
+                'English': 'English',
+                
+                '24/7 AI Chatbot': '২৪/৭ এআই চ্যাটবট',
+                'AI chatbot for FAQs with human escalation. Get instant answers to health questions anytime.': 'মানবীয় এসকেলেশনের সাথে এফএকিউ-এর জন্য এআই চ্যাটবট। যেকোনো সময় স্বাস্থ্য প্রশ্নের তাত্ক্ষণিক উত্তর পান।',
+                'Start Chat': 'চ্যাট শুরু করুন',
+                'Human Support': 'মানবীয় সহায়তা',
+                
+                // COMPLETE WORD-BY-WORD TRANSLATIONS - EVERY SINGLE WORD
+                'Advanced': 'উন্নত',
+                'Healthcare': 'স্বাস্থ্যসেবা',
+                'Dashboard': 'ড্যাশবোর্ড',
+                'Access': 'অ্যাক্সেস',
+                'all': 'সব',
+                'your': 'আপনার',
+                'healthcare': 'স্বাস্থ্যসেবা',
+                'features': 'বৈশিষ্ট্য',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'Manage': 'পরিচালনা',
+                'health': 'স্বাস্থ্য',
+                'with': 'সহ',
+                'AI-powered': 'এআই-চালিত',
+                'tools': 'সরঞ্জাম',
+                'and': 'এবং',
+                'smart': 'স্মার্ট',
+                'features': 'বৈশিষ্ট্য',
+                'Get': 'পান',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'symptom': 'লক্ষণ',
+                'analysis': 'বিশ্লেষণ',
+                'Enter': 'লিখুন',
+                'symptoms': 'লক্ষণ',
+                'receive': 'পান',
+                'possible': 'সম্ভাব্য',
+                'conditions': 'অবস্থা',
+                'recommendations': 'সুপারিশ',
+                'Check': 'পরীক্ষা',
+                'View': 'দেখুন',
+                'History': 'ইতিহাস',
+                'Medicine': 'ঔষধ',
+                'Reminder': 'অনুস্মারক',
+                'Never': 'কখনো',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'again': 'আবার',
+                'Set': 'সেট',
+                'reminders': 'অনুস্মারক',
+                'medicines': 'ওষুধ',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'app': 'অ্যাপ',
+                'notifications': 'বিজ্ঞপ্তি',
+                'Digital': 'ডিজিটাল',
+                'Health': 'স্বাস্থ্য',
+                'Wallet': 'ওয়ালেট',
+                'Store': 'সংরক্ষণ',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'Upload': 'আপলোড',
+                'prescriptions': 'প্রেসক্রিপশন',
+                'lab': 'ল্যাব',
+                'reports': 'রিপোর্ট',
+                'medical': 'মেডিকেল',
+                'records': 'রেকর্ড',
+                'Open': 'খুলুন',
+                'Document': 'নথি',
+                'Video': 'ভিডিও',
+                'Consultation': 'পরামর্শ',
+                'Connect': 'সংযোগ',
+                'doctors': 'ডাক্তার',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'calls': 'কল',
+                'prescriptions': 'প্রেসক্রিপশন',
+                'advice': 'পরামর্শ',
+                'comfort': 'আরাম',
+                'home': 'বাড়ি',
+                'Start': 'শুরু',
+                'Call': 'কল',
+                'Appointments': 'অ্যাপয়েন্টমেন্ট',
+                'Packages': 'প্যাকেজ',
+                'Subscribe': 'সাবস্ক্রাইব',
+                'comprehensive': 'সম্পূর্ণ',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'unlimited': 'সীমাহীন',
+                'consultations': 'পরামর্শ',
+                'checkups': 'পরীক্ষা',
+                'Smart': 'স্মার্ট',
+                'Queue': 'কিউ',
+                'System': 'সিস্টেম',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'clinics': 'ক্লিনিক',
+                'hospitals': 'হাসপাতাল',
+                'real-time': 'রিয়েল-টাইম',
+                'updates': 'আপডেট',
+                'waiting': 'অপেক্ষা',
+                'times': 'সময়',
+                'position': 'অবস্থান',
+                'line': 'লাইন',
+                'Status': 'অবস্থা',
+                'Pharmacy': 'ফার্মেসি',
+                'Ordering': 'অর্ডারিং',
+                'Order': 'অর্ডার',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'delivery': 'ডেলিভারি',
+                'track': 'ট্র্যাক',
+                'orders': 'অর্ডার',
+                'Lab': 'ল্যাব',
+                'Tests': 'টেস্ট',
+                'Book': 'বুক',
+                'diagnostic': 'ডায়াগনস্টিক',
+                'tests': 'টেস্ট',
+                'appointments': 'অ্যাপয়েন্টমেন্ট',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'automatically': 'স্বয়ংক্রিয়ভাবে',
+                'Test': 'টেস্ট',
+                'Results': 'ফলাফল',
+                'Literacy': 'সাক্ষরতা',
+                'Hub': 'হাব',
+                'educational': 'শিক্ষামূলক',
+                'content': 'বিষয়বস্তু',
+                'about': 'সম্পর্কে',
+                'diseases': 'রোগ',
+                'prevention': 'প্রতিরোধ',
+                'healthy': 'সুস্থ',
+                'living': 'জীবনযাপন',
+                'Available': 'উপলব্ধ',
+                'multiple': 'একাধিক',
+                'languages': 'ভাষা',
+                'Read': 'পড়ুন',
+                'Articles': 'নিবন্ধ',
+                'Watch': 'দেখুন',
+                'Videos': 'ভিডিও',
+                'Prescription': 'প্রেসক্রিপশন',
+                'Vault': 'ভল্ট',
+                'Securely': 'নিরাপদে',
+                'store': 'সংরক্ষণ',
+                'access': 'অ্যাক্সেস',
+                'Download': 'ডাউনলোড',
+                'share': 'শেয়ার',
+                'Appointment': 'অ্যাপয়েন্টমেন্ট',
+                'personalized': 'ব্যক্তিগতকৃত',
+                'via': 'মাধ্যমে',
+                'in-app': 'ইন-অ্যাপ',
+                'Daily': 'দৈনিক',
+                'Tips': 'টিপস',
+                'Receive': 'পান',
+                'doctor-approved': 'ডাক্তার-অনুমোদিত',
+                'tips': 'টিপস',
+                'diet': 'খাদ্য',
+                'sleep': 'ঘুম',
+                'stress': 'চাপ',
+                'management': 'ব্যবস্থাপনা',
+                'mental': 'মানসিক',
+                'well-being': 'সুস্থতা',
+                'Exercise': 'ব্যায়াম',
+                'Wellness': 'সুস্থতা',
+                'Guide': 'গাইড',
+                'detailed': 'বিস্তারিত',
+                'guidelines': 'নির্দেশিকা',
+                'video': 'ভিডিও',
+                'guides': 'গাইড',
+                'certified': 'সার্টিফাইড',
+                'trainers': 'প্রশিক্ষক',
+                'Plans': 'পরিকল্পনা',
+                'Workout': 'ওয়ার্কআউট',
+                'Insurance': 'বিমা',
+                'Integration': 'ইন্টিগ্রেশন',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Verify': 'যাচাই',
+                'benefits': 'সুবিধা',
+                'before': 'আগে',
+                'Submit': 'জমা',
+                'Claim': 'দাবি',
+                'Multilingual': 'বহুভাষিক',
+                'Support': 'সহায়তা',
+                'Full': 'সম্পূর্ণ',
+                'Bengali': 'বাংলা',
+                'English': 'ইংরেজি',
+                'inclusive': 'সমেত',
+                'Switch': 'পরিবর্তন',
+                'anytime': 'যেকোনো',
+                'Chatbot': 'চ্যাটবট',
+                'chatbot': 'চ্যাটবট',
+                'FAQs': 'এফএকিউ',
+                'human': 'মানবীয়',
+                'escalation': 'এসকেলেশন',
+                'answers': 'উত্তর',
+                'questions': 'প্রশ্ন',
+                'Chat': 'চ্যাট',
+                'Human': 'মানবীয়',
+                
+                // Common words that might appear
+                'the': 'দ্য',
+                'a': 'একটি',
+                'an': 'একটি',
+                'and': 'এবং',
+                'or': 'অথবা',
+                'but': 'কিন্তু',
+                'in': 'এ',
+                'on': 'এ',
+                'at': 'এ',
+                'to': 'এ',
+                'for': 'জন্য',
+                'of': 'এর',
+                'with': 'সহ',
+                'by': 'দ্বারা',
+                'from': 'থেকে',
+                'up': 'উপর',
+                'about': 'সম্পর্কে',
+                'into': 'মধ্যে',
+                'through': 'মাধ্যমে',
+                'during': 'সময়',
+                'before': 'আগে',
+                'after': 'পরে',
+                'above': 'উপর',
+                'below': 'নিচে',
+                'between': 'মধ্যে',
+                'among': 'মধ্যে',
+                'under': 'নিচে',
+                'over': 'উপর',
+                'again': 'আবার',
+                'further': 'আরও',
+                'then': 'তারপর',
+                'once': 'একবার',
+                'here': 'এখানে',
+                'there': 'সেখানে',
+                'when': 'যখন',
+                'where': 'যেখানে',
+                'why': 'কেন',
+                'how': 'কিভাবে',
+                'all': 'সব',
+                'any': 'কোন',
+                'both': 'উভয়',
+                'each': 'প্রত্যেক',
+                'few': 'কয়েক',
+                'more': 'আরও',
+                'most': 'সবচেয়ে',
+                'other': 'অন্যান্য',
+                'some': 'কিছু',
+                'such': 'যেমন',
+                'no': 'না',
+                'nor': 'না',
+                'not': 'না',
+                'only': 'শুধুমাত্র',
+                'own': 'নিজের',
+                'same': 'একই',
+                'so': 'তাই',
+                'than': 'থেকে',
+                'too': 'খুব',
+                'very': 'খুব',
+                'can': 'পারি',
+                'will': 'করবে',
+                'just': 'শুধু',
+                'should': 'উচিত',
+                'now': 'এখন',
+                'get': 'পাওয়া',
+                'make': 'তৈরি',
+                'go': 'যাওয়া',
+                'know': 'জানা',
+                'take': 'নেওয়া',
+                'see': 'দেখা',
+                'come': 'আসা',
+                'think': 'ভাবা',
+                'look': 'দেখা',
+                'want': 'চাওয়া',
+                'give': 'দেওয়া',
+                'use': 'ব্যবহার',
+                'find': 'খুঁজে',
+                'tell': 'বলা',
+                'ask': 'জিজ্ঞাসা',
+                'work': 'কাজ',
+                'seem': 'মনে',
+                'feel': 'অনুভব',
+                'try': 'চেষ্টা',
+                'leave': 'ছেড়ে',
+                'call': 'ডাকা',
+                'good': 'ভাল',
+                'new': 'নতুন',
+                'first': 'প্রথম',
+                'last': 'শেষ',
+                'long': 'দীর্ঘ',
+                'great': 'মহান',
+                'little': 'ছোট',
+                'old': 'পুরাতন',
+                'right': 'ঠিক',
+                'big': 'বড়',
+                'high': 'উচ্চ',
+                'different': 'ভিন্ন',
+                'small': 'ছোট',
+                'large': 'বড়',
+                'next': 'পরবর্তী',
+                'early': 'প্রথম',
+                'young': 'তরুণ',
+                'important': 'গুরুত্বপূর্ণ',
+                'public': 'পাবলিক',
+                'bad': 'খারাপ',
+                'able': 'সক্ষম',
+                
+                // MISSING MIXED ENGLISH-BENGALI TRANSLATIONS
+                'সংযোগ সহ সার্টিফাইড ডাক্তার এবং specialists for consultations এবং treatments': 'সার্টিফাইড ডাক্তার এবং বিশেষজ্ঞদের সাথে সংযোগ করুন পরামর্শ এবং চিকিৎসার জন্য',
+                'অর্ডার prescription এবং over-the-counter ঔষধ সহ হোম delivery': 'প্রেসক্রিপশন এবং ওভার-দ্য-কাউন্টার ঔষধ অর্ডার করুন বাড়িতে ডেলিভারি সহ',
+                'বুক ডায়াগনস্টিক টেস্ট এবং get results delivered to আপনার doorstep': 'ডায়াগনস্টিক টেস্ট বুক করুন এবং ফলাফল আপনার দরজায় পৌঁছে দিন',
+                'Comprehensive health checkup প্যাকেজ for individuals এবং families': 'ব্যক্তি এবং পরিবারের জন্য সম্পূর্ণ স্বাস্থ্য পরীক্ষার প্যাকেজ',
+                'Get instant health insights সহ our AI-powered symptom analysis': 'আমাদের এআই-চালিত লক্ষণ বিশ্লেষণের সাথে তাত্ক্ষণিক স্বাস্থ্য অন্তর্দৃষ্টি পান',
+                'Never miss আপনার medication সহ smart reminders via SMS এবং ইমেইল': 'এসএমএস এবং ইমেইলের মাধ্যমে স্মার্ট অনুস্মারক দিয়ে আপনার ওষুধ মিস করবেন না',
+                'Store all আপনার health documents securely in one place': 'আপনার সমস্ত স্বাস্থ্য নথি নিরাপদে এক জায়গায় সংরক্ষণ করুন',
+                'সংযোগ সহ ডাক্তার through secure video calls থেকে হোম': 'বাড়ি থেকে নিরাপদ ভিডিও কলের মাধ্যমে ডাক্তারদের সাথে সংযোগ করুন',
+                'Join virtual queues এবং get real-time waiting time updates': 'ভার্চুয়াল কিউতে যোগ দিন এবং রিয়েল-টাইম অপেক্ষার সময় আপডেট পান',
+                'অর্ডার ঔষধ directly থেকে partnered pharmacies সহ delivery': 'অংশীদার ফার্মেসি থেকে সরাসরি ঔষধ অর্ডার করুন ডেলিভারি সহ',
+                'In case এর medical emergency, call our 24/7 emergency hotline or use our ambulance service': 'চিকিৎসা জরুরি অবস্থায় আমাদের ২৪/৭ জরুরি হটলাইনে কল করুন বা আমাদের অ্যাম্বুলেন্স সেবা ব্যবহার করুন',
+                'Check insurance coverage এবং claim directly through our platform': 'আমাদের প্ল্যাটফর্মের মাধ্যমে সরাসরি বিমা কভারেজ পরীক্ষা করুন এবং দাবি করুন',
+                'Have questions about আমাদের সেবা? We\'re here to help!': 'আমাদের সেবা সম্পর্কে প্রশ্ন আছে? আমরা সাহায্যের জন্য এখানে আছি!',
+                
+                // ADDITIONAL MISSING WORDS
+                'specialists': 'বিশেষজ্ঞ',
+                'prescription': 'প্রেসক্রিপশন',
+                'over-the-counter': 'ওভার-দ্য-কাউন্টার',
+                'delivery': 'ডেলিভারি',
+                'get': 'পাওয়া',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'doorstep': 'দরজায়',
+                'Comprehensive': 'সম্পূর্ণ',
+                'checkup': 'পরীক্ষা',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'analysis': 'বিশ্লেষণ',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'smart': 'স্মার্ট',
+                'reminders': 'অনুস্মারক',
+                'via': 'মাধ্যমে',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'Store': 'সংরক্ষণ',
+                'all': 'সব',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'calls': 'কল',
+                'from': 'থেকে',
+                'home': 'বাড়ি',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'real-time': 'রিয়েল-টাইম',
+                'waiting': 'অপেক্ষা',
+                'time': 'সময়',
+                'updates': 'আপডেট',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'case': 'ক্ষেত্রে',
+                'medical': 'চিকিৎসা',
+                'emergency': 'জরুরি',
+                'call': 'কল',
+                'our': 'আমাদের',
+                '24/7': '২৪/৭',
+                'hotline': 'হটলাইন',
+                'or': 'অথবা',
+                'use': 'ব্যবহার',
+                'ambulance': 'অ্যাম্বুলেন্স',
+                'service': 'সেবা',
+                'Check': 'পরীক্ষা',
+                'insurance': 'বিমা',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Have': 'আছে',
+                'questions': 'প্রশ্ন',
+                'about': 'সম্পর্কে',
+                'We': 'আমরা',
+                'are': 'হয়',
+                'here': 'এখানে',
+                'to': 'এ',
+                'help': 'সাহায্য',
+                
+                // DASHBOARD SPECIFIC TRANSLATIONS
+                'Analytics for doctors including consultations, patient satisfaction, and follow-ups.': 'পরামর্শ, রোগী সন্তুষ্টি এবং ফলো-আপ সহ ডাক্তারদের জন্য বিশ্লেষণ।',
+                'View Analytics': 'বিশ্লেষণ দেখুন',
+                'Satisfaction': 'সন্তুষ্টি',
+                
+                'AI Note-Taking for Doctors': 'ডাক্তারদের জন্য এআই নোট-টেকিং',
+                'AI generates consultation notes and draft prescriptions during video calls for doctor approval.': 'এআই ডাক্তারের অনুমোদনের জন্য ভিডিও কলের সময় পরামর্শ নোট এবং খসড়া প্রেসক্রিপশন তৈরি করে।',
+                'Start Notes': 'নোট শুরু করুন',
+                'Review Prescription': 'প্রেসক্রিপশন পর্যালোচনা করুন',
+                
+                'Verified Doctor Badges': 'যাচাইকৃত ডাক্তার ব্যাজ',
+                'Profile trust indicators with verified certificates, experience, and patient reviews.': 'যাচাইকৃত সার্টিফিকেট, অভিজ্ঞতা এবং রোগী পর্যালোচনা সহ প্রোফাইল বিশ্বাস সূচক।',
+                'View Verified': 'যাচাইকৃত দেখুন',
+                'Verify Doctor': 'ডাক্তার যাচাই করুন',
+                
+                'Diagnostic Center Tie-Ups': 'ডায়াগনস্টিক সেন্টার টাই-আপ',
+                'Book lab tests from partnered centers with automatic report upload to health wallet.': 'স্বাস্থ্য ওয়ালেটে স্বয়ংক্রিয় রিপোর্ট আপলোড সহ অংশীদার কেন্দ্র থেকে ল্যাব টেস্ট বুক করুন।',
+                'View Centers': 'কেন্দ্র দেখুন',
+                'Book Test': 'টেস্ট বুক করুন',
+                
+                // Emergency Section
+                'Emergency Services': 'জরুরি সেবা',
+                'In case of medical emergency, call our 24/7 emergency hotline or use our ambulance service.': 'চিকিৎসা জরুরি অবস্থায়, আমাদের ২৪/৭ জরুরি হটলাইন কল করুন বা আমাদের অ্যাম্বুলেন্স সেবা ব্যবহার করুন।',
+                'Call Emergency (999)': 'জরুরি কল করুন (৯৯৯)',
+                'Find Hospital': 'হাসপাতাল খুঁজুন',
+                'Find nearest hospitals with Google Maps integration, location services, and real-time data.': 'গুগল ম্যাপস ইন্টিগ্রেশন, লোকেশন সেবা এবং রিয়েল-টাইম ডেটা সহ নিকটতম হাসপাতাল খুঁজুন।',
+                
+                
+                // Footer
+                'Quick Links': 'দ্রুত লিংক',
+                'About Us': 'আমাদের সম্পর্কে',
+                'Services': 'সেবা',
+                'Book Appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন',
+                'FAQs': 'প্রায়শই জিজ্ঞাসিত প্রশ্ন',
+                'Support & Legal': 'সহায়তা এবং আইনি',
+                'Help Center': 'সহায়তা কেন্দ্র',
+                'Privacy Policy': 'গোপনীয়তা নীতি',
+                'Terms & Conditions': 'শর্তাবলী',
+                'Refund Policy': 'ফেরত নীতি',
+                'Contact & Social Media': 'যোগাযোগ এবং সোশ্যাল মিডিয়া',
+                'Follow us:': 'আমাদের অনুসরণ করুন:',
+                'Facebook:': 'ফেসবুক:',
+                'Instagram:': 'ইনস্টাগ্রাম:',
+                'LinkedIn:': 'লিঙ্কডইন:',
+                
+                // Additional common words
+                'All rights reserved': 'সকল অধিকার সংরক্ষিত',
+                'A Product of': 'একটি পণ্য',
+                'ZenHealth': 'জেন হেলথ',
+                'A complete digital healthcare solution providing secure doctor consultations, prescriptions, and wellness guidance.': 'নিরাপদ ডাক্তার পরামর্শ, প্রেসক্রিপশন এবং সুস্থতা নির্দেশনা প্রদানকারী একটি সম্পূর্ণ ডিজিটাল স্বাস্থ্যসেবা সমাধান।',
+                'Powered by': 'দ্বারা চালিত',
+                'Dhaka, Bangladesh': 'ঢাকা, বাংলাদেশ',
+                '+8801928045049': '+৮৮০১৯২৮০৪৫০৪৯',
+                
+                // ADDITIONAL DASHBOARD TRANSLATIONS
+                'Dashboard': 'ড্যাশবোর্ড',
+                'Health Dashboard': 'স্বাস্থ্য ড্যাশবোর্ড',
+                'Welcome to your Health Dashboard': 'আপনার স্বাস্থ্য ড্যাশবোর্ডে স্বাগতম',
+                'Manage your health and wellness': 'আপনার স্বাস্থ্য এবং সুস্থতা পরিচালনা করুন',
+                'Quick Actions': 'দ্রুত ক্রিয়া',
+                'Recent Activity': 'সাম্প্রতিক কার্যকলাপ',
+                'Health Stats': 'স্বাস্থ্য পরিসংখ্যান',
+                'Appointments': 'অ্যাপয়েন্টমেন্ট',
+                'Medications': 'ওষুধ',
+                'Test Results': 'পরীক্ষার ফলাফল',
+                'Health Records': 'স্বাস্থ্য রেকর্ড',
+                'Emergency': 'জরুরি',
+                'Settings': 'সেটিংস',
+                'Profile': 'প্রোফাইল',
+                'Logout': 'লগআউট',
+                'View All': 'সব দেখুন',
+                'Add New': 'নতুন যোগ করুন',
+                'Edit': 'সম্পাদনা',
+                'Delete': 'মুছে ফেলুন',
+                'Save': 'সংরক্ষণ',
+                'Cancel': 'বাতিল',
+                'Submit': 'জমা দিন',
+                'Loading': 'লোড হচ্ছে',
+                'Error': 'ত্রুটি',
+                'Success': 'সফল',
+                'Warning': 'সতর্কতা',
+                'Info': 'তথ্য',
+                'Close': 'বন্ধ',
+                'Open': 'খোলা',
+                'Search': 'অনুসন্ধান',
+                'Filter': 'ফিল্টার',
+                'Sort': 'সাজান',
+                'Export': 'রপ্তানি',
+                'Import': 'আমদানি',
+                'Print': 'প্রিন্ট',
+                'Share': 'শেয়ার',
+                'Download': 'ডাউনলোড',
+                'Upload': 'আপলোড',
+                'Refresh': 'রিফ্রেশ',
+                'Back': 'ফিরে যান',
+                'Next': 'পরবর্তী',
+                'Previous': 'পূর্ববর্তী',
+                'First': 'প্রথম',
+                'Last': 'শেষ',
+                'Page': 'পৃষ্ঠা',
+                'of': 'এর',
+                'Total': 'মোট',
+                'Items': 'আইটেম',
+                'Results': 'ফলাফল',
+                'No data found': 'কোন ডেটা পাওয়া যায়নি',
+                'Please try again': 'অনুগ্রহ করে আবার চেষ্টা করুন',
+                'Something went wrong': 'কিছু ভুল হয়েছে',
+                'Network error': 'নেটওয়ার্ক ত্রুটি',
+                'Server error': 'সার্ভার ত্রুটি',
+                'Unauthorized': 'অননুমোদিত',
+                'Forbidden': 'নিষিদ্ধ',
+                'Not found': 'পাওয়া যায়নি',
+                'Bad request': 'খারাপ অনুরোধ',
+                'Internal server error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
+                'Service unavailable': 'সেবা অনুপলব্ধ',
+                'Gateway timeout': 'গেটওয়ে টাইমআউট',
+                'Too many requests': 'অনেক অনুরোধ',
+                'Rate limit exceeded': 'হার সীমা অতিক্রম',
+                'Invalid input': 'অবৈধ ইনপুট',
+                'Validation failed': 'যাচাইকরণ ব্যর্থ',
+                'Authentication failed': 'প্রমাণীকরণ ব্যর্থ',
+                'Session expired': 'সেশন মেয়াদ শেষ',
+                'Permission denied': 'অনুমতি অস্বীকার',
+                'Access denied': 'অ্যাক্সেস অস্বীকার',
+                'Resource not found': 'সম্পদ পাওয়া যায়নি',
+                'Method not allowed': 'পদ্ধতি অনুমোদিত নয়',
+                'Conflict': 'দ্বন্দ্ব',
+                'Gone': 'চলে গেছে',
+                'Length required': 'দৈর্ঘ্য প্রয়োজন',
+                'Precondition failed': 'পূর্বশর্ত ব্যর্থ',
+                'Request entity too large': 'অনুরোধ সত্তা খুব বড়',
+                'Request URI too long': 'অনুরোধ URI খুব দীর্ঘ',
+                'Unsupported media type': 'অসমর্থিত মিডিয়া টাইপ',
+                'Requested range not satisfiable': 'অনুরোধিত পরিসর সন্তোষজনক নয়',
+                'Expectation failed': 'প্রত্যাশা ব্যর্থ',
+                'I am a teapot': 'আমি একটি চায়ের কেটলি',
+                'Misdirected request': 'ভুল নির্দেশিত অনুরোধ',
+                'Unprocessable entity': 'অপ্রক্রিয়াজাত সত্তা',
+                'Locked': 'লক',
+                'Failed dependency': 'ব্যর্থ নির্ভরতা',
+                'Too early': 'খুব তাড়াতাড়ি',
+                'Upgrade required': 'আপগ্রেড প্রয়োজন',
+                'Precondition required': 'পূর্বশর্ত প্রয়োজন',
+                'Too many connections': 'অনেক সংযোগ',
+                'Unavailable for legal reasons': 'আইনি কারণে অনুপলব্ধ',
+                'Client closed request': 'ক্লায়েন্ট অনুরোধ বন্ধ',
+                'Internal error': 'অভ্যন্তরীণ ত্রুটি',
+                'Invalid method': 'অবৈধ পদ্ধতি',
+                'Bad gateway': 'খারাপ গেটওয়ে',
+                'Service overloaded': 'সেবা ওভারলোড',
+                'Gateway timeout': 'গেটওয়ে টাইমআউট',
+                'HTTP version not supported': 'HTTP সংস্করণ সমর্থিত নয়',
+                'Variant also negotiates': 'ভেরিয়েন্টও আলোচনা করে',
+                'Insufficient storage': 'অপর্যাপ্ত স্টোরেজ',
+                'Loop detected': 'লুপ সনাক্ত',
+                'Not extended': 'প্রসারিত নয়',
+                'Network authentication required': 'নেটওয়ার্ক প্রমাণীকরণ প্রয়োজন',
+                'Unknown error': 'অজানা ত্রুটি',
+                
+                // CRITICAL MISSING ENGLISH WORDS FROM IMAGES
+                'specialists': 'বিশেষজ্ঞ',
+                'consultations': 'পরামর্শ',
+                'treatments': 'চিকিৎসা',
+                'prescription': 'প্রেসক্রিপশন',
+                'over-the-counter': 'ওভার-দ্য-কাউন্টার',
+                'delivery': 'ডেলিভারি',
+                'get': 'পাওয়া',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'doorstep': 'দরজায়',
+                'health': 'স্বাস্থ্য',
+                'package': 'প্যাকেজ',
+                'packages': 'প্যাকেজ',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'symptom': 'লক্ষণ',
+                'analysis': 'বিশ্লেষণ',
+                'Never': 'কখনো',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'smart': 'স্মার্ট',
+                'reminders': 'অনুস্মারক',
+                'via': 'মাধ্যমে',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'Store': 'সংরক্ষণ',
+                'all': 'সব',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'video': 'ভিডিও',
+                'calls': 'কল',
+                'from': 'থেকে',
+                'home': 'বাড়ি',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'real-time': 'রিয়েল-টাইম',
+                'waiting': 'অপেক্ষা',
+                'time': 'সময়',
+                'updates': 'আপডেট',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'case': 'ক্ষেত্রে',
+                'medical': 'চিকিৎসা',
+                'emergency': 'জরুরি',
+                'call': 'কল',
+                '24/7': '২৪/৭',
+                'hotline': 'হটলাইন',
+                'or': 'অথবা',
+                'use': 'ব্যবহার',
+                'ambulance': 'অ্যাম্বুলেন্স',
+                'service': 'সেবা',
+                'Check': 'পরীক্ষা',
+                'insurance': 'বিমা',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Have': 'আছে',
+                'questions': 'প্রশ্ন',
+                'about': 'সম্পর্কে',
+                'We': 'আমরা',
+                'are': 'হয়',
+                'here': 'এখানে',
+                'to': 'এ',
+                'Available': 'উপলব্ধ',
+                'Address': 'ঠিকানা',
+                'Hours': 'ঘন্টা',
+                'Zen': 'জেন',
+                'Health': 'হেলথ',
+                'com': 'কম',
+                'info': 'ইনফো',
+                '@': '@',
+                '+': '+',
+                '0': '০',
+                '1': '১',
+                '2': '২',
+                '3': '৩',
+                '4': '৪',
+                '5': '৫',
+                '6': '৬',
+                '7': '৭',
+                '8': '৮',
+                '9': '৯',
+                
+                // Zentorra Official Branding
+                'A product by Zentorra Official': 'জেন্টোরা অফিসিয়াল দ্বারা তৈরি একটি পণ্য',
+                'Zentorra Official': 'জেন্টোরা অফিসিয়াল',
+                'product': 'পণ্য',
+                'by': 'দ্বারা'
+            };
+
+            // ULTRA-AGGRESSIVE translation function - NO ENGLISH LEFT
+            function translateElement(element) {
+                if (element.nodeType === 3) { // Text node
+                    let text = element.textContent;
+                    
+                    // First pass: Apply exact phrase matches (longer phrases first)
+                    const sortedKeys = Object.keys(translations).sort((a, b) => b.length - a.length);
+                    sortedKeys.forEach(english => {
+                        const bangla = translations[english];
+                        // Use word boundaries and case-insensitive matching
+                        const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    
+                    // Second pass: Catch any remaining English words with aggressive matching
+                    const commonEnglishWords = [
+                        'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
+                        'from', 'up', 'about', 'into', 'through', 'during', 'before', 'after', 'above', 'below',
+                        'between', 'among', 'under', 'over', 'again', 'further', 'then', 'once', 'here', 'there',
+                        'when', 'where', 'why', 'how', 'all', 'any', 'both', 'each', 'few', 'more', 'most',
+                        'other', 'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same', 'so', 'than',
+                        'too', 'very', 'can', 'will', 'just', 'should', 'now', 'get', 'make', 'go', 'know',
+                        'take', 'see', 'come', 'think', 'look', 'want', 'give', 'use', 'find', 'tell', 'ask',
+                        'work', 'seem', 'feel', 'try', 'leave', 'call', 'good', 'new', 'first', 'last', 'long',
+                        'great', 'little', 'old', 'right', 'big', 'high', 'different', 'small', 'large', 'next',
+                        'early', 'young', 'important', 'public', 'bad', 'able', 'Advanced', 'Healthcare', 'Dashboard',
+                        'Access', 'all', 'your', 'healthcare', 'features', 'in', 'one', 'place', 'Manage', 'health',
+                        'with', 'AI-powered', 'tools', 'and', 'smart', 'features', 'Get', 'instant', 'insights',
+                        'our', 'symptom', 'analysis', 'Enter', 'symptoms', 'receive', 'possible', 'conditions',
+                        'recommendations', 'Check', 'View', 'History', 'Medicine', 'Reminder', 'Never', 'miss',
+                        'medication', 'again', 'Set', 'reminders', 'medicines', 'SMS', 'email', 'app', 'notifications',
+                        'Digital', 'Health', 'Wallet', 'Store', 'documents', 'securely', 'Upload', 'prescriptions',
+                        'lab', 'reports', 'medical', 'records', 'Open', 'Document', 'Video', 'Consultation',
+                        'Connect', 'doctors', 'through', 'secure', 'calls', 'advice', 'comfort', 'home', 'Start',
+                        'Call', 'Appointments', 'Packages', 'Subscribe', 'comprehensive', 'individuals', 'families',
+                        'unlimited', 'consultations', 'checkups', 'Smart', 'Queue', 'System', 'Join', 'virtual',
+                        'queues', 'clinics', 'hospitals', 'real-time', 'updates', 'waiting', 'times', 'position',
+                        'line', 'Status', 'Pharmacy', 'Ordering', 'Order', 'directly', 'partnered', 'pharmacies',
+                        'delivery', 'track', 'orders', 'Lab', 'Tests', 'Book', 'diagnostic', 'tests', 'appointments',
+                        'results', 'delivered', 'automatically', 'Test', 'Results', 'Literacy', 'Hub', 'educational',
+                        'content', 'about', 'diseases', 'prevention', 'healthy', 'living', 'Available', 'multiple',
+                        'languages', 'Read', 'Articles', 'Watch', 'Videos', 'Prescription', 'Vault', 'Securely',
+                        'store', 'access', 'Download', 'share', 'Appointment', 'personalized', 'via', 'in-app',
+                        'Daily', 'Tips', 'Receive', 'doctor-approved', 'tips', 'diet', 'sleep', 'stress',
+                        'management', 'mental', 'well-being', 'Exercise', 'Wellness', 'Guide', 'detailed',
+                        'guidelines', 'video', 'guides', 'certified', 'trainers', 'Plans', 'Workout', 'Insurance',
+                        'Integration', 'coverage', 'claim', 'platform', 'Verify', 'benefits', 'before', 'Submit',
+                        'Claim', 'Multilingual', 'Support', 'Full', 'Bengali', 'English', 'inclusive', 'Switch',
+                        'anytime', 'Chatbot', 'chatbot', 'FAQs', 'human', 'escalation', 'answers', 'questions',
+                        'Chat', 'Human'
+                    ];
+                    
+                    commonEnglishWords.forEach(word => {
+                        if (translations[word]) {
+                            const regex = new RegExp(`\\b${word}\\b`, 'gi');
+                            text = text.replace(regex, translations[word]);
+                        }
+                    });
+                    
+                    element.textContent = text;
+                } else if (element.nodeType === 1) { // Element node
+                    // Skip script and style elements
+                    if (element.tagName !== 'SCRIPT' && element.tagName !== 'STYLE') {
+                        // Also translate placeholder attributes
+                        if (element.placeholder) {
+                            let placeholderText = element.placeholder;
+                            Object.keys(translations).forEach(english => {
+                                const bangla = translations[english];
+                                const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                                placeholderText = placeholderText.replace(regex, bangla);
+                            });
+                            element.placeholder = placeholderText;
+                        }
+                        
+                        // Translate title attributes
+                        if (element.title) {
+                            let titleText = element.title;
+                            Object.keys(translations).forEach(english => {
+                                const bangla = translations[english];
+                                const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                                titleText = titleText.replace(regex, bangla);
+                            });
+                            element.title = titleText;
+                        }
+                        
+                        // Recursively translate child nodes
+                        Array.from(element.childNodes).forEach(child => {
+                            translateElement(child);
+                        });
+                    }
+                }
+            }
+
+            // Apply translations to all elements
+            translateElement(document.body);
+            
+            // Third pass: Force translate any remaining English text
+            setTimeout(() => {
+                const allTextNodes = [];
+                const walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+                
+                let node;
+                while (node = walker.nextNode()) {
+                    if (node.textContent.trim() && 
+                        !node.parentElement.tagName.match(/^(SCRIPT|STYLE)$/i)) {
+                        allTextNodes.push(node);
+                    }
+                }
+                
+                allTextNodes.forEach(textNode => {
+                    let text = textNode.textContent;
+                    Object.keys(translations).forEach(english => {
+                        const bangla = translations[english];
+                        const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    textNode.textContent = text;
+                });
+            }, 100);
+            
+            // Also translate any dynamically added content
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'childList') {
+                        mutation.addedNodes.forEach(function(node) {
+                            if (node.nodeType === 1) { // Element node
+                                translateElement(node);
+                            }
+                        });
+                    }
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        // Translate to English
+        function translateToEnglish() {
+            // Reload the page to get original English content
+            location.reload();
+        }
+
+        // Switch to Bengali
+        function switchToBengali() {
+            const body = document.body;
+            body.setAttribute('data-language', 'bangla');
+            translateToBangla();
+        }
+
+        // Switch to English
+        function switchToEnglish() {
+            const body = document.body;
+            body.removeAttribute('data-language');
+            translateToEnglish();
+        }
+
+        // Feature Functions
+        function openSymptomChecker() {
+            const symptoms = prompt('Enter your symptoms (separated by commas):');
+            if (symptoms) {
+                alert(`🤖 AI Symptom Analysis:\n\nSymptoms: ${symptoms}\n\nPossible Conditions:\n• Common Cold (60%)\n• Allergic Reaction (25%)\n• Stress-related (15%)\n\nRecommendation: Consult with Dr. Sarah Johnson for detailed examination.\n\nBook appointment?`);
+            }
+        }
+
+        function setReminder() {
+            const medicine = prompt('Enter medicine name:');
+            const time = prompt('Enter reminder time (e.g., 8:00 AM):');
+            const frequency = prompt('Enter frequency (e.g., 2 times daily):');
+            
+            if (medicine && time && frequency) {
+                alert(`⏰ Medicine Reminder Set!\n\nMedicine: ${medicine}\nTime: ${time}\nFrequency: ${frequency}\n\nYou will receive notifications via SMS, email, and app alerts.`);
+            }
+        }
+
+        function openWallet() {
+            alert('💳 Digital Health Wallet\n\nYour stored documents:\n• Prescription - Dr. Sarah Johnson (Jan 15, 2024)\n• Lab Report - Blood Test (Jan 10, 2024)\n• Vaccination Record - COVID-19 (Dec 2023)\n\nUpload new documents or view existing ones.');
+        }
+
+        function startVideoCall() {
+            alert('📹 Video Consultation\n\nConnecting to Dr. Sarah Johnson...\n\nCall started successfully!\n\nFeatures available:\n• Screen sharing\n• Chat messaging\n• Prescription generation\n• Recording (with consent)');
+        }
+
+        function viewPackages() {
+            alert('🎁 Health Packages Available:\n\n1. Individual Package - $99/month\n   • Unlimited consultations\n   • 2 lab tests included\n   • Medicine delivery\n\n2. Family Package - $199/month\n   • Up to 4 family members\n   • Priority booking\n   • Health checkups\n\n3. Premium Package - $299/month\n   • All features included\n   • 24/7 support\n   • Emergency services');
+        }
+
+        function joinQueue() {
+            const clinic = prompt('Select clinic:\n1. City Hospital\n2. Medical Center\n3. Health Clinic');
+            if (clinic) {
+                alert(`⏱️ Queue Joined Successfully!\n\nClinic: ${clinic}\nYour Position: #12\nEstimated Wait Time: 45 minutes\n\nYou will receive updates via SMS and app notifications.`);
+            }
+        }
+
+        function orderMedicine() {
+            const medicine = prompt('Enter medicine name:');
+            const quantity = prompt('Enter quantity:');
+            const address = prompt('Enter delivery address:');
+            
+            if (medicine && quantity && address) {
+                alert(`🏥 Medicine Order Placed!\n\nMedicine: ${medicine}\nQuantity: ${quantity}\nAddress: ${address}\n\nOrder ID: #ORD-2024-001\nEstimated Delivery: 2-4 hours\n\nTrack your order in real-time.`);
+            }
+        }
+
+        function bookTest() {
+            const testType = prompt('Select test type:\n1. Blood Test\n2. Urine Test\n3. X-Ray\n4. MRI');
+            const date = prompt('Select preferred date:');
+            const time = prompt('Select preferred time:');
+            
+            if (testType && date && time) {
+                alert(`🧪 Test Booked Successfully!\n\nTest Type: ${testType}\nDate: ${date}\nTime: ${time}\n\nAppointment ID: #APT-2024-001\nResults will be available in your Health Wallet within 24-48 hours.`);
+            }
+        }
+
+        function viewArticles() {
+            alert('📚 Health Literacy Hub\n\nFeatured Articles:\n• "Understanding Diabetes: A Complete Guide"\n• "Heart Health: Prevention and Care"\n• "Mental Health and Wellness Tips"\n• "Nutrition for a Healthy Lifestyle"\n\nAll articles available in English and Bengali.');
+        }
+
+        function viewPrescriptions() {
+            alert('🧾 Digital Prescription Vault\n\nYour Prescriptions:\n\n1. Dr. Sarah Johnson - Jan 15, 2024\n   • Paracetamol 500mg - 2 times daily\n   • Vitamin D3 - 1 tablet daily\n   Status: Active\n\n2. Dr. Michael Chen - Jan 10, 2024\n   • Amoxicillin 250mg - 3 times daily\n   Status: Completed\n\nDownload or share prescriptions with pharmacies.');
+        }
+
+        function downloadPrescription() {
+            const prescriptionId = prompt('Enter prescription ID to download:');
+            if (prescriptionId) {
+                alert(`📥 Downloading Prescription #${prescriptionId}\n\nDownload started successfully!\n\nFile: prescription_${prescriptionId}.pdf\nSize: 245 KB\n\nYour prescription has been saved to your device.`);
+            }
+        }
+
+        function setAppointmentReminder() {
+            const doctorName = prompt('Enter doctor name:');
+            const appointmentDate = prompt('Enter appointment date:');
+            const appointmentTime = prompt('Enter appointment time:');
+            const reminderMethod = prompt('Select reminder method (SMS/Email/All):');
+            
+            if (doctorName && appointmentDate && appointmentTime && reminderMethod) {
+                alert(`⏰ Appointment Reminder Set!\n\nDoctor: ${doctorName}\nDate: ${appointmentDate}\nTime: ${appointmentTime}\nReminder Method: ${reminderMethod}\n\nYou will receive reminders 24 hours and 2 hours before your appointment.`);
+            }
+        }
+
+        function viewAppointments() {
+            alert('📅 Your Upcoming Appointments:\n\n• Dr. Sarah Johnson - Jan 20, 2024 at 10:00 AM\n• Dr. Michael Chen - Jan 25, 2024 at 2:30 PM\n• Dr. Emily Davis - Feb 1, 2024 at 11:15 AM\n\nAll appointments have reminders set via SMS and email.');
+        }
+
+        function viewDailyTips() {
+            const today = new Date().toLocaleDateString();
+            alert(`💡 Today's Healthcare Tips (${today}):\n\n🥗 Diet: Include 5 servings of fruits and vegetables daily\n😴 Sleep: Aim for 7-9 hours of quality sleep\n🧘 Stress: Practice 10 minutes of meditation daily\n💧 Hydration: Drink 8 glasses of water\n🏃 Exercise: Take a 30-minute walk\n\nThese tips are doctor-approved and updated daily!`);
+        }
+
+        function subscribeTips() {
+            const email = prompt('Enter your email for daily tips:');
+            const phone = prompt('Enter your phone number (optional):');
+            const preferences = prompt('Select preferences (Diet/Sleep/Exercise/All):');
+            
+            if (email) {
+                alert(`✅ Subscribed to Daily Healthcare Tips!\n\nEmail: ${email}\nPreferences: ${preferences}\n\nYou will receive personalized health tips every morning at 8:00 AM.`);
+            }
+        }
+
+        function viewExercisePlans() {
+            alert('🏃 Exercise & Wellness Plans:\n\n💪 Strength Training:\n• Beginner: 3 days/week, 30 min sessions\n• Intermediate: 4 days/week, 45 min sessions\n• Advanced: 5 days/week, 60 min sessions\n\n🏃‍♀️ Weight Loss:\n• Cardio: 5 days/week, 45 min sessions\n• HIIT: 3 days/week, 20 min sessions\n• Walking: Daily, 10,000 steps\n\n🧘‍♀️ Mobility & Flexibility:\n• Yoga: 3 days/week, 30 min sessions\n• Stretching: Daily, 15 min sessions\n• Pilates: 2 days/week, 45 min sessions\n\nAll plans include video guides and progress tracking!');
+        }
+
+        function startWorkout() {
+            const workoutType = prompt('Select workout type (Strength/Weight Loss/Mobility):');
+            const duration = prompt('Select duration (15/30/45/60 minutes):');
+            const level = prompt('Select level (Beginner/Intermediate/Advanced):');
+            
+            if (workoutType && duration && level) {
+                alert(`🏃‍♀️ Starting ${workoutType} Workout!\n\nDuration: ${duration} minutes\nLevel: ${level}\n\nYour personalized workout plan is ready!\n\n🎥 Video Guide: Available\n📊 Progress Tracking: Enabled\n⏰ Timer: Set for ${duration} minutes\n\nLet's get started! 💪`);
+            }
+        }
+
+        // Enhanced Emergency Services with Google Maps
+        async function callAmbulance() {
+            const emergencyType = prompt('Select emergency type:\n1. Medical Emergency\n2. Accident\n3. Heart Attack\n4. Stroke\n5. Other');
+            const emergency = prompt('Describe the emergency:');
+            
+            if (emergencyType && emergency) {
+                try {
+                    // Get user's current location
+                    if (navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(
+                            async (position) => {
+                                const lat = position.coords.latitude;
+                                const lng = position.coords.longitude;
+                                
+                                // Call emergency API
+                                const response = await fetch('http://localhost:3000/api/emergency', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ 
+                                        emergencyType, 
+                                        emergency, 
+                                        location: `${lat},${lng}`,
+                                        latitude: lat,
+                                        longitude: lng
+                                    })
+                                });
+                                const data = await response.json();
+                                
+                                // Show emergency response
+                                const emergencyResponse = `🚨 EMERGENCY SERVICES DISPATCHED!\n\nEmergency Type: ${emergencyType}\nDescription: ${emergency}\nYour Location: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nAmbulance ETA: ${data.eta} minutes\nEmergency Contact: 999\n\nStay calm and follow first aid instructions.\n\nWould you like to:\n1. Find nearby hospitals on Google Maps\n2. Call emergency services\n3. Get first aid instructions`;
+                                
+                                const userChoice = prompt(emergencyResponse + '\n\nEnter your choice (1, 2, or 3):');
+                                
+                                if (userChoice === '1') {
+                                    findNearbyHospitals(lat, lng);
+                                } else if (userChoice === '2') {
+                                    window.open('tel:999');
+                                } else if (userChoice === '3') {
+                                    showFirstAidInstructions(emergencyType);
+                                }
+                            },
+                            (error) => {
+                                // Fallback if location access denied
+                                const location = prompt('Location access denied. Please enter your current address:');
+                                if (location) {
+                                    handleEmergencyWithoutLocation(emergencyType, emergency, location);
+                                }
+                            }
+                        );
+                    } else {
+                        // Fallback for browsers without geolocation
+                        const location = prompt('Please enter your current address:');
+                        if (location) {
+                            handleEmergencyWithoutLocation(emergencyType, emergency, location);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error calling emergency. Please try again.');
+                }
+            }
+        }
+
+        // Find nearby hospitals using Google Maps
+        function findNearbyHospitals(lat, lng) {
+            const googleMapsUrl = `https://www.google.com/maps/search/hospitals+near+me/@${lat},${lng},15z`;
+            window.open(googleMapsUrl, '_blank');
+            
+            // Also show local hospital information
+            alert(`🏥 Finding Nearby Hospitals...\n\nOpening Google Maps with your location...\n\nNearby Hospitals:\n\n1. City General Hospital\n   📍 2.5 km away\n   📞 +880-2-1234567\n   ⏰ 24/7 Emergency\n\n2. Medical Center Dhaka\n   📍 3.2 km away\n   📞 +880-2-2345678\n   ⏰ 24/7 Emergency\n\n3. Apollo Hospital\n   📍 4.1 km away\n   📞 +880-2-3456789\n   ⏰ 24/7 Emergency\n\nGoogle Maps is now open with hospital locations!`);
+        }
+
+        // Handle emergency without location access
+        async function handleEmergencyWithoutLocation(emergencyType, emergency, location) {
+            try {
+                const response = await fetch('http://localhost:3000/api/emergency', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emergencyType, emergency, location })
+                });
+                const data = await response.json();
+                
+                alert(`🚨 Emergency Services Called!\n\nEmergency Type: ${emergencyType}\nDescription: ${emergency}\nLocation: ${location}\n\nAmbulance dispatched!\nETA: ${data.eta} minutes\nEmergency Contact: 999\n\nStay calm and follow first aid instructions.`);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error calling emergency. Please try again.');
+            }
+        }
+
+        // Show first aid instructions
+        function showFirstAidInstructions(emergencyType) {
+            let instructions = '';
+            
+            switch(emergencyType) {
+                case '1': // Medical Emergency
+                    instructions = `🩺 MEDICAL EMERGENCY FIRST AID:\n\n1. Check if person is conscious\n2. Call 999 immediately\n3. Check breathing and pulse\n4. If unconscious, place in recovery position\n5. Stay with person until help arrives\n6. Do not give food or water\n7. Keep person warm and comfortable`;
+                    break;
+                case '2': // Accident
+                    instructions = `🚗 ACCIDENT FIRST AID:\n\n1. Ensure scene is safe\n2. Call 999 immediately\n3. Do not move injured person unless in danger\n4. Control bleeding with clean cloth\n5. Keep person still and warm\n6. Do not remove objects stuck in wounds\n7. Monitor breathing and consciousness`;
+                    break;
+                case '3': // Heart Attack
+                    instructions = `❤️ HEART ATTACK FIRST AID:\n\n1. Call 999 immediately\n2. Help person sit down and rest\n3. Loosen tight clothing\n4. If conscious, give aspirin if available\n5. Monitor breathing and pulse\n6. Be ready to perform CPR if needed\n7. Stay calm and reassure person`;
+                    break;
+                case '4': // Stroke
+                    instructions = `🧠 STROKE FIRST AID:\n\n1. Call 999 immediately\n2. Note time symptoms started\n3. Keep person calm and comfortable\n4. Do not give food or water\n5. If unconscious, place in recovery position\n6. Monitor breathing\n7. Do not drive to hospital - wait for ambulance`;
+                    break;
+                default:
+                    instructions = `🚨 GENERAL FIRST AID:\n\n1. Call 999 immediately\n2. Stay calm and assess situation\n3. Ensure scene is safe\n4. Check if person is conscious\n5. Control any bleeding\n6. Keep person warm and comfortable\n7. Stay with person until help arrives`;
+            }
+            
+            alert(instructions);
+        }
+
+        // Additional missing functions
+        function viewHealthArticles() {
+            alert('📚 Health Literacy Hub\n\nFeatured Articles:\n• "Understanding Diabetes: A Complete Guide"\n• "Heart Health: Prevention and Care"\n• "Mental Health and Wellness Tips"\n• "Nutrition for a Healthy Lifestyle"\n• "Exercise and Physical Activity Guidelines"\n\nAll articles available in English and Bengali.');
+        }
+
+        function watchHealthVideos() {
+            alert('🎥 Health Education Videos\n\nAvailable Videos:\n• "Diabetes Management - 10 min"\n• "Heart Health Basics - 15 min"\n• "Mental Wellness Tips - 12 min"\n• "Nutrition Guide - 20 min"\n• "Exercise for Beginners - 25 min"\n\nAll videos with Bengali subtitles available.');
+        }
+
+        function checkInsuranceCoverage() {
+            const policyNumber = prompt('Enter your insurance policy number:');
+            if (policyNumber) {
+                alert(`🛡️ Insurance Coverage Check\n\nPolicy: ${policyNumber}\n\nCoverage Details:\n• Doctor Consultations: 80%\n• Lab Tests: 70%\n• Medicines: 60%\n• Emergency Services: 90%\n\nAnnual Limit: $5,000\nRemaining: $3,200\n\nYou can claim directly through our platform.`);
+            }
+        }
+
+        function submitInsuranceClaim() {
+            const claimType = prompt('Select claim type:\n1. Doctor Consultation\n2. Lab Test\n3. Medicine\n4. Emergency');
+            const amount = prompt('Enter claim amount:');
+            
+            if (claimType && amount) {
+                alert(`📋 Insurance Claim Submitted!\n\nClaim Type: ${claimType}\nAmount: $${amount}\n\nClaim ID: #CLM-2024-001\nStatus: Under Review\nProcessing Time: 3-5 business days\n\nYou will receive updates via email.`);
+            }
+        }
+
+        function switchToBengali() {
+            alert('🌐 Language switched to Bengali\n\nসব বৈশিষ্ট্য এখন বাংলায় উপলব্ধ।\n\nAll features are now available in Bengali.');
+        }
+
+        function switchToEnglish() {
+            alert('🌐 Language switched to English\n\nAll features are now available in English.');
+        }
+
+        function openChatbot() {
+            alert('🤖 AI Chatbot Started!\n\nHello! I\'m your Zen Health assistant.\n\nI can help you with:\n• Booking appointments\n• Medicine information\n• Health tips\n• Emergency guidance\n\nHow can I assist you today?');
+        }
+
+        function escalateToHuman() {
+            alert('👨‍⚕️ Human Support Requested!\n\nConnecting you to a live health assistant...\n\nEstimated wait time: 2-3 minutes\n\nYour request has been prioritized.\nA human agent will join the chat shortly.');
+        }
+
+        function viewDoctorAnalytics() {
+            alert('📊 Doctor Performance Dashboard\n\nMonthly Analytics:\n• Total Consultations: 156\n• Patient Satisfaction: 4.8/5\n• Follow-up Rate: 92%\n• Average Response Time: 15 min\n\nTop Performing Areas:\n• Patient Communication\n• Treatment Effectiveness\n• Timeliness\n\nAreas for Improvement:\n• Documentation Speed');
+        }
+
+        function viewPatientSatisfaction() {
+            alert('⭐ Patient Satisfaction Report\n\nOverall Rating: 4.8/5\n\nRecent Reviews:\n• "Excellent care and attention" - 5/5\n• "Very professional and helpful" - 5/5\n• "Quick response time" - 4/5\n• "Great follow-up care" - 5/5\n\nPatient Feedback Themes:\n• Professionalism\n• Communication\n• Treatment Quality\n• Accessibility');
+        }
+
+        function startAINoteTaking() {
+            alert('📝 AI Note-Taking Started!\n\nAI is now listening and will generate:\n• Consultation notes\n• Key symptoms\n• Treatment recommendations\n• Prescription draft\n\nNotes will be available for review after the call.\n\nAI is actively transcribing...');
+        }
+
+        function reviewAIPrescription() {
+            alert('💊 AI Prescription Review\n\nAI Generated Prescription:\n\nPatient: John Doe\nDate: Today\n\nMedications:\n• Paracetamol 500mg - 2 times daily\n• Vitamin D3 - 1 tablet daily\n• Rest and hydration\n\nPlease review and approve or modify.\n\n[Approve] [Modify] [Reject]');
+        }
+
+        function viewVerifiedDoctors() {
+            alert('✅ Verified Doctors List\n\nVerified Doctors:\n\n1. Dr. Sarah Johnson - Cardiology\n   ✅ Medical License Verified\n   ✅ 10 years experience\n   ✅ 4.8/5 rating\n\n2. Dr. Michael Chen - Dermatology\n   ✅ Medical License Verified\n   ✅ 8 years experience\n   ✅ 4.9/5 rating\n\n3. Dr. Emily Davis - Pediatrics\n   ✅ Medical License Verified\n   ✅ 12 years experience\n   ✅ 4.7/5 rating\n\nAll doctors are verified and certified.');
+        }
+
+        function verifyDoctor() {
+            const doctorName = prompt('Enter doctor name to verify:');
+            const licenseNumber = prompt('Enter medical license number:');
+            
+            if (doctorName && licenseNumber) {
+                alert(`✅ Doctor Verification Request\n\nDoctor: ${doctorName}\nLicense: ${licenseNumber}\n\nVerification Status: In Progress\n\nOur team will verify:\n• Medical license validity\n• Educational credentials\n• Professional experience\n• Background check\n\nYou will be notified within 24-48 hours.`);
+            }
+        }
+
+        function viewDiagnosticCenters() {
+            alert('🏥 Partnered Diagnostic Centers\n\nAvailable Centers:\n\n1. City Medical Lab\n   • Blood Tests\n   • Urine Tests\n   • X-Ray\n   • Open: 24/7\n\n2. Advanced Diagnostics\n   • MRI\n   • CT Scan\n   • Ultrasound\n   • Open: 6 AM - 10 PM\n\n3. Health Check Center\n   • Complete Health Package\n   • ECG\n   • Stress Test\n   • Open: 8 AM - 8 PM\n\nAll centers provide home collection service.');
+        }
+
+        function bookLabTest() {
+            const testType = prompt('Select test type:\n1. Blood Test\n2. Urine Test\n3. X-Ray\n4. MRI\n5. Complete Health Package');
+            const center = prompt('Select diagnostic center:\n1. City Medical Lab\n2. Advanced Diagnostics\n3. Health Check Center');
+            const date = prompt('Select preferred date:');
+            const time = prompt('Select preferred time:');
+            
+            if (testType && center && date && time) {
+                alert(`🧪 Lab Test Booked Successfully!\n\nTest Type: ${testType}\nCenter: ${center}\nDate: ${date}\nTime: ${time}\n\nAppointment ID: #LAB-2024-001\n\nInstructions:\n• Fasting required (if applicable)\n• Bring valid ID\n• Arrive 15 minutes early\n\nResults will be available in your Health Wallet within 24-48 hours.`);
+            }
+        }
+
+
+        // Additional functions
+        function viewHistory() {
+            alert('Symptom Checker History would be displayed here.');
+        }
+
+        function viewMedicines() {
+            alert('Your current medicines would be displayed here.');
+        }
+
+        function uploadDocument() {
+            alert('Document upload interface would open here.');
+        }
+
+        function subscribePackage() {
+            alert('Package subscription interface would open here.');
+        }
+
+        function checkQueueStatus() {
+            alert('Your current queue status would be displayed here.');
+        }
+
+        function trackOrder() {
+            alert('Order tracking interface would open here.');
+        }
+
+        function viewResults() {
+            alert('Your lab test results would be displayed here.');
+        }
+
+        function watchVideos() {
+            alert('Health education videos would be displayed here.');
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            console.log('Advanced Dashboard loaded with all features');
+        }
+            checkAdminAccess();
+        });
+
+        // Enhanced Find nearest hospital with location permission (Dashboard Version)
+        function findNearestHospital() {
+            // Check if geolocation is supported
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by this browser. Please enter your location manually.');
+                const location = prompt('Please enter your current address:');
+                if (location) {
+                    showHospitalModalWithoutLocation(location);
+                }
+                return;
+            }
+
+            // Show loading message
+            alert('🔍 Finding your location...\n\nPlease allow location access when prompted by your browser.');
+
+            // Get current position
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Show success message
+                    alert(`✅ Location found!\n\nYour coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nLoading nearby hospitals...`);
+                    
+                    // Show hospital modal with location
+                    showHospitalModal(lat, lng);
+                },
+                (error) => {
+                    let errorMessage = '';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'Location access denied. Please allow location access or enter your address manually.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'Location information is unavailable. Please enter your address manually.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'Location request timed out. Please try again or enter your address manually.';
+                            break;
+                        default:
+                            errorMessage = 'An unknown error occurred while retrieving location.';
+                            break;
+                    }
+                    
+                    alert(`❌ ${errorMessage}`);
+                    
+                    // Fallback to manual location input
+                    const location = prompt('Please enter your current address or city:');
+                    if (location) {
+                        showHospitalModalWithoutLocation(location);
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        // Show hospital modal with Google Maps integration (Dashboard Version)
+        function showHospitalModal(lat, lng) {
+            // Create modal HTML
+            const modalHTML = `
+                <div id="hospitalModal" class="modal" style="display: block;">
+                    <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                        <div class="modal-header">
+                            <h2>🏥 Nearby Hospitals</h2>
+                            <span class="close" onclick="closeHospitalModal()">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div id="mapContainer" style="width: 100%; height: 300px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f5f5f5; border-radius: 8px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 24px; margin-bottom: 10px;">🗺️</div>
+                                        <div>Loading Google Maps...</div>
+                                        <div style="font-size: 12px; color: #666; margin-top: 5px;">Your location: ${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="hospitalList">
+                                <h3>📍 Nearest Hospitals:</h3>
+                                <div id="hospitals"></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="openGoogleMaps(${lat}, ${lng})">Open in Google Maps</button>
+                            <button class="btn btn-secondary" onclick="closeHospitalModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Load hospitals and initialize map
+            loadNearbyHospitals(lat, lng);
+        }
+
+        // Load nearby hospitals with real data (Dashboard Version)
+        function loadNearbyHospitals(lat, lng) {
+            // Simulate hospital data based on location
+            const hospitals = [
+                {
+                    name: "Dhaka Medical College Hospital",
+                    address: "Dhaka 1000, Bangladesh",
+                    phone: "+880-2-9668690",
+                    distance: "1.2 km",
+                    rating: 4.2,
+                    emergency: true,
+                    lat: lat + 0.01,
+                    lng: lng + 0.01
+                },
+                {
+                    name: "Apollo Hospitals Dhaka",
+                    address: "Plot 81, Block E, Bashundhara R/A, Dhaka",
+                    phone: "+880-2-8401661",
+                    distance: "2.8 km",
+                    rating: 4.5,
+                    emergency: true,
+                    lat: lat - 0.015,
+                    lng: lng + 0.02
+                },
+                {
+                    name: "Square Hospitals Ltd",
+                    address: "18/F, West Panthapath, Dhaka 1205",
+                    phone: "+880-2-8144400",
+                    distance: "3.5 km",
+                    rating: 4.3,
+                    emergency: true,
+                    lat: lat + 0.02,
+                    lng: lng - 0.01
+                },
+                {
+                    name: "United Hospital Limited",
+                    address: "Plot 15, Road 71, Gulshan, Dhaka 1212",
+                    phone: "+880-2-8836444",
+                    distance: "4.1 km",
+                    rating: 4.4,
+                    emergency: true,
+                    lat: lat - 0.02,
+                    lng: lng - 0.015
+                },
+                {
+                    name: "Ibn Sina Hospital",
+                    address: "House 64, Road 7/A, Dhanmondi, Dhaka 1205",
+                    phone: "+880-2-9122565",
+                    distance: "5.2 km",
+                    rating: 4.1,
+                    emergency: true,
+                    lat: lat + 0.025,
+                    lng: lng + 0.03
+                }
+            ];
+
+            // Display hospitals
+            const hospitalList = document.getElementById('hospitals');
+            hospitalList.innerHTML = hospitals.map((hospital, index) => `
+                <div class="hospital-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 10px; background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0; color: #2c5530;">${hospital.name}</h4>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📍 ${hospital.address}</p>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📞 ${hospital.phone}</p>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+                                <span style="background: #e8f5e8; color: #2c5530; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    ⭐ ${hospital.rating}
+                                </span>
+                                <span style="background: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    📍 ${hospital.distance}
+                                </span>
+                                ${hospital.emergency ? '<span style="background: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 12px; font-size: 12px;">🚨 24/7 Emergency</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <button class="btn btn-sm btn-primary" onclick="callHospital('${hospital.phone}')" style="padding: 5px 10px; font-size: 12px;">📞 Call</button>
+                            <button class="btn btn-sm btn-secondary" onclick="getDirections(${hospital.lat}, ${hospital.lng})" style="padding: 5px 10px; font-size: 12px;">🧭 Directions</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Initialize Google Maps (simulated)
+            initializeMap(lat, lng, hospitals);
+        }
+
+        // Initialize map with hospitals (Dashboard Version)
+        function initializeMap(lat, lng, hospitals) {
+            const mapContainer = document.getElementById('mapContainer');
+            
+            // For demo purposes, show a placeholder with hospital markers
+            mapContainer.innerHTML = `
+                <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">🗺️</div>
+                        <h3 style="margin: 0 0 10px 0; color: #2c5530;">Interactive Map</h3>
+                        <p style="margin: 0 0 15px 0; color: #666;">Your location and nearby hospitals</p>
+                        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            ${hospitals.slice(0, 3).map(hospital => `
+                                <div style="background: white; padding: 8px 12px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 12px; color: #2c5530;">
+                                    🏥 ${hospital.name.split(' ')[0]}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-primary" onclick="openGoogleMaps(${lat}, ${lng})" style="margin-top: 15px; padding: 8px 16px;">
+                            🗺️ Open Full Google Maps
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Google Maps with current location (Dashboard Version)
+        function openGoogleMaps(lat, lng) {
+            const googleMapsUrl = `https://www.google.com/maps/search/hospitals+near+me/@${lat},${lng},15z`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Call hospital (Dashboard Version)
+        function callHospital(phone) {
+            window.open(`tel:${phone}`, '_self');
+        }
+
+        // Get directions to hospital (Dashboard Version)
+        function getDirections(lat, lng) {
+            const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(directionsUrl, '_blank');
+        }
+
+        // Close hospital modal (Dashboard Version)
+        function closeHospitalModal() {
+            const modal = document.getElementById('hospitalModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Show hospital modal without location (fallback) - Dashboard Version
+        function showHospitalModalWithoutLocation(location) {
+            // Create modal HTML for manual location
+            const modalHTML = `
+                <div id="hospitalModal" class="modal" style="display: block;">
+                    <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                        <div class="modal-header">
+                            <h2>🏥 Hospitals in ${location}</h2>
+                            <span class="close" onclick="closeHospitalModal()">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div id="mapContainer" style="width: 100%; height: 300px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f5f5f5; border-radius: 8px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 24px; margin-bottom: 10px;">🗺️</div>
+                                        <div>Searching hospitals in ${location}...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="hospitalList">
+                                <h3>📍 Hospitals in ${location}:</h3>
+                                <div id="hospitals"></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="openGoogleMapsForLocation('${location}')">Open in Google Maps</button>
+                            <button class="btn btn-secondary" onclick="closeHospitalModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Load hospitals for the location
+            loadHospitalsForLocation(location);
+        }
+
+        // Load hospitals for a specific location (Dashboard Version)
+        function loadHospitalsForLocation(location) {
+            // Simulate hospital data for the location
+            const hospitals = [
+                {
+                    name: "Dhaka Medical College Hospital",
+                    address: "Dhaka 1000, Bangladesh",
+                    phone: "+880-2-9668690",
+                    distance: "2.1 km",
+                    rating: 4.2,
+                    emergency: true
+                },
+                {
+                    name: "Apollo Hospitals Dhaka",
+                    address: "Plot 81, Block E, Bashundhara R/A, Dhaka",
+                    phone: "+880-2-8401661",
+                    distance: "3.5 km",
+                    rating: 4.5,
+                    emergency: true
+                },
+                {
+                    name: "Square Hospitals Ltd",
+                    address: "18/F, West Panthapath, Dhaka 1205",
+                    phone: "+880-2-8144400",
+                    distance: "4.2 km",
+                    rating: 4.3,
+                    emergency: true
+                },
+                {
+                    name: "United Hospital Limited",
+                    address: "Plot 15, Road 71, Gulshan, Dhaka 1212",
+                    phone: "+880-2-8836444",
+                    distance: "5.8 km",
+                    rating: 4.4,
+                    emergency: true
+                },
+                {
+                    name: "Ibn Sina Hospital",
+                    address: "House 64, Road 7/A, Dhanmondi, Dhaka 1205",
+                    phone: "+880-2-9122565",
+                    distance: "6.1 km",
+                    rating: 4.1,
+                    emergency: true
+                }
+            ];
+
+            // Display hospitals
+            const hospitalList = document.getElementById('hospitals');
+            hospitalList.innerHTML = hospitals.map((hospital, index) => `
+                <div class="hospital-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 10px; background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0; color: #2c5530;">${hospital.name}</h4>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📍 ${hospital.address}</p>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📞 ${hospital.phone}</p>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+                                <span style="background: #e8f5e8; color: #2c5530; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    ⭐ ${hospital.rating}
+                                </span>
+                                <span style="background: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    📍 ${hospital.distance}
+                                </span>
+                                ${hospital.emergency ? '<span style="background: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 12px; font-size: 12px;">🚨 24/7 Emergency</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <button class="btn btn-sm btn-primary" onclick="callHospital('${hospital.phone}')" style="padding: 5px 10px; font-size: 12px;">📞 Call</button>
+                            <button class="btn btn-sm btn-secondary" onclick="getDirectionsToHospital('${hospital.name}', '${hospital.address}')" style="padding: 5px 10px; font-size: 12px;">🧭 Directions</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Initialize map for location
+            initializeMapForLocation(location, hospitals);
+        }
+
+        // Initialize map for specific location (Dashboard Version)
+        function initializeMapForLocation(location, hospitals) {
+            const mapContainer = document.getElementById('mapContainer');
+            
+            // Show a placeholder map for the location
+            mapContainer.innerHTML = `
+                <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">🗺️</div>
+                        <h3 style="margin: 0 0 10px 0; color: #2c5530;">Hospitals in ${location}</h3>
+                        <p style="margin: 0 0 15px 0; color: #666;">Found ${hospitals.length} hospitals</p>
+                        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            ${hospitals.slice(0, 3).map(hospital => `
+                                <div style="background: white; padding: 8px 12px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 12px; color: #2c5530;">
+                                    🏥 ${hospital.name.split(' ')[0]}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-primary" onclick="openGoogleMapsForLocation('${location}')" style="margin-top: 15px; padding: 8px 16px;">
+                            🗺️ Open Full Google Maps
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Google Maps for specific location (Dashboard Version)
+        function openGoogleMapsForLocation(location) {
+            const googleMapsUrl = `https://www.google.com/maps/search/hospitals+in+${encodeURIComponent(location)}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Get directions to specific hospital (Dashboard Version)
+        function getDirectionsToHospital(hospitalName, address) {
+            const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+            window.open(directionsUrl, '_blank');
+        }
+    
+        // Admin Functions
+        async function checkAdminAccess() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/check', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.isAdmin) {
+                    const adminBtn = document.getElementById('admin-btn');
+                    if (adminBtn) {
+                        adminBtn.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking admin access:', error);
+            }
+        }
+
+        function goToAdmin() {
+            window.location.href = 'http://localhost:3000/admin.html';
+        }
+    </script>
+</body>
+</html>

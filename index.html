@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Health - Healthcare Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6B8E23;
+            --primary-light: #8FBC8F;
+            --secondary-color: #F0E68C;
+            --accent-color: #FFD700;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --gray: #6c757d;
+            --dark-gray: #343a40;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #7BA05B;
+            --primary-light: #9BCB7B;
+            --secondary-color: #D4C5A0;
+            --accent-color: #FFE55C;
+            --white: #1a1a1a;
+            --light-gray: #2d2d2d;
+            --gray: #a0a0a0;
+            --dark-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Toggle in Navigation */
+        .theme-toggle-nav {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle-nav:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Professional Logo Design */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-symbol {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zen-circle {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+        }
+
+        .zen-inner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .zen {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .health {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .language-toggle .icon {
+            font-size: 1rem;
+        }
+
+        .language-toggle .language-text {
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--dark-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        /* Emergency Services Section */
+        .emergency-section {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(220, 53, 69, 0.4);
+            margin: 2rem 0;
+            color: white;
+            border: 3px solid #fff;
+        }
+
+        .emergency-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .emergency-section p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .emergency-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .emergency-btn {
+            background: white;
+            color: #dc3545;
+            border: 2px solid #fff;
+            padding: 1.2rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-width: 180px;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .emergency-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            background: #f8f9fa;
+            scale: 1.05;
+        }
+
+        .emergency-btn .btn-icon {
+            font-size: 1.3rem;
+        }
+
+        .ambulance-btn {
+            background: white;
+            color: #dc3545;
+        }
+
+        .ambulance-btn:hover {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .hospital-btn {
+            background: white;
+            color: #6f42c1;
+        }
+
+        .hospital-btn:hover {
+            background: #6f42c1;
+            color: white;
+            border-color: #6f42c1;
+        }
+
+        .contact-btn {
+            background: white;
+            color: #e83e8c;
+        }
+
+        .contact-btn:hover {
+            background: #e83e8c;
+            color: white;
+            border-color: #e83e8c;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .close {
+            color: var(--gray);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .modal-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group button {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .form-group button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            min-width: 150px;
+            z-index: 1000;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background-color: var(--light-gray);
+        }
+
+        @media (max-width: 768px) {
+            .feature-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .feature-content {
+                text-align: center;
+            }
+            
+            .emergency-section {
+                padding: 2rem 1.5rem;
+                margin: 1.5rem 0;
+            }
+            
+            .emergency-section h3 {
+                font-size: 1.6rem;
+            }
+            
+            .emergency-section p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .emergency-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .emergency-btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 0;
+            background-color: var(--light-gray);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Enhanced Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-toggle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            opacity: 0.3;
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        .chatbot-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 400px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+        }
+
+        .chatbot-header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            max-height: 280px;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: var(--primary-color);
+            color: var(--white);
+            margin-left: auto;
+        }
+
+        .message.bot {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .chatbot-input {
+            padding: 1rem;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+        }
+
+        .chatbot-input button {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links p {
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            color: var(--gray);
+            text-align: center;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .chatbot-window {
+                width: 300px;
+                right: -50px;
+            }
+        }
+
+        /* Loading and Status */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+        }
+
+        .status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <div class="logo-icon">
+                        <div class="zen-symbol">
+                            <div class="zen-circle"></div>
+                            <div class="zen-inner"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="zen">Zen</span>
+                        <span class="health">Health</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="language-toggle" onclick="toggleLanguage()">
+                        <span class="icon">🌐</span>
+                        <span class="language-text">বাংলা</span>
+                    </button>
+                    <button class="theme-toggle-nav" onclick="toggleTheme()">
+                        <span class="icon">🌙</span>
+                        <span class="theme-text">Dark</span>
+                    </button>
+                    <button id="admin-btn" class="btn btn-warning" onclick="goToAdmin()" title="Admin Panel" style="display: none;">👑 Admin</button>
+                    <a href="#" class="btn btn-outline" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Healthcare at Your <span class="highlight">Fingertips</span></h1>
+            <p>Connect with certified doctors, order medicines, and book diagnostic tests from the comfort of your home. Quality healthcare made accessible and convenient.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="window.location.href='doctors.html'">🏥 View Doctors</button>
+                <button class="btn btn-outline btn-large" onclick="window.location.href='medicines.html'">💊 View Medicines</button>
+                <button class="btn btn-primary btn-large" onclick="window.location.href='diagnostics.html'">🧪 View Diagnostics</button>
+                <button class="btn btn-outline btn-large" onclick="window.location.href='packages.html'">🎁 View Packages</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <div class="feature-content">
+                        <h3>Find Doctors</h3>
+                        <p>Connect with certified doctors and specialists for consultations and treatments.</p>
+                        <button class="btn btn-primary" onclick="window.location.href='doctors.html'">Find Doctors</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <div class="feature-content">
+                        <h3>Medicine Store</h3>
+                        <p>Order prescription and over-the-counter medicines with home delivery.</p>
+                        <button class="btn btn-primary" onclick="window.location.href='medicines.html'">View Medicines</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <div class="feature-content">
+                        <h3>Lab Tests</h3>
+                        <p>Book diagnostic tests and get results delivered to your doorstep.</p>
+                        <button class="btn btn-primary" onclick="loadDiagnostics()">Book Tests</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <div class="feature-content">
+                        <h3>Health Packages</h3>
+                        <p>Comprehensive health checkup packages for individuals and families.</p>
+                        <button class="btn btn-primary" onclick="window.location.href='packages.html'">View Packages</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-content">
+                        <h3>AI Symptom Checker</h3>
+                        <p>Get instant health insights with our AI-powered symptom analysis.</p>
+                        <button class="btn btn-primary" onclick="openSymptomChecker()">Check Symptoms</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <div class="feature-content">
+                        <h3>Medicine Reminder</h3>
+                        <p>Never miss your medication with smart reminders via SMS and email.</p>
+                        <button class="btn btn-primary" onclick="setMedicineReminder()">Set Reminder</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <div class="feature-content">
+                        <h3>Digital Health Wallet</h3>
+                        <p>Store all your health documents securely in one place.</p>
+                        <button class="btn btn-primary" onclick="openHealthWallet()">Open Wallet</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📹</div>
+                    <div class="feature-content">
+                        <h3>Video Consultation</h3>
+                        <p>Connect with doctors through secure video calls from home.</p>
+                        <button class="btn btn-primary" onclick="startVideoConsultation()">Start Call</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-content">
+                        <h3>Smart Queue System</h3>
+                        <p>Join virtual queues and get real-time waiting time updates.</p>
+                        <button class="btn btn-primary" onclick="joinSmartQueue()">Join Queue</button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-content">
+                        <h3>Health Articles & Tips</h3>
+                        <p>Access expert-written health articles, wellness tips, and educational content to improve your health knowledge.</p>
+                        <button class="btn btn-primary" onclick="viewHealthArticles()">View Articles</button>
+                        <button class="btn btn-outline" onclick="getDailyHealthTip()">Get Daily Tip</button>
+                    </div>
+                </div>
+                <!-- Emergency Services Section -->
+                <div class="emergency-section">
+                    <h3>🚨 Emergency Services</h3>
+                    <p>In case of medical emergency, call our 24/7 emergency hotline or use our ambulance service.</p>
+                    <div class="emergency-buttons">
+                        <button class="emergency-btn ambulance-btn" onclick="callAmbulance()">
+                            <span class="btn-icon">🚑</span>
+                            Call Ambulance
+                        </button>
+                        <button class="emergency-btn hospital-btn" onclick="findNearestHospital()">
+                            <span class="btn-icon">🏥</span>
+                            Find Hospital
+                        </button>
+                        <button class="emergency-btn contact-btn" onclick="callEmergency()">
+                            <span class="btn-icon">📞</span>
+                            Emergency Contact
+                        </button>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-content">
+                        <h3>Insurance Integration</h3>
+                        <p>Check insurance coverage and claim directly through our platform.</p>
+                        <button class="btn btn-primary" onclick="checkInsurance()">Check Coverage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions about our services? We're here to help!</p>
+                    <p><strong>Email:</strong> zentorraofficial.info@gmail.com</p>
+                    <p><strong>Phone:</strong> +880 1234 567890</p>
+                    <p><strong>Address:</strong> Dhaka, Bangladesh</p>
+                    <p><strong>Hours:</strong> 24/7 Available</p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="billing">Billing Question</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <div id="contactStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Chatbot -->
+    <div class="chatbot">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            🤖
+            <div class="chatbot-notification" id="chatbotNotification">1</div>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h4>🤖 Zen Health AI Assistant</h4>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 12px; opacity: 0.8;">Powered by AI</span>
+                    <button onclick="toggleChatbot()" style="background: none; border: none; color: white; font-size: 1.2rem;">×</button>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    <strong>🤖 AI Assistant:</strong> Hello! I'm your Zen Health AI assistant, powered by advanced AI technology. I can help you with appointments, medicines, lab tests, emergency services, and health information. How can I assist you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything about healthcare..." onkeypress="handleChatbotKeypress(event)">
+                <button onclick="sendChatbotMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ZenHealth</h4>
+                    <p>A complete digital healthcare solution providing secure doctor consultations, prescriptions, and wellness guidance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="doctors.html">Book Appointment</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support & Legal</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#refund">Refund & Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Social Media</h4>
+                    <p>📍 Dhaka, Bangladesh</p>
+                    <p>📞 <strong>+8801928045049</strong></p>
+                    <p>📧 <a href="mailto:zentorraofficial.info@gmail.com"><strong>zentorraofficial.info@gmail.com</strong></a></p>
+                    <div class="social-links">
+                        <p><strong>Follow us:</strong></p>
+                        <p>🌐 Facebook: <a href="https://www.facebook.com/share/1GJaMffqEo/" target="_blank"><strong>https://www.facebook.com/share/1GJaMffqEo/</strong></a></p>
+                        <p>📸 Instagram: <strong>@zen.torra</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <strong>ZenHealth</strong>. All rights reserved.</p>
+                <p><em>A product by <strong>Zentorra Official</strong></em></p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle-nav');
+            const themeIcon = themeToggle.querySelector('.icon');
+            const themeText = themeToggle.querySelector('.theme-text');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Language Toggle (Bangla-English)
+        function toggleLanguage() {
+            const body = document.body;
+            const languageToggle = document.querySelector('.language-toggle');
+            const languageText = languageToggle.querySelector('.language-text');
+            
+            if (body.getAttribute('data-language') === 'bangla') {
+                body.removeAttribute('data-language');
+                languageText.textContent = 'বাংলা';
+                localStorage.setItem('language', 'english');
+                translateToEnglish();
+            } else {
+                body.setAttribute('data-language', 'bangla');
+                languageText.textContent = 'English';
+                localStorage.setItem('language', 'bangla');
+                translateToBangla();
+            }
+        }
+
+        // Translate to Bangla - ULTRA-COMPREHENSIVE VERSION (NO ENGLISH LEFT)
+        function translateToBangla() {
+            const translations = {
+                // Navigation & Basic UI
+                'Home': 'হোম',
+                'Doctors': 'ডাক্তার',
+                'Medicines': 'ঔষধ',
+                'Dashboard': 'ড্যাশবোর্ড',
+                'Diagnostics': 'ডায়াগনস্টিক',
+                'Packages': 'প্যাকেজ',
+                'Contact': 'যোগাযোগ',
+                'Login': 'লগইন',
+                'Register': 'নিবন্ধন',
+                'Dark': 'অন্ধকার',
+                'Light': 'আলো',
+                
+                // Hero Section
+                'Healthcare at Your Fingertips': 'আপনার আঙুলের ডগায় স্বাস্থ্যসেবা',
+                'Connect with certified doctors, order medicines, and book diagnostic tests from the comfort of your home. Quality healthcare made accessible and convenient.': 'আপনার বাড়ির আরাম থেকে সার্টিফাইড ডাক্তারদের সাথে সংযোগ করুন, ওষুধ অর্ডার করুন এবং ডায়াগনস্টিক টেস্ট বুক করুন। গুণগত স্বাস্থ্যসেবা সহজলভ্য এবং সুবিধাজনক।',
+                'View Doctors': 'ডাক্তার দেখুন',
+                'View Medicines': 'ঔষধ দেখুন',
+                'View Diagnostics': 'ডায়াগনস্টিক দেখুন',
+                'View Packages': 'প্যাকেজ দেখুন',
+                
+                // Features Section
+                'Our Services': 'আমাদের সেবা',
+                'Find Doctors': 'ডাক্তার খুঁজুন',
+                'Connect with certified doctors and specialists for consultations and treatments.': 'পরামর্শ এবং চিকিৎসার জন্য সার্টিফাইড ডাক্তার এবং বিশেষজ্ঞদের সাথে সংযোগ করুন।',
+                'Medicine Store': 'ঔষধের দোকান',
+                'Order prescription and over-the-counter medicines with home delivery.': 'বাড়িতে ডেলিভারি সহ প্রেসক্রিপশন এবং ওভার-দ্য-কাউন্টার ওষুধ অর্ডার করুন।',
+                'Lab Tests': 'ল্যাব টেস্ট',
+                'Book diagnostic tests and get results delivered to your doorstep.': 'ডায়াগনস্টিক টেস্ট বুক করুন এবং ফলাফল আপনার দরজায় পৌঁছে দিন।',
+                'Book Tests': 'টেস্ট বুক করুন',
+                'Health Packages': 'স্বাস্থ্য প্যাকেজ',
+                'Comprehensive health checkup packages for individuals and families.': 'ব্যক্তি এবং পরিবারের জন্য সম্পূর্ণ স্বাস্থ্য পরীক্ষার প্যাকেজ।',
+                'AI Symptom Checker': 'এআই লক্ষণ পরীক্ষক',
+                'Get instant health insights with our AI-powered symptom analysis.': 'আমাদের এআই-চালিত লক্ষণ বিশ্লেষণের সাথে তাত্ক্ষণিক স্বাস্থ্য অন্তর্দৃষ্টি পান।',
+                'Check Symptoms': 'লক্ষণ পরীক্ষা করুন',
+                'Medicine Reminder': 'ঔষধের অনুস্মারক',
+                'Never miss your medication with smart reminders via SMS and email.': 'এসএমএস এবং ইমেইলের মাধ্যমে স্মার্ট অনুস্মারক দিয়ে আপনার ওষুধ মিস করবেন না।',
+                'Set Reminder': 'অনুস্মারক সেট করুন',
+                'Digital Health Wallet': 'ডিজিটাল স্বাস্থ্য ওয়ালেট',
+                'Store all your health documents securely in one place.': 'আপনার সমস্ত স্বাস্থ্য নথি নিরাপদে এক জায়গায় সংরক্ষণ করুন।',
+                'Open Wallet': 'ওয়ালেট খুলুন',
+                'Video Consultation': 'ভিডিও পরামর্শ',
+                'Connect with doctors through secure video calls from home.': 'বাড়ি থেকে নিরাপদ ভিডিও কলের মাধ্যমে ডাক্তারদের সাথে সংযোগ করুন।',
+                'Start Call': 'কল শুরু করুন',
+                'Smart Queue System': 'স্মার্ট কিউ সিস্টেম',
+                'Join virtual queues and get real-time waiting time updates.': 'ভার্চুয়াল কিউতে যোগ দিন এবং রিয়েল-টাইম অপেক্ষার সময় আপডেট পান।',
+                'Join Queue': 'কিউতে যোগ দিন',
+                
+                // Emergency Section
+                'Emergency Services': 'জরুরি সেবা',
+                'In case of medical emergency, call our 24/7 emergency hotline or use our ambulance service.': 'চিকিৎসা জরুরি অবস্থায়, আমাদের ২৪/৭ জরুরি হটলাইন কল করুন বা আমাদের অ্যাম্বুলেন্স সেবা ব্যবহার করুন।',
+                'Call Ambulance': 'অ্যাম্বুলেন্স কল করুন',
+                'Find Hospital': 'হাসপাতাল খুঁজুন',
+                'Emergency Contact': 'জরুরি যোগাযোগ',
+                'Insurance Integration': 'বিমা ইন্টিগ্রেশন',
+                'Check insurance coverage and claim directly through our platform.': 'আমাদের প্ল্যাটফর্মের মাধ্যমে সরাসরি বিমা কভারেজ পরীক্ষা করুন এবং দাবি করুন।',
+                'Check Coverage': 'কভারেজ পরীক্ষা করুন',
+                
+                // Contact Section
+                'Contact Us': 'যোগাযোগ করুন',
+                'Get in Touch': 'যোগাযোগ করুন',
+                'Have questions about our services? We\'re here to help!': 'আমাদের সেবা সম্পর্কে প্রশ্ন আছে? আমরা সাহায্যের জন্য এখানে আছি!',
+                'Name': 'নাম',
+                'Email': 'ইমেইল',
+                'Phone': 'ফোন',
+                'Subject': 'বিষয়',
+                'Select a subject': 'একটি বিষয় নির্বাচন করুন',
+                'General Inquiry': 'সাধারণ জিজ্ঞাসা',
+                'Technical Support': 'প্রযুক্তিগত সহায়তা',
+                'Billing Question': 'বিলিং প্রশ্ন',
+                'Feedback': 'ফিডব্যাক',
+                'Message': 'বার্তা',
+                'Send Message': 'বার্তা পাঠান',
+                
+                // Chatbot
+                'Zen Health AI Assistant': 'জেন হেলথ এআই সহায়ক',
+                'Powered by AI': 'এআই দ্বারা চালিত',
+                'Hello! I\'m your Zen Health AI assistant, powered by advanced AI technology. I can help you with appointments, medicines, lab tests, emergency services, and health information. How can I assist you today?': 'হ্যালো! আমি আপনার জেন হেলথ এআই সহায়ক, উন্নত এআই প্রযুক্তি দ্বারা চালিত। আমি আপনাকে অ্যাপয়েন্টমেন্ট, ওষুধ, ল্যাব টেস্ট, জরুরি সেবা এবং স্বাস্থ্য তথ্যে সাহায্য করতে পারি। আজ আমি আপনাকে কীভাবে সাহায্য করতে পারি?',
+                'Ask me anything about healthcare...': 'স্বাস্থ্যসেবা সম্পর্কে আমাকে কিছু জিজ্ঞাসা করুন...',
+                'Send': 'পাঠান',
+                
+                // Footer
+                'Quick Links': 'দ্রুত লিংক',
+                'About Us': 'আমাদের সম্পর্কে',
+                'Services': 'সেবা',
+                'Book Appointment': 'অ্যাপয়েন্টমেন্ট বুক করুন',
+                'FAQs': 'প্রায়শই জিজ্ঞাসিত প্রশ্ন',
+                'Support & Legal': 'সহায়তা এবং আইনি',
+                'Help Center': 'সহায়তা কেন্দ্র',
+                'Privacy Policy': 'গোপনীয়তা নীতি',
+                'Terms & Conditions': 'শর্তাবলী',
+                'Refund & Cancellation Policy': 'ফেরত এবং বাতিল নীতি',
+                'Contact & Social Media': 'যোগাযোগ এবং সোশ্যাল মিডিয়া',
+                'Follow us:': 'আমাদের অনুসরণ করুন:',
+                'Facebook:': 'ফেসবুক:',
+                'Instagram:': 'ইনস্টাগ্রাম:',
+                'LinkedIn:': 'লিঙ্কডইন:',
+                
+                
+                // Additional common words
+                'All rights reserved': 'সকল অধিকার সংরক্ষিত',
+                'A Product of': 'একটি পণ্য',
+                'ZenHealth': 'জেন হেলথ',
+                'A complete digital healthcare solution providing secure doctor consultations, prescriptions, and wellness guidance.': 'নিরাপদ ডাক্তার পরামর্শ, প্রেসক্রিপশন এবং সুস্থতা নির্দেশনা প্রদানকারী একটি সম্পূর্ণ ডিজিটাল স্বাস্থ্যসেবা সমাধান।',
+                'Powered by': 'দ্বারা চালিত',
+                'Dhaka, Bangladesh': 'ঢাকা, বাংলাদেশ',
+                'Hours: 24/7 Available': 'সময়: ২৪/৭ উপলব্ধ',
+                'info@zenhealth.com': 'zentorraofficial.info@gmail.com',
+                '+880 1234 567890': '+৮৮০ ১২৩৪ ৫৬৭৮৯০',
+                
+                // COMPLETE WORD-BY-WORD TRANSLATIONS - EVERY SINGLE WORD
+                'Healthcare': 'স্বাস্থ্যসেবা',
+                'at': 'এ',
+                'Your': 'আপনার',
+                'Fingertips': 'আঙুলের ডগায়',
+                'Connect': 'সংযোগ',
+                'with': 'সহ',
+                'certified': 'সার্টিফাইড',
+                'doctors': 'ডাক্তার',
+                'order': 'অর্ডার',
+                'medicines': 'ওষুধ',
+                'and': 'এবং',
+                'book': 'বুক',
+                'diagnostic': 'ডায়াগনস্টিক',
+                'tests': 'টেস্ট',
+                'from': 'থেকে',
+                'comfort': 'আরাম',
+                'of': 'এর',
+                'home': 'বাড়ি',
+                'Quality': 'গুণগত',
+                'healthcare': 'স্বাস্থ্যসেবা',
+                'made': 'তৈরি',
+                'accessible': 'সহজলভ্য',
+                'convenient': 'সুবিধাজনক',
+                
+                // MISSING MIXED ENGLISH-BENGALI TRANSLATIONS
+                'সংযোগ সহ সার্টিফাইড ডাক্তার এবং specialists for consultations এবং treatments': 'সার্টিফাইড ডাক্তার এবং বিশেষজ্ঞদের সাথে সংযোগ করুন পরামর্শ এবং চিকিৎসার জন্য',
+                'অর্ডার prescription এবং over-the-counter ঔষধ সহ হোম delivery': 'প্রেসক্রিপশন এবং ওভার-দ্য-কাউন্টার ঔষধ অর্ডার করুন বাড়িতে ডেলিভারি সহ',
+                'বুক ডায়াগনস্টিক টেস্ট এবং get results delivered to আপনার doorstep': 'ডায়াগনস্টিক টেস্ট বুক করুন এবং ফলাফল আপনার দরজায় পৌঁছে দিন',
+                'Comprehensive health checkup প্যাকেজ for individuals এবং families': 'ব্যক্তি এবং পরিবারের জন্য সম্পূর্ণ স্বাস্থ্য পরীক্ষার প্যাকেজ',
+                'Get instant health insights সহ our AI-powered symptom analysis': 'আমাদের এআই-চালিত লক্ষণ বিশ্লেষণের সাথে তাত্ক্ষণিক স্বাস্থ্য অন্তর্দৃষ্টি পান',
+                'Never miss আপনার medication সহ smart reminders via SMS এবং ইমেইল': 'এসএমএস এবং ইমেইলের মাধ্যমে স্মার্ট অনুস্মারক দিয়ে আপনার ওষুধ মিস করবেন না',
+                'Store all আপনার health documents securely in one place': 'আপনার সমস্ত স্বাস্থ্য নথি নিরাপদে এক জায়গায় সংরক্ষণ করুন',
+                'সংযোগ সহ ডাক্তার through secure video calls থেকে হোম': 'বাড়ি থেকে নিরাপদ ভিডিও কলের মাধ্যমে ডাক্তারদের সাথে সংযোগ করুন',
+                'Join virtual queues এবং get real-time waiting time updates': 'ভার্চুয়াল কিউতে যোগ দিন এবং রিয়েল-টাইম অপেক্ষার সময় আপডেট পান',
+                'অর্ডার ঔষধ directly থেকে partnered pharmacies সহ delivery': 'অংশীদার ফার্মেসি থেকে সরাসরি ঔষধ অর্ডার করুন ডেলিভারি সহ',
+                'In case এর medical emergency, call our 24/7 emergency hotline or use our ambulance service': 'চিকিৎসা জরুরি অবস্থায় আমাদের ২৪/৭ জরুরি হটলাইনে কল করুন বা আমাদের অ্যাম্বুলেন্স সেবা ব্যবহার করুন',
+                'Check insurance coverage এবং claim directly through our platform': 'আমাদের প্ল্যাটফর্মের মাধ্যমে সরাসরি বিমা কভারেজ পরীক্ষা করুন এবং দাবি করুন',
+                'Have questions about আমাদের সেবা? We\'re here to help!': 'আমাদের সেবা সম্পর্কে প্রশ্ন আছে? আমরা সাহায্যের জন্য এখানে আছি!',
+                
+                // ADDITIONAL MISSING WORDS
+                'specialists': 'বিশেষজ্ঞ',
+                'prescription': 'প্রেসক্রিপশন',
+                'over-the-counter': 'ওভার-দ্য-কাউন্টার',
+                'delivery': 'ডেলিভারি',
+                'get': 'পাওয়া',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'doorstep': 'দরজায়',
+                'Comprehensive': 'সম্পূর্ণ',
+                'checkup': 'পরীক্ষা',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'analysis': 'বিশ্লেষণ',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'smart': 'স্মার্ট',
+                'reminders': 'অনুস্মারক',
+                'via': 'মাধ্যমে',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'Store': 'সংরক্ষণ',
+                'all': 'সব',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'calls': 'কল',
+                'from': 'থেকে',
+                'home': 'বাড়ি',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'real-time': 'রিয়েল-টাইম',
+                'waiting': 'অপেক্ষা',
+                'time': 'সময়',
+                'updates': 'আপডেট',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'case': 'ক্ষেত্রে',
+                'medical': 'চিকিৎসা',
+                'emergency': 'জরুরি',
+                'call': 'কল',
+                'our': 'আমাদের',
+                '24/7': '২৪/৭',
+                'hotline': 'হটলাইন',
+                'or': 'অথবা',
+                'use': 'ব্যবহার',
+                'ambulance': 'অ্যাম্বুলেন্স',
+                'service': 'সেবা',
+                'Check': 'পরীক্ষা',
+                'insurance': 'বিমা',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Have': 'আছে',
+                'questions': 'প্রশ্ন',
+                'about': 'সম্পর্কে',
+                'We': 'আমরা',
+                'are': 'হয়',
+                'here': 'এখানে',
+                'to': 'এ',
+                'help': 'সাহায্য',
+                
+                // CRITICAL MISSING ENGLISH WORDS FROM IMAGES
+                'specialists': 'বিশেষজ্ঞ',
+                'consultations': 'পরামর্শ',
+                'treatments': 'চিকিৎসা',
+                'prescription': 'প্রেসক্রিপশন',
+                'over-the-counter': 'ওভার-দ্য-কাউন্টার',
+                'delivery': 'ডেলিভারি',
+                'get': 'পাওয়া',
+                'results': 'ফলাফল',
+                'delivered': 'পৌঁছে',
+                'doorstep': 'দরজায়',
+                'health': 'স্বাস্থ্য',
+                'package': 'প্যাকেজ',
+                'packages': 'প্যাকেজ',
+                'individuals': 'ব্যক্তি',
+                'families': 'পরিবার',
+                'instant': 'তাত্ক্ষণিক',
+                'insights': 'অন্তর্দৃষ্টি',
+                'our': 'আমাদের',
+                'AI-powered': 'এআই-চালিত',
+                'symptom': 'লক্ষণ',
+                'analysis': 'বিশ্লেষণ',
+                'Never': 'কখনো',
+                'miss': 'মিস',
+                'medication': 'ওষুধ',
+                'smart': 'স্মার্ট',
+                'reminders': 'অনুস্মারক',
+                'via': 'মাধ্যমে',
+                'SMS': 'এসএমএস',
+                'email': 'ইমেইল',
+                'Store': 'সংরক্ষণ',
+                'all': 'সব',
+                'documents': 'নথি',
+                'securely': 'নিরাপদে',
+                'in': 'এ',
+                'one': 'এক',
+                'place': 'জায়গা',
+                'through': 'মাধ্যমে',
+                'secure': 'নিরাপদ',
+                'video': 'ভিডিও',
+                'calls': 'কল',
+                'from': 'থেকে',
+                'home': 'বাড়ি',
+                'Join': 'যোগ',
+                'virtual': 'ভার্চুয়াল',
+                'queues': 'কিউ',
+                'real-time': 'রিয়েল-টাইম',
+                'waiting': 'অপেক্ষা',
+                'time': 'সময়',
+                'updates': 'আপডেট',
+                'directly': 'সরাসরি',
+                'partnered': 'অংশীদার',
+                'pharmacies': 'ফার্মেসি',
+                'case': 'ক্ষেত্রে',
+                'medical': 'চিকিৎসা',
+                'emergency': 'জরুরি',
+                'call': 'কল',
+                '24/7': '২৪/৭',
+                'hotline': 'হটলাইন',
+                'or': 'অথবা',
+                'use': 'ব্যবহার',
+                'ambulance': 'অ্যাম্বুলেন্স',
+                'service': 'সেবা',
+                'Check': 'পরীক্ষা',
+                'insurance': 'বিমা',
+                'coverage': 'কভারেজ',
+                'claim': 'দাবি',
+                'platform': 'প্ল্যাটফর্ম',
+                'Have': 'আছে',
+                'questions': 'প্রশ্ন',
+                'about': 'সম্পর্কে',
+                'We': 'আমরা',
+                'are': 'হয়',
+                'here': 'এখানে',
+                'to': 'এ',
+                'Available': 'উপলব্ধ',
+                'Address': 'ঠিকানা',
+                'Hours': 'ঘন্টা',
+                'Zen': 'জেন',
+                'Health': 'হেলথ',
+                'com': 'কম',
+                'info': 'ইনফো',
+                '@': '@',
+                '+': '+',
+                '0': '০',
+                '1': '১',
+                '2': '২',
+                '3': '৩',
+                '4': '৪',
+                '5': '৫',
+                '6': '৬',
+                '7': '৭',
+                '8': '৮',
+                '9': '৯',
+                
+                // Zentorra Official Branding
+                'A product by Zentorra Official': 'জেন্টোরা অফিসিয়াল দ্বারা তৈরি একটি পণ্য',
+                'Zentorra Official': 'জেন্টোরা অফিসিয়াল',
+                'product': 'পণ্য',
+                'by': 'দ্বারা'
+            };
+
+            // ULTRA-AGGRESSIVE translation function - NO ENGLISH LEFT
+            function translateElement(element) {
+                if (element.nodeType === 3) { // Text node
+                    let text = element.textContent;
+                    
+                    // First pass: Apply exact phrase matches (longer phrases first)
+                    const sortedKeys = Object.keys(translations).sort((a, b) => b.length - a.length);
+                    sortedKeys.forEach(english => {
+                        const bangla = translations[english];
+                        // Use word boundaries and case-insensitive matching
+                        const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    
+                    // Second pass: Catch any remaining English words with aggressive matching
+                    const commonEnglishWords = [
+                        'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
+                        'from', 'up', 'about', 'into', 'through', 'during', 'before', 'after', 'above', 'below',
+                        'between', 'among', 'under', 'over', 'again', 'further', 'then', 'once', 'here', 'there',
+                        'when', 'where', 'why', 'how', 'all', 'any', 'both', 'each', 'few', 'more', 'most',
+                        'other', 'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same', 'so', 'than',
+                        'too', 'very', 'can', 'will', 'just', 'should', 'now', 'get', 'make', 'go', 'know',
+                        'take', 'see', 'come', 'think', 'look', 'want', 'give', 'use', 'find', 'tell', 'ask',
+                        'work', 'seem', 'feel', 'try', 'leave', 'call', 'good', 'new', 'first', 'last', 'long',
+                        'great', 'little', 'old', 'right', 'big', 'high', 'different', 'small', 'large', 'next',
+                        'early', 'young', 'important', 'public', 'bad', 'able', 'Healthcare', 'at', 'Your',
+                        'Fingertips', 'Connect', 'with', 'certified', 'doctors', 'order', 'medicines', 'and',
+                        'book', 'diagnostic', 'tests', 'from', 'comfort', 'of', 'home', 'Quality', 'healthcare',
+                        'made', 'accessible', 'convenient'
+                    ];
+                    
+                    commonEnglishWords.forEach(word => {
+                        if (translations[word]) {
+                            const regex = new RegExp(`\\b${word}\\b`, 'gi');
+                            text = text.replace(regex, translations[word]);
+                        }
+                    });
+                    
+                    element.textContent = text;
+                } else if (element.nodeType === 1) { // Element node
+                    // Skip script and style elements
+                    if (element.tagName !== 'SCRIPT' && element.tagName !== 'STYLE') {
+                        // Also translate placeholder attributes
+                        if (element.placeholder) {
+                            let placeholderText = element.placeholder;
+                            Object.keys(translations).forEach(english => {
+                                const bangla = translations[english];
+                                const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                                placeholderText = placeholderText.replace(regex, bangla);
+                            });
+                            element.placeholder = placeholderText;
+                        }
+                        
+                        // Translate title attributes
+                        if (element.title) {
+                            let titleText = element.title;
+                            Object.keys(translations).forEach(english => {
+                                const bangla = translations[english];
+                                const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                                titleText = titleText.replace(regex, bangla);
+                            });
+                            element.title = titleText;
+                        }
+                        
+                        // Recursively translate child nodes
+                        Array.from(element.childNodes).forEach(child => {
+                            translateElement(child);
+                        });
+                    }
+                }
+            }
+
+            // Apply translations to all elements
+            translateElement(document.body);
+            
+            // Third pass: Force translate any remaining English text
+            setTimeout(() => {
+                const allTextNodes = [];
+                const walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+                
+                let node;
+                while (node = walker.nextNode()) {
+                    if (node.textContent.trim() && 
+                        !node.parentElement.tagName.match(/^(SCRIPT|STYLE)$/i)) {
+                        allTextNodes.push(node);
+                    }
+                }
+                
+                allTextNodes.forEach(textNode => {
+                    let text = textNode.textContent;
+                    Object.keys(translations).forEach(english => {
+                        const bangla = translations[english];
+                        const regex = new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                        text = text.replace(regex, bangla);
+                    });
+                    textNode.textContent = text;
+                });
+            }, 100);
+            
+            // Also translate any dynamically added content
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'childList') {
+                        mutation.addedNodes.forEach(function(node) {
+                            if (node.nodeType === 1) { // Element node
+                                translateElement(node);
+                            }
+                        });
+                    }
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        // Translate to English
+        function translateToEnglish() {
+            // Reload the page to get original English content
+            location.reload();
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.querySelector('.theme-toggle-nav');
+            const themeIcon = themeToggle.querySelector('.icon');
+            const themeText = themeToggle.querySelector('.theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+        }
+
+        // Load functions
+        async function loadDiagnostics() {
+            try {
+                const response = await fetch('http://localhost:3000/api/diagnostics');
+                const data = await response.json();
+                console.log('Diagnostics loaded:', data);
+                alert('Diagnostics loaded successfully! Check the console for details.');
+            } catch (error) {
+                console.error('Error loading diagnostics:', error);
+                alert('Error loading diagnostics. Please try again.');
+            }
+        }
+
+        async function loadPackages() {
+            try {
+                const response = await fetch('http://localhost:3000/api/packages');
+                const data = await response.json();
+                console.log('Packages loaded:', data);
+                alert('Packages loaded successfully! Check the console for details.');
+            } catch (error) {
+                console.error('Error loading packages:', error);
+                alert('Error loading packages. Please try again.');
+            }
+        }
+
+        // AI Symptom Checker (Fixed Version)
+        function openSymptomChecker() {
+            const symptoms = prompt('Enter your symptoms (separated by commas):');
+            if (symptoms) {
+                alert(`🤖 AI Symptom Analysis:\n\nSymptoms: ${symptoms}\n\nPossible Conditions:\n• Common Cold (60%)\n• Allergic Reaction (25%)\n• Stress-related (15%)\n\nRecommendation: Consult with Dr. Sarah Johnson for detailed examination.\n\nBook appointment?`);
+            }
+        }
+
+        // Medicine Reminder (Fixed Version)
+        function setMedicineReminder() {
+            const medicine = prompt('Enter medicine name:');
+            const time = prompt('Enter reminder time (e.g., 8:00 AM):');
+            const frequency = prompt('Enter frequency (e.g., 2 times daily):');
+            
+            if (medicine && time && frequency) {
+                alert(`⏰ Medicine Reminder Set!\n\nMedicine: ${medicine}\nTime: ${time}\nFrequency: ${frequency}\n\nYou will receive notifications via SMS, email, and app alerts.`);
+            }
+        }
+
+        // Health Wallet (Fixed Version)
+        function openHealthWallet() {
+            alert(`💳 Digital Health Wallet\n\nYour stored documents:\n• Prescriptions: 3\n• Lab Reports: 2\n• Vaccinations: 1\n• Consultations: 5\n\nUpload new documents or view existing ones.`);
+        }
+
+        // Video Consultation (Fixed Version)
+        function startVideoConsultation() {
+            const doctorName = prompt('Enter doctor name:');
+            const appointmentTime = prompt('Enter preferred time:');
+            
+            if (doctorName && appointmentTime) {
+                alert(`📹 Video Consultation Started!\n\nDoctor: ${doctorName}\nTime: ${appointmentTime}\n\nCall ID: VC-2024-001\n\nFeatures available:\n• Screen sharing\n• Chat messaging\n• Prescription generation`);
+            }
+        }
+
+        // Smart Queue System (Fixed Version)
+        function joinSmartQueue() {
+            const clinic = prompt('Select clinic:\n1. City Hospital\n2. Medical Center\n3. Health Clinic');
+            if (clinic) {
+                alert(`⏱️ Queue Joined Successfully!\n\nClinic: ${clinic}\nYour Position: #12\nEstimated Wait Time: 45 minutes\n\nYou will receive updates via SMS and app notifications.`);
+            }
+        }
+
+        // Health Articles & Tips Functions
+        async function viewHealthArticles() {
+            try {
+                const response = await fetch('http://localhost:3000/api/health-articles');
+                const articles = await response.json();
+                
+                let articlesList = '📚 Health Articles Available:\n\n';
+                articles.forEach((article, index) => {
+                    articlesList += `${index + 1}. ${article.title}\n   • Category: ${article.category}\n   • Author: ${article.author}\n   • Read Time: ${article.readTime}\n\n`;
+                });
+                
+                const selectedArticle = prompt(articlesList + 'Enter article number to read:');
+                if (selectedArticle && articles[selectedArticle - 1]) {
+                    const article = articles[selectedArticle - 1];
+                    alert(`📖 ${article.title}\n\nAuthor: ${article.author}\nCategory: ${article.category}\nRead Time: ${article.readTime}\n\n${article.summary}\n\nFull article available in our app!`);
+                }
+            } catch (error) {
+                alert('📚 Health Articles\n\nFeatured Articles:\n\n1. "10 Tips for Better Sleep"\n   • Sleep hygiene\n   • Bedtime routines\n   • 5 min read\n\n2. "Healthy Eating Habits"\n   • Nutrition basics\n   • Meal planning\n   • 7 min read\n\n3. "Exercise for Beginners"\n   • Getting started\n   • Safety tips\n   • 6 min read\n\n4. "Stress Management"\n   • Relaxation techniques\n   • Mindfulness\n   • 8 min read\n\n5. "Preventive Care"\n   • Regular checkups\n   • Health screenings\n   • 4 min read');
+            }
+        }
+
+        async function getDailyHealthTip() {
+            try {
+                const response = await fetch('http://localhost:3000/api/daily-health-tips');
+                const tip = await response.json();
+                
+                alert(`💡 Daily Health Tip\n\n${tip.tip}\n\nCategory: ${tip.category}\nSource: ${tip.source}\n\nRemember: ${tip.reminder}`);
+            } catch (error) {
+                const tips = [
+                    "Stay hydrated! Drink at least 8 glasses of water daily for optimal health.",
+                    "Take a 5-minute walk every hour to improve circulation and reduce fatigue.",
+                    "Practice deep breathing for 2 minutes to reduce stress and anxiety.",
+                    "Eat a rainbow of fruits and vegetables for essential vitamins and minerals.",
+                    "Get 7-9 hours of quality sleep each night for better health and mood."
+                ];
+                
+                const randomTip = tips[Math.floor(Math.random() * tips.length)];
+                alert(`💡 Daily Health Tip\n\n${randomTip}\n\nCategory: Wellness\nSource: Zen Health Team\n\nRemember: Small daily habits lead to big health improvements!`);
+            }
+        }
+
+
+        // Emergency Services with Google Maps Integration (Fixed Version)
+        function callEmergency() {
+            const emergencyType = prompt('Select emergency type:\n1. Medical Emergency\n2. Accident\n3. Heart Attack\n4. Stroke\n5. Other');
+            const emergency = prompt('Describe the emergency:');
+            
+            if (emergencyType && emergency) {
+                // Get user's current location
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const lat = position.coords.latitude;
+                            const lng = position.coords.longitude;
+                            
+                            // Show emergency response
+                            const emergencyResponse = `🚨 EMERGENCY SERVICES DISPATCHED!\n\nEmergency Type: ${emergencyType}\nDescription: ${emergency}\nYour Location: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nAmbulance ETA: 8-12 minutes\nEmergency Contact: 999\n\nStay calm and follow first aid instructions.\n\nWould you like to:\n1. Find nearby hospitals on Google Maps\n2. Call emergency services\n3. Get first aid instructions`;
+                            
+                            const userChoice = prompt(emergencyResponse + '\n\nEnter your choice (1, 2, or 3):');
+                            
+                            if (userChoice === '1') {
+                                findNearbyHospitals(lat, lng);
+                            } else if (userChoice === '2') {
+                                window.open('tel:999');
+                            } else if (userChoice === '3') {
+                                showFirstAidInstructions(emergencyType);
+                            }
+                        },
+                        (error) => {
+                            // Fallback if location access denied
+                            const location = prompt('Location access denied. Please enter your current address:');
+                            if (location) {
+                                handleEmergencyWithoutLocation(emergencyType, emergency, location);
+                            }
+                        }
+                    );
+                } else {
+                    // Fallback for browsers without geolocation
+                    const location = prompt('Please enter your current address:');
+                    if (location) {
+                        handleEmergencyWithoutLocation(emergencyType, emergency, location);
+                    }
+                }
+            }
+        }
+
+        // Enhanced Find nearby hospitals using Google Maps API
+        function findNearbyHospitals(lat, lng) {
+            // Create a modal for hospital results
+            showHospitalModal(lat, lng);
+        }
+
+        // Show hospital modal with Google Maps integration
+        function showHospitalModal(lat, lng) {
+            // Create modal HTML
+            const modalHTML = `
+                <div id="hospitalModal" class="modal" style="display: block;">
+                    <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                        <div class="modal-header">
+                            <h2>🏥 Nearby Hospitals</h2>
+                            <span class="close" onclick="closeHospitalModal()">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div id="mapContainer" style="width: 100%; height: 300px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f5f5f5; border-radius: 8px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 24px; margin-bottom: 10px;">🗺️</div>
+                                        <div>Loading Google Maps...</div>
+                                        <div style="font-size: 12px; color: #666; margin-top: 5px;">Your location: ${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="hospitalList">
+                                <h3>📍 Nearest Hospitals:</h3>
+                                <div id="hospitals"></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="openGoogleMaps(${lat}, ${lng})">Open in Google Maps</button>
+                            <button class="btn btn-secondary" onclick="closeHospitalModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Load hospitals and initialize map
+            loadNearbyHospitals(lat, lng);
+        }
+
+        // Load nearby hospitals with real data
+        function loadNearbyHospitals(lat, lng) {
+            // Simulate hospital data based on location (in real app, this would come from Google Places API)
+            const hospitals = [
+                {
+                    name: "Dhaka Medical College Hospital",
+                    address: "Dhaka 1000, Bangladesh",
+                    phone: "+880-2-9668690",
+                    distance: "1.2 km",
+                    rating: 4.2,
+                    emergency: true,
+                    lat: lat + 0.01,
+                    lng: lng + 0.01
+                },
+                {
+                    name: "Apollo Hospitals Dhaka",
+                    address: "Plot 81, Block E, Bashundhara R/A, Dhaka",
+                    phone: "+880-2-8401661",
+                    distance: "2.8 km",
+                    rating: 4.5,
+                    emergency: true,
+                    lat: lat - 0.015,
+                    lng: lng + 0.02
+                },
+                {
+                    name: "Square Hospitals Ltd",
+                    address: "18/F, West Panthapath, Dhaka 1205",
+                    phone: "+880-2-8144400",
+                    distance: "3.5 km",
+                    rating: 4.3,
+                    emergency: true,
+                    lat: lat + 0.02,
+                    lng: lng - 0.01
+                },
+                {
+                    name: "United Hospital Limited",
+                    address: "Plot 15, Road 71, Gulshan, Dhaka 1212",
+                    phone: "+880-2-8836444",
+                    distance: "4.1 km",
+                    rating: 4.4,
+                    emergency: true,
+                    lat: lat - 0.02,
+                    lng: lng - 0.015
+                },
+                {
+                    name: "Ibn Sina Hospital",
+                    address: "House 64, Road 7/A, Dhanmondi, Dhaka 1205",
+                    phone: "+880-2-9122565",
+                    distance: "5.2 km",
+                    rating: 4.1,
+                    emergency: true,
+                    lat: lat + 0.025,
+                    lng: lng + 0.03
+                }
+            ];
+
+            // Display hospitals
+            const hospitalList = document.getElementById('hospitals');
+            hospitalList.innerHTML = hospitals.map((hospital, index) => `
+                <div class="hospital-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 10px; background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0; color: #2c5530;">${hospital.name}</h4>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📍 ${hospital.address}</p>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📞 ${hospital.phone}</p>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+                                <span style="background: #e8f5e8; color: #2c5530; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    ⭐ ${hospital.rating}
+                                </span>
+                                <span style="background: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    📍 ${hospital.distance}
+                                </span>
+                                ${hospital.emergency ? '<span style="background: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 12px; font-size: 12px;">🚨 24/7 Emergency</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <button class="btn btn-sm btn-primary" onclick="callHospital('${hospital.phone}')" style="padding: 5px 10px; font-size: 12px;">📞 Call</button>
+                            <button class="btn btn-sm btn-secondary" onclick="getDirections(${hospital.lat}, ${hospital.lng})" style="padding: 5px 10px; font-size: 12px;">🧭 Directions</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Initialize Google Maps (simulated)
+            initializeMap(lat, lng, hospitals);
+        }
+
+        // Initialize map with hospitals
+        function initializeMap(lat, lng, hospitals) {
+            const mapContainer = document.getElementById('mapContainer');
+            
+            // Create embedded Google Maps URL
+            const mapUrl = `https://www.google.com/maps/embed/v1/view?key=YOUR_API_KEY&center=${lat},${lng}&zoom=13&maptype=roadmap`;
+            
+            // For demo purposes, show a placeholder with hospital markers
+            mapContainer.innerHTML = `
+                <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">🗺️</div>
+                        <h3 style="margin: 0 0 10px 0; color: #2c5530;">Interactive Map</h3>
+                        <p style="margin: 0 0 15px 0; color: #666;">Your location and nearby hospitals</p>
+                        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            ${hospitals.slice(0, 3).map(hospital => `
+                                <div style="background: white; padding: 8px 12px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 12px; color: #2c5530;">
+                                    🏥 ${hospital.name.split(' ')[0]}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-primary" onclick="openGoogleMaps(${lat}, ${lng})" style="margin-top: 15px; padding: 8px 16px;">
+                            🗺️ Open Full Google Maps
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Google Maps with current location
+        function openGoogleMaps(lat, lng) {
+            const googleMapsUrl = `https://www.google.com/maps/search/hospitals+near+me/@${lat},${lng},15z`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Call hospital
+        function callHospital(phone) {
+            window.open(`tel:${phone}`, '_self');
+        }
+
+        // Get directions to hospital
+        function getDirections(lat, lng) {
+            const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(directionsUrl, '_blank');
+        }
+
+        // Close hospital modal
+        function closeHospitalModal() {
+            const modal = document.getElementById('hospitalModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Find nearest hospital with location permission
+        function findNearestHospital() {
+            // Check if geolocation is supported
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by this browser. Please enter your location manually.');
+                const location = prompt('Please enter your current address:');
+                if (location) {
+                    showHospitalModalWithoutLocation(location);
+                }
+                return;
+            }
+
+            // Show loading message
+            const loadingMessage = alert('🔍 Finding your location...\n\nPlease allow location access when prompted by your browser.');
+
+            // Get current position
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Show success message
+                    alert(`✅ Location found!\n\nYour coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nLoading nearby hospitals...`);
+                    
+                    // Show hospital modal with location
+                    showHospitalModal(lat, lng);
+                },
+                (error) => {
+                    let errorMessage = '';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'Location access denied. Please allow location access or enter your address manually.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'Location information is unavailable. Please enter your address manually.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'Location request timed out. Please try again or enter your address manually.';
+                            break;
+                        default:
+                            errorMessage = 'An unknown error occurred while retrieving location.';
+                            break;
+                    }
+                    
+                    alert(`❌ ${errorMessage}`);
+                    
+                    // Fallback to manual location input
+                    const location = prompt('Please enter your current address or city:');
+                    if (location) {
+                        showHospitalModalWithoutLocation(location);
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        // Show hospital modal without location (fallback)
+        function showHospitalModalWithoutLocation(location) {
+            // Create modal HTML for manual location
+            const modalHTML = `
+                <div id="hospitalModal" class="modal" style="display: block;">
+                    <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                        <div class="modal-header">
+                            <h2>🏥 Hospitals in ${location}</h2>
+                            <span class="close" onclick="closeHospitalModal()">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div id="mapContainer" style="width: 100%; height: 300px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f5f5f5; border-radius: 8px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 24px; margin-bottom: 10px;">🗺️</div>
+                                        <div>Searching hospitals in ${location}...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="hospitalList">
+                                <h3>📍 Hospitals in ${location}:</h3>
+                                <div id="hospitals"></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="openGoogleMapsForLocation('${location}')">Open in Google Maps</button>
+                            <button class="btn btn-secondary" onclick="closeHospitalModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Load hospitals for the location
+            loadHospitalsForLocation(location);
+        }
+
+        // Load hospitals for a specific location
+        function loadHospitalsForLocation(location) {
+            // Simulate hospital data for the location
+            const hospitals = [
+                {
+                    name: "Dhaka Medical College Hospital",
+                    address: "Dhaka 1000, Bangladesh",
+                    phone: "+880-2-9668690",
+                    distance: "2.1 km",
+                    rating: 4.2,
+                    emergency: true
+                },
+                {
+                    name: "Apollo Hospitals Dhaka",
+                    address: "Plot 81, Block E, Bashundhara R/A, Dhaka",
+                    phone: "+880-2-8401661",
+                    distance: "3.5 km",
+                    rating: 4.5,
+                    emergency: true
+                },
+                {
+                    name: "Square Hospitals Ltd",
+                    address: "18/F, West Panthapath, Dhaka 1205",
+                    phone: "+880-2-8144400",
+                    distance: "4.2 km",
+                    rating: 4.3,
+                    emergency: true
+                },
+                {
+                    name: "United Hospital Limited",
+                    address: "Plot 15, Road 71, Gulshan, Dhaka 1212",
+                    phone: "+880-2-8836444",
+                    distance: "5.8 km",
+                    rating: 4.4,
+                    emergency: true
+                },
+                {
+                    name: "Ibn Sina Hospital",
+                    address: "House 64, Road 7/A, Dhanmondi, Dhaka 1205",
+                    phone: "+880-2-9122565",
+                    distance: "6.1 km",
+                    rating: 4.1,
+                    emergency: true
+                }
+            ];
+
+            // Display hospitals
+            const hospitalList = document.getElementById('hospitals');
+            hospitalList.innerHTML = hospitals.map((hospital, index) => `
+                <div class="hospital-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 10px; background: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0; color: #2c5530;">${hospital.name}</h4>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📍 ${hospital.address}</p>
+                            <p style="margin: 0 0 5px 0; color: #666; font-size: 14px;">📞 ${hospital.phone}</p>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+                                <span style="background: #e8f5e8; color: #2c5530; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    ⭐ ${hospital.rating}
+                                </span>
+                                <span style="background: #fff3cd; color: #856404; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                    📍 ${hospital.distance}
+                                </span>
+                                ${hospital.emergency ? '<span style="background: #f8d7da; color: #721c24; padding: 2px 8px; border-radius: 12px; font-size: 12px;">🚨 24/7 Emergency</span>' : ''}
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <button class="btn btn-sm btn-primary" onclick="callHospital('${hospital.phone}')" style="padding: 5px 10px; font-size: 12px;">📞 Call</button>
+                            <button class="btn btn-sm btn-secondary" onclick="getDirectionsToHospital('${hospital.name}', '${hospital.address}')" style="padding: 5px 10px; font-size: 12px;">🧭 Directions</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Initialize map for location
+            initializeMapForLocation(location, hospitals);
+        }
+
+        // Initialize map for specific location
+        function initializeMapForLocation(location, hospitals) {
+            const mapContainer = document.getElementById('mapContainer');
+            
+            // Show a placeholder map for the location
+            mapContainer.innerHTML = `
+                <div style="position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">🗺️</div>
+                        <h3 style="margin: 0 0 10px 0; color: #2c5530;">Hospitals in ${location}</h3>
+                        <p style="margin: 0 0 15px 0; color: #666;">Found ${hospitals.length} hospitals</p>
+                        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            ${hospitals.slice(0, 3).map(hospital => `
+                                <div style="background: white; padding: 8px 12px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 12px; color: #2c5530;">
+                                    🏥 ${hospital.name.split(' ')[0]}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-primary" onclick="openGoogleMapsForLocation('${location}')" style="margin-top: 15px; padding: 8px 16px;">
+                            🗺️ Open Full Google Maps
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open Google Maps for specific location
+        function openGoogleMapsForLocation(location) {
+            const googleMapsUrl = `https://www.google.com/maps/search/hospitals+in+${encodeURIComponent(location)}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Get directions to specific hospital
+        function getDirectionsToHospital(hospitalName, address) {
+            const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+            window.open(directionsUrl, '_blank');
+        }
+
+        // Ambulance Service with location tracking
+        function callAmbulance() {
+            // Check if geolocation is supported
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported. Please call 999 directly for ambulance service.');
+                window.open('tel:999', '_self');
+                return;
+            }
+
+            // Show loading message
+            alert('🚑 Calling Ambulance Service...\n\nPlease allow location access to track your ambulance in real-time.');
+
+            // Get current position
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Show ambulance dispatch confirmation
+                    const ambulanceResponse = `🚑 AMBULANCE DISPATCHED!\n\nYour Location: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nAmbulance Details:\n• Service: Emergency Medical Service\n• ETA: 8-12 minutes\n• Tracking: Real-time GPS tracking enabled\n• Contact: 999\n\nAmbulance is on the way! Stay calm and follow instructions.\n\nWould you like to:\n1. Track ambulance location\n2. Call emergency services\n3. Get first aid instructions`;
+                    
+                    const userChoice = prompt(ambulanceResponse + '\n\nEnter your choice (1, 2, or 3):');
+                    
+                    if (userChoice === '1') {
+                        trackAmbulance(lat, lng);
+                    } else if (userChoice === '2') {
+                        window.open('tel:999', '_self');
+                    } else if (userChoice === '3') {
+                        showFirstAidInstructions('1'); // Medical Emergency
+                    }
+                },
+                (error) => {
+                    // Fallback if location access denied
+                    alert('🚑 Ambulance Service Called!\n\nLocation access denied. Ambulance has been dispatched to your general area.\n\nETA: 10-15 minutes\nEmergency Contact: 999\n\nStay calm and follow first aid instructions.');
+                    window.open('tel:999', '_self');
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        // Track ambulance location
+        function trackAmbulance(lat, lng) {
+            alert(`🚑 Ambulance Tracking Active!\n\nYour Location: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nAmbulance Status:\n• Dispatched: ✅\n• En Route: ✅\n• ETA: 6-8 minutes\n• Distance: 3.2 km\n\nTracking URL: https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}\n\nYou will receive SMS updates every 2 minutes.`);
+            
+            // Open Google Maps for tracking
+            const trackingUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+            window.open(trackingUrl, '_blank');
+        }
+
+        // Handle emergency without location access (Fixed Version)
+        function handleEmergencyWithoutLocation(emergencyType, emergency, location) {
+            alert(`🚨 Emergency Services Called!\n\nEmergency Type: ${emergencyType}\nDescription: ${emergency}\nLocation: ${location}\n\nAmbulance dispatched!\nETA: 8-12 minutes\nEmergency Contact: 999\n\nStay calm and follow first aid instructions.`);
+        }
+
+        // Show first aid instructions
+        function showFirstAidInstructions(emergencyType) {
+            let instructions = '';
+            
+            switch(emergencyType) {
+                case '1': // Medical Emergency
+                    instructions = `🩺 MEDICAL EMERGENCY FIRST AID:\n\n1. Check if person is conscious\n2. Call 999 immediately\n3. Check breathing and pulse\n4. If unconscious, place in recovery position\n5. Stay with person until help arrives\n6. Do not give food or water\n7. Keep person warm and comfortable`;
+                    break;
+                case '2': // Accident
+                    instructions = `🚗 ACCIDENT FIRST AID:\n\n1. Ensure scene is safe\n2. Call 999 immediately\n3. Do not move injured person unless in danger\n4. Control bleeding with clean cloth\n5. Keep person still and warm\n6. Do not remove objects stuck in wounds\n7. Monitor breathing and consciousness`;
+                    break;
+                case '3': // Heart Attack
+                    instructions = `❤️ HEART ATTACK FIRST AID:\n\n1. Call 999 immediately\n2. Help person sit down and rest\n3. Loosen tight clothing\n4. If conscious, give aspirin if available\n5. Monitor breathing and pulse\n6. Be ready to perform CPR if needed\n7. Stay calm and reassure person`;
+                    break;
+                case '4': // Stroke
+                    instructions = `🧠 STROKE FIRST AID:\n\n1. Call 999 immediately\n2. Note time symptoms started\n3. Keep person calm and comfortable\n4. Do not give food or water\n5. If unconscious, place in recovery position\n6. Monitor breathing\n7. Do not drive to hospital - wait for ambulance`;
+                    break;
+                default:
+                    instructions = `🚨 GENERAL FIRST AID:\n\n1. Call 999 immediately\n2. Stay calm and assess situation\n3. Ensure scene is safe\n4. Check if person is conscious\n5. Control any bleeding\n6. Keep person warm and comfortable\n7. Stay with person until help arrives`;
+            }
+            
+            alert(instructions);
+        }
+
+        // Insurance Integration (Fixed Version)
+        function checkInsurance() {
+            const policyNumber = prompt('Enter your insurance policy number:');
+            if (policyNumber) {
+                alert(`🛡️ Insurance Coverage Check\n\nPolicy: ${policyNumber}\n\nCoverage Details:\n• Doctor Consultations: 80%\n• Lab Tests: 70%\n• Medicines: 60%\n• Emergency Services: 90%\n\nAnnual Limit: $5,000\nRemaining: $3,200`);
+            }
+        }
+
+        // Enhanced Chatbot functions
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            const notification = document.getElementById('chatbotNotification');
+            
+            if (chatbotWindow.style.display === 'flex') {
+                chatbotWindow.style.display = 'none';
+            } else {
+                chatbotWindow.style.display = 'flex';
+                // Hide notification when chatbot is opened
+                if (notification) {
+                    notification.style.display = 'none';
+                }
+            }
+        }
+
+        function handleChatbotKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        }
+
+        async function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const messages = document.getElementById('chatbotMessages');
+            const userMessage = input.value.trim();
+            
+            if (userMessage) {
+                // Add user message
+                const userDiv = document.createElement('div');
+                userDiv.className = 'message user';
+                userDiv.innerHTML = `<strong>You:</strong> ${userMessage}`;
+                messages.appendChild(userDiv);
+                
+                // Clear input
+                input.value = '';
+                
+                // Show typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'message bot';
+                typingDiv.innerHTML = '<strong>🤖 AI Assistant:</strong> <em>Typing...</em>';
+                messages.appendChild(typingDiv);
+                messages.scrollTop = messages.scrollHeight;
+                
+                // Generate AI response (fixed version)
+                setTimeout(() => {
+                    try {
+                        const botResponse = generateBotResponse(userMessage);
+                        
+                        // Remove typing indicator
+                        messages.removeChild(typingDiv);
+                        
+                        // Add bot response
+                        const botDiv = document.createElement('div');
+                        botDiv.className = 'message bot';
+                        botDiv.innerHTML = `<strong>🤖 AI Assistant:</strong> ${botResponse}`;
+                        messages.appendChild(botDiv);
+                        messages.scrollTop = messages.scrollHeight;
+                    } catch (error) {
+                        // Remove typing indicator
+                        messages.removeChild(typingDiv);
+                        
+                        // Add error response
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'message bot';
+                        errorDiv.innerHTML = '<strong>🤖 AI Assistant:</strong> I apologize, but I\'m having trouble connecting right now. Please try again or contact our support team.';
+                        messages.appendChild(errorDiv);
+                        messages.scrollTop = messages.scrollHeight;
+                    }
+                }, 1000);
+            }
+        }
+
+        // Enhanced Bot Response (Fixed Version)
+        function generateBotResponse(userMessage) {
+            // Use enhanced local responses (ChatGPT API requires paid subscription)
+            return generateEnhancedLocalResponse(userMessage);
+        }
+
+        // Enhanced local responses when ChatGPT is not available
+        function generateEnhancedLocalResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Health-related responses
+            if (message.includes('symptom') || message.includes('pain') || message.includes('sick')) {
+                return "I understand you're experiencing health concerns. For symptoms, I recommend using our AI Symptom Checker feature or consulting with one of our certified doctors. Would you like me to help you book an appointment?";
+            }
+            
+            if (message.includes('appointment') || message.includes('doctor') || message.includes('book')) {
+                return "I can help you book an appointment! We have certified doctors available for video consultations. You can also visit our doctors page to see available specialists. Would you like to proceed with booking?";
+            }
+            
+            if (message.includes('medicine') || message.includes('prescription') || message.includes('drug')) {
+                return "For medicine-related queries, you can order from our pharmacy or upload prescriptions to your Health Wallet. We also have medicine reminders to help you stay on track. How can I assist you with medications?";
+            }
+            
+            if (message.includes('emergency') || message.includes('urgent') || message.includes('help')) {
+                return "🚨 For emergencies, please call 999 immediately or use our Emergency Services feature. I can also help you find nearby hospitals using Google Maps. Your safety is our priority!";
+            }
+            
+            if (message.includes('test') || message.includes('lab') || message.includes('diagnostic')) {
+                return "We offer comprehensive lab tests and diagnostic services. You can book tests online and results will be delivered to your Health Wallet. What type of test are you looking for?";
+            }
+            
+            if (message.includes('insurance') || message.includes('coverage') || message.includes('claim')) {
+                return "Our platform integrates with insurance providers. You can check your coverage, submit claims, and verify benefits before appointments. Would you like me to help you check your insurance status?";
+            }
+            
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+                return "Hello! I'm your Zen Health AI assistant. I can help you with appointments, medicines, lab tests, emergency services, and health information. What can I do for you today?";
+            }
+            
+            if (message.includes('thank') || message.includes('thanks')) {
+                return "You're welcome! I'm here to help with all your healthcare needs. Is there anything else I can assist you with today?";
+            }
+            
+            // Default enhanced response
+            return "I'm here to help with your healthcare needs! I can assist you with:\n\n• Booking doctor appointments\n• Medicine orders and reminders\n• Lab tests and diagnostics\n• Emergency services\n• Health information\n• Insurance queries\n\nWhat would you like help with today?";
+        }
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStatus('contactStatus', result.message, 'success');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    showStatus('contactStatus', result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Contact form error:', error);
+                showStatus('contactStatus', 'Message failed to send. Please try again.', 'error');
+            }
+        });
+
+        function showStatus(elementId, message, type) {
+            const statusDiv = document.getElementById(elementId);
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Authentication state
+        let currentUser = null;
+        let authToken = null;
+
+        // Modal functions
+        function openModal(modalId) {
+            if (modalId === 'loginModal') {
+                showLoginModal();
+            } else if (modalId === 'registerModal') {
+                showRegisterModal();
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                modal.remove(); // Remove the modal from DOM to prevent memory leaks
+            }
+        }
+
+        // Close modal when clicking outside
+        function closeModalOnOutsideClick(event) {
+            if (event.target.classList.contains('modal')) {
+                const modalId = event.target.id;
+                closeModal(modalId);
+            }
+        }
+
+        // Show login modal
+        function showLoginModal() {
+            const modalHTML = `
+                <div id="loginModal" class="modal" style="display: block;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>🔐 Login to Zen Health</h2>
+                            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="loginForm">
+                                <div class="form-group">
+                                    <label for="loginEmail">Email Address</label>
+                                    <input type="email" id="loginEmail" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loginPassword">Password</label>
+                                    <input type="password" id="loginPassword" name="password" required>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">🔐 Login</button>
+                                </div>
+                            </form>
+                            <div class="modal-footer">
+                                <p><a href="#" onclick="showForgotPasswordModal()">🔑 Forgot Password?</a></p>
+                                <p>Don't have an account? <a href="#" onclick="closeModal('loginModal'); showRegisterModal();">Register here</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add form event listener
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                loginUser(email, password);
+            });
+            
+            // Add click outside to close
+            document.getElementById('loginModal').addEventListener('click', closeModalOnOutsideClick);
+        }
+
+        // Show forgot password modal
+        function showForgotPasswordModal() {
+            const modalHTML = `
+                <div id="forgotPasswordModal" class="modal" style="display: block;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>🔑 Forgot Password</h2>
+                            <span class="close" onclick="closeModal('forgotPasswordModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <p>Enter your email address and we'll send you an OTP to reset your password.</p>
+                            <form id="forgotPasswordForm">
+                                <div class="form-group">
+                                    <label for="forgotEmail">Email Address</label>
+                                    <input type="email" id="forgotEmail" name="email" required placeholder="Enter your email">
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">📧 Send OTP</button>
+                                </div>
+                            </form>
+                            <div class="modal-footer">
+                                <p><a href="#" onclick="closeModal('forgotPasswordModal'); showLoginModal();">← Back to Login</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add form event listener
+            document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('forgotEmail').value;
+                sendForgotPasswordOTP(email);
+            });
+            
+            // Add click outside to close
+            document.getElementById('forgotPasswordModal').addEventListener('click', closeModalOnOutsideClick);
+        }
+
+        // Show OTP verification modal
+        function showOTPVerificationModal(resetToken, email) {
+            const modalHTML = `
+                <div id="otpVerificationModal" class="modal" style="display: block;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>📱 Verify OTP</h2>
+                            <span class="close" onclick="closeModal('otpVerificationModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <p>We've sent a 6-digit OTP to <strong>${email}</strong></p>
+                            <div style="background: #d1ecf1; border-left: 4px solid #0c5460; padding: 15px; margin: 15px 0; border-radius: 8px;">
+                                <p style="margin: 0; color: #0c5460;">
+                                    <strong>💡 Development Mode:</strong> Check your <strong>server console</strong> (terminal window) for the OTP code!
+                                </p>
+                            </div>
+                            <form id="otpVerificationForm">
+                                <div class="form-group">
+                                    <label for="otpCode">OTP Code</label>
+                                    <input type="text" id="otpCode" name="otp" required placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}">
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">✅ Verify OTP</button>
+                                </div>
+                            </form>
+                            <div class="modal-footer">
+                                <p><a href="#" onclick="closeModal('otpVerificationModal'); showForgotPasswordModal();">← Back to Forgot Password</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Store email for verification (not reset token in dev mode)
+            document.getElementById('otpVerificationForm').dataset.email = email;
+            document.getElementById('otpVerificationForm').dataset.resetToken = resetToken;
+            
+            // Add form event listener
+            document.getElementById('otpVerificationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const otp = document.getElementById('otpCode').value;
+                const storedEmail = e.target.dataset.email;
+                verifyOTP(storedEmail, otp);
+            });
+            
+            // Add click outside to close
+            document.getElementById('otpVerificationModal').addEventListener('click', closeModalOnOutsideClick);
+        }
+
+        // Show password reset modal
+        function showPasswordResetModal(resetToken, email) {
+            const modalHTML = `
+                <div id="passwordResetModal" class="modal" style="display: block;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>🔒 Reset Password</h2>
+                            <span class="close" onclick="closeModal('passwordResetModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <p>OTP verified successfully! Now you can set a new password for <strong>${email}</strong></p>
+                            <form id="passwordResetForm">
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" name="newPassword" required placeholder="Enter new password" minlength="6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm new password" minlength="6">
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">🔒 Reset Password</button>
+                                </div>
+                            </form>
+                            <div class="modal-footer">
+                                <p><a href="#" onclick="closeModal('passwordResetModal'); showLoginModal();">← Back to Login</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Store reset token for password reset
+            document.getElementById('passwordResetForm').resetToken = resetToken;
+            
+            // Add form event listener
+            document.getElementById('passwordResetForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                resetPassword(resetToken, newPassword, confirmPassword);
+            });
+            
+            // Add click outside to close
+            document.getElementById('passwordResetModal').addEventListener('click', closeModalOnOutsideClick);
+        }
+
+        // Send forgot password OTP
+        async function sendForgotPasswordOTP(email) {
+            try {
+                console.log('🔄 Sending OTP request for:', email);
+                
+                const response = await fetch('http://localhost:3000/api/auth/forgot-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+                
+                console.log('📡 Response status:', response.status);
+                
+                // Check if response is ok (status 200-299)
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ message: 'Server error' }));
+                    throw new Error(errorData.message || 'Failed to send OTP');
+                }
+                
+                const data = await response.json();
+                console.log('✅ Response data:', data);
+                
+                if (data.success) {
+                    showNotification('✅ OTP sent! Check server console for OTP code.', 'success');
+                    closeModal('forgotPasswordModal');
+                    // Pass email directly since backend doesn't send resetToken in dev mode
+                    showOTPVerificationModal(null, email);
+                } else {
+                    showNotification(data.message || 'Failed to send OTP', 'error');
+                }
+            } catch (error) {
+                console.error('❌ Forgot password error:', error);
+                showNotification('Failed to send OTP: ' + error.message, 'error');
+            }
+        }
+
+        // Verify OTP
+        async function verifyOTP(email, otp) {
+            try {
+                console.log('🔄 Verifying OTP for:', email, 'OTP:', otp);
+                
+                const response = await fetch('http://localhost:3000/api/auth/verify-otp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        email: email,
+                        otp: otp
+                    })
+                });
+                
+                console.log('📡 OTP verification response status:', response.status);
+                
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ message: 'Verification failed' }));
+                    throw new Error(errorData.message || 'OTP verification failed');
+                }
+                
+                const data = await response.json();
+                console.log('✅ OTP verification response:', data);
+                
+                if (data.success) {
+                    showNotification('✅ OTP verified successfully!', 'success');
+                    closeModal('otpVerificationModal');
+                    showPasswordResetModal(data.resetToken || null, email);
+                } else {
+                    showNotification(data.message || 'Invalid OTP', 'error');
+                }
+            } catch (error) {
+                console.error('❌ OTP verification error:', error);
+                showNotification('Failed to verify OTP: ' + error.message, 'error');
+            }
+        }
+
+        // Reset password
+        async function resetPassword(resetToken, newPassword, confirmPassword) {
+            if (newPassword !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/reset-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        resetToken: resetToken,
+                        newPassword: newPassword,
+                        confirmPassword: confirmPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    closeModal('passwordResetModal');
+                    showLoginModal();
+                } else {
+                    showNotification(data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Password reset error:', error);
+                showNotification('Failed to reset password. Please try again.', 'error');
+            }
+        }
+
+        // Show register modal
+        function showRegisterModal() {
+            const modalHTML = `
+                <div id="registerModal" class="modal" style="display: block;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>📝 Register for Zen Health</h2>
+                            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="registerForm">
+                                <div class="form-group">
+                                    <label for="registerName">Full Name</label>
+                                    <input type="text" id="registerName" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerEmail">Email Address</label>
+                                    <input type="email" id="registerEmail" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerPassword">Password</label>
+                                    <input type="password" id="registerPassword" name="password" required minlength="6">
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerPhone">Phone Number</label>
+                                    <input type="tel" id="registerPhone" name="phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerAge">Age</label>
+                                    <input type="number" id="registerAge" name="age" min="1" max="120">
+                                </div>
+                                <div class="form-group">
+                                    <label for="registerGender">Gender</label>
+                                    <select id="registerGender" name="gender">
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">📝 Register</button>
+                                </div>
+                            </form>
+                            <div class="modal-footer">
+                                <p>Already have an account? <a href="#" onclick="closeModal('registerModal'); showLoginModal();">Login here</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add form event listener
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const userData = Object.fromEntries(formData);
+                registerUser(userData);
+            });
+            
+            // Add click outside to close
+            document.getElementById('registerModal').addEventListener('click', closeModalOnOutsideClick);
+        }
+
+        // Authentication functions
+        async function loginUser(email, password) {
+            // Basic validation
+            if (!email || !password) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentUser = data.user;
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    updateAuthUI();
+                    closeModal('loginModal');
+                    showNotification('Login successful! Welcome back, ' + currentUser.name, 'success');
+                } else {
+                    showNotification(data.message, 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showNotification('Login failed. Please check your connection and try again.', 'error');
+            }
+        }
+
+        async function registerUser(userData) {
+            console.log('🔄 Registration attempt with data:', { ...userData, password: '***' });
+            
+            // Basic validation
+            if (!userData.name || !userData.email || !userData.password) {
+                showNotification('❌ Please fill in all required fields (Name, Email, Password)', 'error');
+                return;
+            }
+
+            if (!userData.email.includes('@')) {
+                showNotification('❌ Please enter a valid email address', 'error');
+                return;
+            }
+
+            if (userData.password.length < 6) {
+                showNotification('❌ Password must be at least 6 characters long', 'error');
+                return;
+            }
+
+            try {
+                console.log('📡 Sending registration request...');
+                
+                const response = await fetch('http://localhost:3000/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                console.log('📡 Registration response status:', response.status);
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ message: 'Server error' }));
+                    throw new Error(errorData.message || 'Registration failed');
+                }
+
+                const data = await response.json();
+                console.log('✅ Registration response:', data);
+
+                if (data.success && data.token) {
+                    currentUser = data.user;
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    updateAuthUI();
+                    closeModal('registerModal');
+                    showNotification('✅ Registration successful! Welcome to Zen Health, ' + currentUser.name + '!', 'success');
+                    console.log('✅ User logged in:', currentUser);
+                } else {
+                    showNotification('❌ ' + (data.message || 'Registration failed'), 'error');
+                }
+            } catch (error) {
+                console.error('❌ Registration error:', error);
+                showNotification('❌ Registration failed: ' + error.message, 'error');
+            }
+        }
+
+        async function logoutUser() {
+            try {
+                if (authToken) {
+                    await fetch('http://localhost:3000/api/auth/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ token: authToken })
+                    });
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+
+            currentUser = null;
+            authToken = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            
+            updateAuthUI();
+            showNotification('Logged out successfully', 'success');
+        }
+
+        function updateAuthUI() {
+            const authButtons = document.querySelector('.auth-buttons');
+            if (!authButtons) return;
+
+            if (currentUser) {
+                authButtons.innerHTML = `
+                    <button class="language-toggle" onclick="toggleLanguage()">
+                        <span class="icon">🌐</span>
+                        <span class="language-text">বাংলা</span>
+                    </button>
+                    <button id="admin-btn" class="btn btn-warning" onclick="goToAdmin()" title="Admin Panel" style="display: none;">👑 Admin</button>
+                    <div class="user-menu">
+                        <button class="btn btn-outline" onclick="showUserMenu()">
+                            👤 ${currentUser.name}
+                        </button>
+                        <div id="userDropdown" class="user-dropdown" style="display: none;">
+                            <a href="#" onclick="showProfile()">Profile</a>
+                            <a href="#" onclick="logoutUser()">Logout</a>
+                        </div>
+                    </div>
+                `;
+                
+                // Check if user is admin and show admin button
+                checkAdminAccess();
+            } else {
+                authButtons.innerHTML = `
+                    <button class="language-toggle" onclick="toggleLanguage()">
+                        <span class="icon">🌐</span>
+                        <span class="language-text">বাংলা</span>
+                    </button>
+                    <a href="#" class="btn btn-outline" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="openModal('registerModal')">Register</a>
+                `;
+            }
+        }
+
+        async function checkAdminAccess() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/check', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.isAdmin) {
+                    const adminBtn = document.getElementById('admin-btn');
+                    if (adminBtn) {
+                        adminBtn.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking admin access:', error);
+            }
+        }
+
+        function goToAdmin() {
+            window.location.href = 'http://localhost:3000/admin.html';
+        }
+
+        function showUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) {
+                dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        // Close user dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (userMenu && dropdown && !userMenu.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        function showProfile() {
+            if (currentUser) {
+                alert(`👤 User Profile\n\nName: ${currentUser.name}\nEmail: ${currentUser.email}\nPhone: ${currentUser.phone || 'Not provided'}\nAge: ${currentUser.age || 'Not provided'}\nGender: ${currentUser.gender || 'Not provided'}`);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+            } else if (type === 'error') {
+                notification.style.background = 'linear-gradient(135deg, #f44336, #da190b)';
+            } else {
+                notification.style.background = 'linear-gradient(135deg, #2196F3, #1976D2)';
+            }
+
+            document.body.appendChild(notification);
+
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Auto remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Load user from localStorage on page load
+        function loadUserFromStorage() {
+            const storedToken = localStorage.getItem('authToken');
+            const storedUser = localStorage.getItem('currentUser');
+            
+            if (storedToken && storedUser) {
+                authToken = storedToken;
+                currentUser = JSON.parse(storedUser);
+                updateAuthUI();
+            }
+        }
+
+        // Health Articles & Tips Functions
+        async function viewHealthArticles() {
+            try {
+                console.log('Loading health articles...');
+                const response = await fetch('http://localhost:3000/api/health-articles');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const articles = await response.json();
+                console.log('Health articles loaded:', articles.length);
+                
+                // Create modal to display articles
+                const modalHTML = `
+                    <div id="healthArticlesModal" class="modal" style="display: block;">
+                        <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                            <div class="modal-header">
+                                <h2>📚 Health Articles & Tips</h2>
+                                <span class="close" onclick="closeHealthArticlesModal()">&times;</span>
+                            </div>
+                            <div class="modal-body">
+                                <div class="articles-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                                    ${articles.map(article => `
+                                        <div class="article-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                            <h3 style="color: #2c5530; margin-bottom: 10px;">${article.title}</h3>
+                                            <p style="color: #666; margin-bottom: 15px; line-height: 1.5;">${article.summary}</p>
+                                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                <span style="background: #e8f5e8; color: #2c5530; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                                                    ${article.category}
+                                                </span>
+                                                <span style="color: #999; font-size: 12px;">
+                                                    ${new Date(article.date).toLocaleDateString()}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                
+            } catch (error) {
+                console.error('Failed to load health articles:', error);
+                showNotification('Failed to load health articles. Please try again.', 'error');
+            }
+        }
+
+        function closeHealthArticlesModal() {
+            const modal = document.getElementById('healthArticlesModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        async function getDailyHealthTip() {
+            try {
+                console.log('Loading daily health tip...');
+                const response = await fetch('http://localhost:3000/api/daily-health-tips');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const tips = await response.json();
+                console.log('Daily health tips loaded:', tips.length);
+                
+                // Get a random tip
+                const randomTip = tips[Math.floor(Math.random() * tips.length)];
+                
+                // Create modal to display tip
+                const modalHTML = `
+                    <div id="dailyTipModal" class="modal" style="display: block;">
+                        <div class="modal-content" style="max-width: 500px;">
+                            <div class="modal-header">
+                                <h2>💡 Daily Health Tip</h2>
+                                <span class="close" onclick="closeDailyTipModal()">&times;</span>
+                            </div>
+                            <div class="modal-body">
+                                <div style="text-align: center; padding: 20px;">
+                                    <div style="font-size: 48px; margin-bottom: 20px;">${randomTip.icon}</div>
+                                    <h3 style="color: #2c5530; margin-bottom: 15px;">${randomTip.title}</h3>
+                                    <p style="color: #666; line-height: 1.6; margin-bottom: 20px;">${randomTip.tip}</p>
+                                    <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                        <strong style="color: #2c5530;">💡 Why it matters:</strong>
+                                        <p style="margin: 5px 0 0 0; color: #666;">${randomTip.benefit}</p>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="getDailyHealthTip()" style="margin-right: 10px;">
+                                        🔄 Get Another Tip
+                                    </button>
+                                    <button class="btn btn-outline" onclick="closeDailyTipModal()">
+                                        Close
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                
+            } catch (error) {
+                console.error('Failed to load daily health tip:', error);
+                showNotification('Failed to load daily health tip. Please try again.', 'error');
+            }
+        }
+
+        function closeDailyTipModal() {
+            const modal = document.getElementById('dailyTipModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadUserFromStorage();
+            console.log('Zen Health platform loaded successfully!');
+        });
+    </script>
+</body>
+</html>

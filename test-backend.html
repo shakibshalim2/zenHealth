@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Test - Zen Health</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #6B8E23;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #5a7a1e;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #6B8E23;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧘‍♀️ Zen Health - Backend Test</h1>
+    
+    <div class="test-section">
+        <h2>Test Backend APIs</h2>
+        <p>Click the buttons below to test each API endpoint:</p>
+        
+        <button class="btn" onclick="testAPI('/api/doctors', 'doctorsResult')">Test Doctors API</button>
+        <button class="btn" onclick="testAPI('/api/medicines', 'medicinesResult')">Test Medicines API</button>
+        <button class="btn" onclick="testAPI('/api/diagnostics', 'diagnosticsResult')">Test Diagnostics API</button>
+        <button class="btn" onclick="testAPI('/api/packages', 'packagesResult')">Test Packages API</button>
+        
+        <div id="doctorsResult" class="result" style="display: none;"></div>
+        <div id="medicinesResult" class="result" style="display: none;"></div>
+        <div id="diagnosticsResult" class="result" style="display: none;"></div>
+        <div id="packagesResult" class="result" style="display: none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Authentication APIs</h2>
+        <button class="btn" onclick="testLogin()">Test Login API</button>
+        <button class="btn" onclick="testRegister()">Test Register API</button>
+        
+        <div id="authResult" class="result" style="display: none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Backend Status</h2>
+        <p><strong>Server URL:</strong> http://localhost:3000</p>
+        <p><strong>Status:</strong> <span id="serverStatus">Testing...</span></p>
+        <button class="btn" onclick="checkServerStatus()">Check Server Status</button>
+    </div>
+
+    <script>
+        async function testAPI(endpoint, resultId) {
+            const resultDiv = document.getElementById(resultId);
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <h3>✅ ${endpoint} - SUCCESS</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                        <p><strong>Data Count:</strong> ${data.length} items</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <h3>❌ ${endpoint} - ERROR</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3>❌ ${endpoint} - CONNECTION ERROR</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `;
+            }
+        }
+
+        async function testLogin() {
+            const resultDiv = document.getElementById('authResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = 'Testing Login...';
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <h3>✅ Login API - SUCCESS</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <h3>❌ Login API - ERROR</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3>❌ Login API - CONNECTION ERROR</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `;
+            }
+        }
+
+        async function testRegister() {
+            const resultDiv = document.getElementById('authResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = 'Testing Register...';
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test User',
+                        email: 'test@example.com',
+                        phone: '01234567890',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <h3>✅ Register API - SUCCESS</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <h3>❌ Register API - ERROR</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3>❌ Register API - CONNECTION ERROR</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `;
+            }
+        }
+
+        async function checkServerStatus() {
+            const statusSpan = document.getElementById('serverStatus');
+            statusSpan.textContent = 'Checking...';
+            
+            try {
+                const response = await fetch('/');
+                if (response.ok) {
+                    statusSpan.textContent = '✅ ONLINE - Server is running properly';
+                    statusSpan.style.color = 'green';
+                } else {
+                    statusSpan.textContent = '❌ ERROR - Server responded with error';
+                    statusSpan.style.color = 'red';
+                }
+            } catch (error) {
+                statusSpan.textContent = '❌ OFFLINE - Cannot connect to server';
+                statusSpan.style.color = 'red';
+            }
+        }
+
+        // Check server status on page load
+        window.onload = function() {
+            checkServerStatus();
+        };
+    </script>
+</body>
+</html>

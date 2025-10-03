@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Packages - Zen Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .packages-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .packages-intro h2 {
+            color: #6B8E23;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .packages-intro p {
+            color: #6c757d;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            overflow: hidden;
+            border: 3px solid transparent;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            border-color: #6B8E23;
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .package-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .package-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .package-tagline {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .package-price {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            margin: 20px -30px -10px;
+        }
+
+        .price-amount {
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .price-duration {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .package-body {
+            padding: 30px;
+        }
+
+        .package-description {
+            color: #6c757d;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .package-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #333;
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            color: #6B8E23;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .popular-badge {
+            background: #FFD700;
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(107,142,35,0.4);
+        }
+
+        .comparison-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 60px;
+        }
+
+        .comparison-section h2 {
+            color: #6B8E23;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .comparison-table td {
+            font-size: 16px;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .benefits-section {
+            background: linear-gradient(135deg, #6B8E23, #4CAF50);
+            color: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+        }
+
+        .benefits-section h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-card .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #343a40;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .packages-grid { grid-template-columns: 1fr; }
+            nav ul { flex-direction: column; }
+            .comparison-section { padding: 20px; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <div class="logo-icon">🏥</div>
+                <div class="logo-text">
+                    <h1>Zen Health</h1>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                    <li><a href="packages.html" style="background: rgba(255,255,255,0.2);">Packages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>🎁 Health Packages</h1>
+        <p>Choose from our comprehensive health packages for you and your family</p>
+    </div>
+
+    <div class="container">
+        <div class="packages-intro">
+            <h2>Affordable Health Packages for Everyone</h2>
+            <p>Select from our carefully curated health packages designed to provide comprehensive healthcare coverage for individuals, families, and seniors at competitive prices.</p>
+        </div>
+
+        <div class="packages-grid" id="packagesGrid"></div>
+
+        <div class="comparison-section">
+            <h2>📊 Package Comparison</h2>
+            <div style="overflow-x: auto;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Basic</th>
+                            <th>Family</th>
+                            <th>Premium</th>
+                            <th>Senior</th>
+                            <th>Executive</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 600;">Doctor Consultations</td>
+                            <td>5/year</td>
+                            <td>15/year</td>
+                            <td>Unlimited</td>
+                            <td>12/year</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Lab Tests</td>
+                            <td>10% off</td>
+                            <td>15% off</td>
+                            <td>25% off</td>
+                            <td>20% off</td>
+                            <td>30% off</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Medicine Discount</td>
+                            <td>10%</td>
+                            <td>15%</td>
+                            <td>20%</td>
+                            <td>18%</td>
+                            <td>25%</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Health Checkup</td>
+                            <td>1/year</td>
+                            <td>2/year</td>
+                            <td>4/year</td>
+                            <td>3/year</td>
+                            <td>6/year</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Video Consultation</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Home Sample Collection</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Priority Support</td>
+                            <td>❌</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 600;">Emergency Assistance</td>
+                            <td>❌</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>24/7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="benefits-section">
+            <h2>Why Choose Our Health Packages?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon">💰</div>
+                    <h3>Cost Savings</h3>
+                    <p>Save up to 30% on healthcare costs with our comprehensive packages</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🏥</div>
+                    <h3>Quality Care</h3>
+                    <p>Access to verified doctors and certified diagnostic centers</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">⚡</div>
+                    <h3>Instant Access</h3>
+                    <p>24/7 access to healthcare services with no waiting period</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Coverage</h3>
+                    <p>Protect your entire family with our comprehensive packages</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">📱</div>
+                    <h3>Easy Management</h3>
+                    <p>Manage all your healthcare needs from one digital platform</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your health data is encrypted and completely confidential</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Zen Health</h3>
+                <p>Your trusted partner for comprehensive healthcare solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 zentorraofficial.info@gmail.com</p>
+                <p>📱 +880 1234-567890</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const allPackages = [
+            {
+                id: 1,
+                name: 'Basic Health Package',
+                tagline: 'Perfect for individuals',
+                price: 1999,
+                duration: 'per year',
+                icon: '🌱',
+                description: 'Essential healthcare coverage for individuals who want to start their health journey with fundamental benefits.',
+                features: [
+                    '5 Doctor Consultations per year',
+                    '1 Annual Health Checkup',
+                    '10% Discount on Lab Tests',
+                    '10% Discount on Medicines',
+                    'Video Consultation Access',
+                    'Health Records Management',
+                    'Email Support',
+                    'Mobile App Access'
+                ],
+                popular: false
+            },
+            {
+                id: 2,
+                name: 'Family Health Package',
+                tagline: 'Best for families (up to 4 members)',
+                price: 5999,
+                duration: 'per year',
+                icon: '👨‍👩‍👧‍👦',
+                description: 'Comprehensive healthcare coverage for your entire family with enhanced benefits and discounts.',
+                features: [
+                    '15 Doctor Consultations per year',
+                    '2 Annual Health Checkups',
+                    '15% Discount on Lab Tests',
+                    '15% Discount on Medicines',
+                    'Video Consultation for All Members',
+                    'Home Sample Collection (Included)',
+                    'Priority Email & Phone Support',
+                    'Family Health Dashboard',
+                    'Vaccination Reminders',
+                    'Medicine Delivery'
+                ],
+                popular: true
+            },
+            {
+                id: 3,
+                name: 'Premium Health Package',
+                tagline: 'Complete healthcare solution',
+                price: 9999,
+                duration: 'per year',
+                icon: '💎',
+                description: 'Premium healthcare package with unlimited consultations, maximum discounts, and priority services.',
+                features: [
+                    'Unlimited Doctor Consultations',
+                    '4 Comprehensive Health Checkups',
+                    '25% Discount on Lab Tests',
+                    '20% Discount on Medicines',
+                    'Video Consultation 24/7',
+                    'Home Sample Collection (Unlimited)',
+                    'Priority Customer Support',
+                    'Emergency Medical Assistance',
+                    'Specialist Doctor Access',
+                    'Second Opinion Service',
+                    'Health Insurance Guidance',
+                    'Nutrition & Diet Planning'
+                ],
+                popular: false
+            },
+            {
+                id: 4,
+                name: 'Senior Citizen Package',
+                tagline: 'Designed for 60+ age group',
+                price: 7499,
+                duration: 'per year',
+                icon: '👴',
+                description: 'Specialized healthcare package for senior citizens with focus on chronic disease management and regular monitoring.',
+                features: [
+                    '12 Doctor Consultations per year',
+                    '3 Comprehensive Health Checkups',
+                    '20% Discount on Lab Tests',
+                    '18% Discount on Medicines',
+                    'Video Consultation with Geriatric Specialists',
+                    'Home Sample Collection (Included)',
+                    'Monthly Health Monitoring',
+                    'Chronic Disease Management',
+                    'Physiotherapy Consultations (3 sessions)',
+                    'Priority Appointment Booking',
+                    'Caregiver Support Guidance',
+                    'Emergency Assistance 24/7'
+                ],
+                popular: false
+            },
+            {
+                id: 5,
+                name: 'Executive Health Package',
+                tagline: 'For busy professionals',
+                price: 14999,
+                duration: 'per year',
+                icon: '💼',
+                description: 'Elite healthcare package for professionals who demand the best with concierge-level service and comprehensive coverage.',
+                features: [
+                    'Unlimited Doctor Consultations',
+                    '6 Executive Health Checkups',
+                    '30% Discount on Lab Tests',
+                    '25% Discount on Medicines',
+                    'Video Consultation 24/7 with Top Doctors',
+                    'Home Sample Collection (Unlimited)',
+                    'Dedicated Health Manager',
+                    'Same-Day Appointment Guarantee',
+                    'International Medical Opinion',
+                    'Annual Full Body MRI Scan',
+                    'Stress Management Program',
+                    'Fitness & Wellness Coaching',
+                    'Mental Health Counseling (6 sessions)',
+                    'Corporate Wellness Reports',
+                    'Travel Medicine Consultation'
+                ],
+                popular: false
+            },
+            {
+                id: 6,
+                name: 'Maternity Care Package',
+                tagline: 'Complete pregnancy care',
+                price: 12999,
+                duration: 'one-time',
+                icon: '🤰',
+                description: 'Comprehensive maternity care package covering pre-pregnancy to post-delivery care for mother and baby.',
+                features: [
+                    'Unlimited Gynecologist Consultations',
+                    'Monthly Health Checkups During Pregnancy',
+                    'Ultrasound Scans (4 included)',
+                    'Lab Tests (All pregnancy-related)',
+                    '24/7 Emergency Support',
+                    'Nutrition & Diet Planning',
+                    'Prenatal & Postnatal Yoga Classes',
+                    'Lactation Consultation',
+                    'Baby Care Guidance (First 6 months)',
+                    'Home Visit by Nurse (Post-delivery)',
+                    'Vaccination Schedule for Baby',
+                    'Pediatrician Consultations (10 sessions)'
+                ],
+                popular: false
+            },
+            {
+                id: 7,
+                name: 'Student Health Package',
+                tagline: 'For students & young adults',
+                price: 1499,
+                duration: 'per year',
+                icon: '🎓',
+                description: 'Affordable healthcare package designed specifically for students and young adults with focus on preventive care.',
+                features: [
+                    '4 Doctor Consultations per year',
+                    '1 Annual Health Checkup',
+                    '12% Discount on Lab Tests',
+                    '12% Discount on Medicines',
+                    'Video Consultation Access',
+                    'Mental Health Support (3 sessions)',
+                    'Sports Medicine Consultation',
+                    'Vaccination Coverage',
+                    'Student ID Verification Required'
+                ],
+                popular: false
+            },
+            {
+                id: 8,
+                name: 'Diabetes Care Package',
+                tagline: 'Specialized diabetes management',
+                price: 8499,
+                duration: 'per year',
+                icon: '🩺',
+                description: 'Comprehensive diabetes management package with regular monitoring, specialist consultations, and lifestyle support.',
+                features: [
+                    'Unlimited Endocrinologist Consultations',
+                    'Monthly Blood Sugar Monitoring',
+                    'HbA1c Test (Quarterly)',
+                    'Diabetic Foot Care Checkup (Quarterly)',
+                    'Eye Examination (Bi-annually)',
+                    'Kidney Function Tests (Bi-annually)',
+                    'Nutrition & Diet Planning',
+                    'Free Glucometer with Test Strips',
+                    'Diabetes Education Program',
+                    'Weight Management Coaching',
+                    '20% Discount on Diabetes Medicines',
+                    'Emergency Support 24/7'
+                ],
+                popular: false
+            }
+        ];
+
+        function displayPackages(packages) {
+            const grid = document.getElementById('packagesGrid');
+            grid.innerHTML = packages.map(pkg => `
+                <div class="package-card">
+                    <div class="package-header">
+                        ${pkg.popular ? '<div class="popular-badge">⭐ MOST POPULAR</div>' : ''}
+                        <div class="package-icon">${pkg.icon}</div>
+                        <div class="package-name">${pkg.name}</div>
+                        <div class="package-tagline">${pkg.tagline}</div>
+                        <div class="package-price">
+                            <div class="price-amount">৳${pkg.price.toLocaleString()}</div>
+                            <div class="price-duration">${pkg.duration}</div>
+                        </div>
+                    </div>
+                    <div class="package-body">
+                        <p class="package-description">${pkg.description}</p>
+                        <ul class="package-features">
+                            ${pkg.features.map(feature => `
+                                <li><span class="feature-icon">✓</span> ${feature}</li>
+                            `).join('')}
+                        </ul>
+                        <button class="book-btn" onclick="bookPackage('${pkg.name}', ${pkg.price})">
+                            🎁 Subscribe Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function bookPackage(name, price) {
+            if (confirm(`Subscribe to ${name} for ৳${price.toLocaleString()}?\n\nThis will redirect you to the payment page.`)) {
+                const notification = document.createElement('div');
+                notification.style.cssText = 'position: fixed; top: 80px; right: 20px; background: #4CAF50; color: white; padding: 20px 30px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.3); z-index: 10000; font-size: 16px; font-weight: 600;';
+                notification.innerHTML = `✅ Subscription confirmed!<br><small style="font-size: 14px; opacity: 0.9;">Redirecting to payment...</small>`;
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }
+        }
+
+        // INSTANT LOADING - Display all packages immediately
+        displayPackages(allPackages);
+    </script>
+</body>
+</html>
+
+

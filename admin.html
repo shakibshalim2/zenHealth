@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Health - Admin Control Panel</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --nav-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --border-color: #444444;
+            --card-bg: #2d2d2d;
+            --header-bg: #2d2d2d;
+            --nav-bg: #2d2d2d;
+            --light-color: #3a3a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background-color: var(--header-bg);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #545b62;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .theme-toggle-nav, .language-toggle {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle-nav:hover, .language-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+        }
+
+        .admin-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .admin-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .section-content {
+            padding: 1.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background-color: var(--light-color);
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .data-table tr:hover {
+            background-color: var(--light-color);
+        }
+
+        .admin-management {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .management-header {
+            background-color: var(--warning-color);
+            color: var(--dark-color);
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .management-content {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+
+        .admin-list {
+            margin-top: 1rem;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-email {
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .footer {
+            background-color: var(--header-bg);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .admin-sections {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🏥 Zen Health</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="medicines.html">Medicines</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="diagnostics.html">Diagnostics</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="language-toggle" onclick="toggleLanguage()" title="Toggle Language">🌍</button>
+                <button class="theme-toggle-nav" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+                <button class="btn btn-primary" onclick="logoutUser()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">👑 Admin Control Panel</h1>
+            <p class="page-subtitle">Manage all Zen Health data and users</p>
+        </div>
+
+        <div id="loading" class="loading">
+            <p>Loading admin data...</p>
+        </div>
+
+        <div id="admin-content" style="display: none;">
+            <!-- Admin Management Section (Available for all admins) -->
+            <div id="admin-management" class="admin-management">
+                <div class="management-header">
+                    🔐 Admin Management
+                </div>
+                <div class="management-content">
+                    <div class="form-group">
+                        <label for="admin-email">Add Secondary Admin Email:</label>
+                        <input type="email" id="admin-email" placeholder="Enter email address">
+                        <button class="btn btn-success" onclick="addSecondaryAdmin()">Add Admin</button>
+                    </div>
+                    
+                    <div class="admin-list" id="admin-list">
+                        <h4>Current Admins:</h4>
+                        <div id="admin-items"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Data Access (Only for Primary Admin) -->
+            <div id="full-data-access" style="display: none;">
+                <!-- Admin Statistics -->
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-users">0</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-contacts">0</div>
+                        <div class="stat-label">Contact Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-subscriptions">0</div>
+                        <div class="stat-label">Package Subscriptions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-consultations">0</div>
+                        <div class="stat-label">Video Consultations</div>
+                    </div>
+                </div>
+
+                <!-- Data Sections -->
+                <div class="admin-sections">
+                    <!-- Registered Users -->
+                    <div class="admin-section">
+                        <div class="section-header">👥 Registered Users</div>
+                        <div class="section-content">
+                            <div id="users-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Age</th>
+                                            <th>Gender</th>
+                                            <th>Joined</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Messages -->
+                    <div class="admin-section">
+                        <div class="section-header">📧 Contact Messages</div>
+                        <div class="section-content">
+                            <div id="contacts-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Subject</th>
+                                            <th>Message</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contacts-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Package Subscriptions -->
+                    <div class="admin-section">
+                        <div class="section-header">🎁 Package Subscriptions</div>
+                        <div class="section-content">
+                            <div id="subscriptions-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Package</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Start Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subscriptions-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Consultations -->
+                    <div class="admin-section">
+                        <div class="section-header">📹 Video Consultations</div>
+                        <div class="section-content">
+                            <div id="consultations-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Doctor ID</th>
+                                            <th>Patient ID</th>
+                                            <th>Appointment Time</th>
+                                            <th>Reason</th>
+                                            <th>Status</th>
+                                            <th>Meeting Link</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="consultations-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Symptom History -->
+                    <div class="admin-section">
+                        <div class="section-header">🤖 Symptom History</div>
+                        <div class="section-content">
+                            <div id="symptoms-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Symptoms</th>
+                                            <th>Age</th>
+                                            <th>Gender</th>
+                                            <th>Conditions</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="symptoms-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medicine Reminders -->
+                    <div class="admin-section">
+                        <div class="section-header">⏰ Medicine Reminders</div>
+                        <div class="section-content">
+                            <div id="reminders-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Medicine</th>
+                                            <th>Dosage</th>
+                                            <th>Frequency</th>
+                                            <th>Start Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reminders-table-body">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Limited Access Message (For Secondary Admins) -->
+            <div id="limited-access-message" class="admin-section" style="display: none;">
+                <div class="section-header">ℹ️ Limited Access</div>
+                <div class="section-content">
+                    <p>You have secondary admin access. You can only manage other admin users.</p>
+                    <p>Only the primary admin can view all user data and system information.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-message" class="error-message" style="display: none;">
+            <p id="error-text"></p>
+        </div>
+
+        <div id="success-message" class="success-message" style="display: none;">
+            <p id="success-text"></p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p><strong>Zen Health</strong> - Your Complete Healthcare Solution</p>
+            <p>📧 Email: <a href="mailto:zentorraofficial.info@gmail.com">zentorraofficial.info@gmail.com</a></p>
+            <p>📞 Phone: +880 1234 567890</p>
+            <p>📍 Address: Dhaka, Bangladesh</p>
+            <p>A product by Zentorra Official</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Management
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update theme toggle button icon
+            const themeBtn = document.querySelector('.theme-toggle-nav');
+            themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            
+            const themeBtn = document.querySelector('.theme-toggle-nav');
+            themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Language Management
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'en';
+            const newLang = currentLang === 'en' ? 'bn' : 'en';
+            
+            localStorage.setItem('language', newLang);
+            
+            if (newLang === 'bn') {
+                translateToBangla();
+            } else {
+                location.reload();
+            }
+        }
+
+        function translateToBangla() {
+            const translations = {
+                'Admin Control Panel': 'অ্যাডমিন কন্ট্রোল প্যানেল',
+                'Manage all Zen Health data and users': 'সমস্ত জেন হেলথ ডেটা এবং ব্যবহারকারীদের পরিচালনা করুন',
+                'Loading admin data...': 'অ্যাডমিন ডেটা লোড হচ্ছে...',
+                'Total Users': 'মোট ব্যবহারকারী',
+                'Contact Messages': 'যোগাযোগের বার্তা',
+                'Package Subscriptions': 'প্যাকেজ সাবস্ক্রিপশন',
+                'Video Consultations': 'ভিডিও পরামর্শ',
+                'Secondary Admin Management': 'সেকেন্ডারি অ্যাডমিন ম্যানেজমেন্ট',
+                'Add Secondary Admin Email:': 'সেকেন্ডারি অ্যাডমিন ইমেইল যোগ করুন:',
+                'Enter email address': 'ইমেইল ঠিকানা লিখুন',
+                'Add Admin': 'অ্যাডমিন যোগ করুন',
+                'Current Secondary Admins:': 'বর্তমান সেকেন্ডারি অ্যাডমিন:',
+                'Registered Users': 'নিবন্ধিত ব্যবহারকারী',
+                'Contact Messages': 'যোগাযোগের বার্তা',
+                'Package Subscriptions': 'প্যাকেজ সাবস্ক্রিপশন',
+                'Video Consultations': 'ভিডিও পরামর্শ',
+                'Symptom History': 'লক্ষণের ইতিহাস',
+                'Medicine Reminders': 'ঔষধের অনুস্মারক',
+                'Logout': 'লগআউট',
+                'Home': 'হোম',
+                'Doctors': 'ডাক্তার',
+                'Medicines': 'ঔষধ',
+                'Dashboard': 'ড্যাশবোর্ড',
+                'Diagnostics': 'ডায়াগনস্টিক',
+                'Packages': 'প্যাকেজ',
+                'Contact': 'যোগাযোগ'
+            };
+
+            // Apply translations
+            Object.keys(translations).forEach(english => {
+                const bangla = translations[english];
+                const walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+
+                let node;
+                while (node = walker.nextNode()) {
+                    if (node.textContent.trim() === english) {
+                        node.textContent = bangla;
+                    }
+                }
+            });
+        }
+
+        // Authentication Management
+        function logoutUser() {
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                fetch('http://localhost:3000/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ token: token })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userData');
+                    window.location.href = '/';
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userData');
+                    window.location.href = '/';
+                });
+            } else {
+                window.location.href = '/';
+            }
+        }
+
+        // Admin Data Management
+        let adminData = {};
+        let isPrimaryAdmin = false;
+
+        async function checkAdminAccess() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                showError('Please login to access admin panel');
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2000);
+                return false;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/check', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (!data.isAdmin) {
+                    showError('Access denied. Admin privileges required.');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                    return false;
+                }
+
+                isPrimaryAdmin = data.isPrimaryAdmin;
+                return true;
+            } catch (error) {
+                console.error('Admin check error:', error);
+                showError('Error checking admin access');
+                return false;
+            }
+        }
+
+        async function loadAdminData() {
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/data', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    adminData = data.data;
+                    
+                    // Show admin management for all admins
+                    loadSecondaryAdmins();
+                    
+                    // Show different content based on access level
+                    if (adminData.accessLevel === 'full') {
+                        // Primary admin - show all data
+                        document.getElementById('full-data-access').style.display = 'block';
+                        document.getElementById('limited-access-message').style.display = 'none';
+                        displayAdminData();
+                        updateStatistics();
+                    } else {
+                        // Secondary admin - show limited access message
+                        document.getElementById('full-data-access').style.display = 'none';
+                        document.getElementById('limited-access-message').style.display = 'block';
+                    }
+                    
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('admin-content').style.display = 'block';
+                } else {
+                    showError(data.message || 'Failed to load admin data');
+                }
+            } catch (error) {
+                console.error('Error loading admin data:', error);
+                showError('Error loading admin data');
+            }
+        }
+
+        function displayAdminData() {
+            // Display Users
+            const usersTableBody = document.getElementById('users-table-body');
+            usersTableBody.innerHTML = '';
+            
+            adminData.users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'N/A'}</td>
+                    <td>${user.age || 'N/A'}</td>
+                    <td>${user.gender || 'N/A'}</td>
+                    <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                    <td>${user.isActive ? 'Active' : 'Inactive'}</td>
+                `;
+                usersTableBody.appendChild(row);
+            });
+
+            // Display Contacts
+            const contactsTableBody = document.getElementById('contacts-table-body');
+            contactsTableBody.innerHTML = '';
+            
+            if (adminData.contacts && adminData.contacts.length > 0) {
+                adminData.contacts.forEach(contact => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${contact.id}</td>
+                        <td>${contact.name}</td>
+                        <td>${contact.email}</td>
+                        <td>${contact.phone || 'N/A'}</td>
+                        <td>${contact.subject}</td>
+                        <td>${contact.message.substring(0, 50)}...</td>
+                        <td>${new Date(contact.timestamp).toLocaleDateString()}</td>
+                    `;
+                    contactsTableBody.appendChild(row);
+                });
+            }
+
+            // Display Package Subscriptions
+            const subscriptionsTableBody = document.getElementById('subscriptions-table-body');
+            subscriptionsTableBody.innerHTML = '';
+            
+            adminData.packageSubscriptions.forEach(subscription => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subscription.id}</td>
+                    <td>${subscription.packageName}</td>
+                    <td>${subscription.name}</td>
+                    <td>${subscription.email}</td>
+                    <td>${subscription.phone}</td>
+                    <td>${new Date(subscription.startDate).toLocaleDateString()}</td>
+                    <td>${subscription.status}</td>
+                `;
+                subscriptionsTableBody.appendChild(row);
+            });
+
+            // Display Video Consultations
+            const consultationsTableBody = document.getElementById('consultations-table-body');
+            consultationsTableBody.innerHTML = '';
+            
+            adminData.videoConsultations.forEach(consultation => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${consultation.id}</td>
+                    <td>${consultation.doctorId}</td>
+                    <td>${consultation.patientId}</td>
+                    <td>${new Date(consultation.appointmentTime).toLocaleString()}</td>
+                    <td>${consultation.reason || 'N/A'}</td>
+                    <td>${consultation.status}</td>
+                    <td><a href="${consultation.meetingLink}" target="_blank">Join Meeting</a></td>
+                `;
+                consultationsTableBody.appendChild(row);
+            });
+
+            // Display Symptom History
+            const symptomsTableBody = document.getElementById('symptoms-table-body');
+            symptomsTableBody.innerHTML = '';
+            
+            adminData.symptomHistory.forEach(symptom => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${symptom.id}</td>
+                    <td>${Array.isArray(symptom.symptoms) ? symptom.symptoms.join(', ') : symptom.symptoms}</td>
+                    <td>${symptom.age || 'N/A'}</td>
+                    <td>${symptom.gender || 'N/A'}</td>
+                    <td>${symptom.possibleConditions ? symptom.possibleConditions.map(c => c.condition).join(', ') : 'N/A'}</td>
+                    <td>${new Date(symptom.timestamp).toLocaleDateString()}</td>
+                `;
+                symptomsTableBody.appendChild(row);
+            });
+
+            // Display Medicine Reminders
+            const remindersTableBody = document.getElementById('reminders-table-body');
+            remindersTableBody.innerHTML = '';
+            
+            adminData.medicineReminders.forEach(reminder => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${reminder.id}</td>
+                    <td>${reminder.medicineName}</td>
+                    <td>${reminder.dosage}</td>
+                    <td>${reminder.frequency}</td>
+                    <td>${new Date(reminder.startDate).toLocaleDateString()}</td>
+                    <td>${reminder.status}</td>
+                `;
+                remindersTableBody.appendChild(row);
+            });
+        }
+
+        function updateStatistics() {
+            document.getElementById('total-users').textContent = adminData.users.length;
+            document.getElementById('total-contacts').textContent = adminData.contacts ? adminData.contacts.length : 0;
+            document.getElementById('total-subscriptions').textContent = adminData.packageSubscriptions.length;
+            document.getElementById('total-consultations').textContent = adminData.videoConsultations.length;
+        }
+
+        // Secondary Admin Management
+        function loadSecondaryAdmins() {
+            const adminItems = document.getElementById('admin-items');
+            adminItems.innerHTML = '';
+            
+            // Show primary admin (cannot be removed)
+            const primaryAdminItem = document.createElement('div');
+            primaryAdminItem.className = 'admin-item';
+            primaryAdminItem.innerHTML = `
+                <span class="admin-email">${adminData.primaryAdmin} (Primary Admin)</span>
+                <div class="admin-actions">
+                    <span style="color: var(--success-color); font-weight: bold;">Cannot Remove</span>
+                </div>
+            `;
+            adminItems.appendChild(primaryAdminItem);
+            
+            // Show secondary admins
+            adminData.adminUsers.forEach(email => {
+                const adminItem = document.createElement('div');
+                adminItem.className = 'admin-item';
+                adminItem.innerHTML = `
+                    <span class="admin-email">${email} (Secondary Admin)</span>
+                    <div class="admin-actions">
+                        <button class="btn btn-danger" onclick="removeSecondaryAdmin('${email}')">Remove</button>
+                    </div>
+                `;
+                adminItems.appendChild(adminItem);
+            });
+        }
+
+        async function addSecondaryAdmin() {
+            const email = document.getElementById('admin-email').value.trim();
+            
+            if (!email) {
+                showError('Please enter an email address');
+                return;
+            }
+
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/manage-users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        action: 'add',
+                        email: email
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess(`Secondary admin added: ${email}`);
+                    document.getElementById('admin-email').value = '';
+                    loadAdminData(); // Reload data to refresh admin list
+                } else {
+                    showError(data.message || 'Failed to add secondary admin');
+                }
+            } catch (error) {
+                console.error('Error adding secondary admin:', error);
+                showError('Error adding secondary admin');
+            }
+        }
+
+        async function removeSecondaryAdmin(email) {
+            if (!confirm(`Are you sure you want to remove ${email} as a secondary admin?`)) {
+                return;
+            }
+
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/manage-users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        action: 'remove',
+                        email: email
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess(`Secondary admin removed: ${email}`);
+                    loadAdminData(); // Reload data to refresh admin list
+                } else {
+                    showError(data.message || 'Failed to remove secondary admin');
+                }
+            } catch (error) {
+                console.error('Error removing secondary admin:', error);
+                showError('Error removing secondary admin');
+            }
+        }
+
+        // Utility Functions
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+            errorText.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            successText.textContent = message;
+            successDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Initialize Admin Panel
+        async function initializeAdminPanel() {
+            const hasAccess = await checkAdminAccess();
+            if (hasAccess) {
+                await loadAdminData();
+            }
+        }
+
+        // Load theme and language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            
+            // Check if Bangla is selected
+            const currentLang = localStorage.getItem('language');
+            if (currentLang === 'bn') {
+                translateToBangla();
+            }
+            
+            // Initialize admin panel
+            initializeAdminPanel();
+        });
+    </script>
+</body>
+</html>
